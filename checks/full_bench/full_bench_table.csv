@@ -1,0 +1,11 @@
+model,composition,reference,scorable_stream,baseline_in_sample,baseline_held_out,stream_outlier_share_all,A_mean_noncancer,A_p2.5,A_p97.5,A_share_beyond_line,B_mean_cancer,B_minus_A,B_share_beyond_line,verdict,C_blocks,C_spearman_outlier_vs_cancer,decision_mean_noncancer,decision_mean_cancer,fit_seconds
+TransE,hadamard,22936,8755,0.1,0.101,0.32,0.348,0.296,0.408,0.0,0.257,-0.091,0.365,does not see the change,35,-0.224,18.8939,26.4836,3.2
+TransE,concatenation,22936,8755,0.1,0.106,0.312,0.323,0.268,0.376,0.0,0.281,-0.042,0.005,does not see the change,35,0.049,10.323,14.9456,6.7
+TransH,hadamard,22936,8755,0.1,0.105,0.436,0.409,0.352,0.464,0.0,0.493,0.084,0.305,does not see the change,35,0.27,2.7534,-9.3024,3.0
+TransH,concatenation,22936,8755,0.1,0.104,0.379,0.362,0.3,0.412,0.0,0.414,0.052,0.055,does not see the change,35,0.24,-0.1313,-11.947,6.9
+DistMult,hadamard,22936,8755,0.1,0.102,0.531,0.526,0.472,0.584,0.0,0.539,0.012,0.0,does not see the change,35,0.187,-9.6119,-15.1414,3.0
+DistMult,concatenation,22936,8755,0.1,0.102,0.348,0.325,0.268,0.376,0.0,0.396,0.071,0.175,does not see the change,35,0.144,11.8839,-0.3023,6.4
+ComplEx,hadamard,22936,8755,0.1,0.111,0.216,0.223,0.164,0.28,0.0,0.204,-0.019,0.0,does not see the change,35,-0.085,36.3563,45.6076,3.2
+ComplEx,concatenation,22936,8755,0.1,0.107,0.243,0.258,0.212,0.312,0.0,0.209,-0.049,0.03,does not see the change,35,0.035,15.1666,22.6361,7.0
+RotatE,hadamard,22936,8755,0.1,0.099,0.307,0.315,0.26,0.364,0.0,0.282,-0.033,0.015,does not see the change,35,0.166,19.9249,29.1021,3.0
+RotatE,concatenation,22936,8755,0.1,0.106,0.344,0.352,0.292,0.4,0.0,0.324,-0.028,0.0,does not see the change,35,0.091,14.8636,19.3248,7.0

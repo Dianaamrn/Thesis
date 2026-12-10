@@ -1,0 +1,18 @@
+C:\Users\diana\AppData\Local\Programs\Python\Python313\Lib\site-packages\torch\utils\data\dataloader.py:759: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  super().__init__(loader)
+
+===== TransE (Antoine setting: standardize False, gamma 0.5)
+cloud before: centre norm 0.00683 | size (median distance to centre) 0.03371 | centre / size 0.20
+window after rebuild: centre norm 0.00438 | size 0.03199
+shift of the centre (old -> after rebuild) 0.00742 = 0.22 x size | window before rebuild: 0.08 x size
+outlier share  OCSVM: before 0.072 -> after 0.088 | sphere (90% radius): before 0.072 -> after 0.076
+OCSVM and sphere flag the same: before 0.992, after 0.988 | correlation OCSVM score vs distance to centre (reference): -0.986
+C:\Users\diana\AppData\Local\Programs\Python\Python313\Lib\site-packages\torch\utils\data\dataloader.py:759: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  super().__init__(loader)
+
+===== TransH (Antoine setting: standardize False, gamma 0.5)
+cloud before: centre norm 0.02154 | size (median distance to centre) 0.01029 | centre / size 2.09
+window after rebuild: centre norm 0.02034 | size 0.01384
+shift of the centre (old -> after rebuild) 0.02927 = 2.84 x size | window before rebuild: 0.27 x size
+outlier share  OCSVM: before 0.136 -> after 0.828 | sphere (90% radius): before 0.124 -> after 0.980
+OCSVM and sphere flag the same: before 0.948, after 0.848 | correlation OCSVM score vs distance to centre (reference): -0.919

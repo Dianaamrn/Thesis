@@ -1,0 +1,65 @@
+55 replays
+                                       alarms  before    delay  hit250
+scenario   detector       group                                       
+shuffled   entity a=0.001 random         0.20     NaN      NaN     NaN
+                          real models    0.04     NaN      NaN     NaN
+           entity a=0.025 random         0.80     NaN      NaN     NaN
+                          real models    1.28     NaN      NaN     NaN
+           svm            real models    0.32     NaN      NaN     NaN
+time order entity a=0.001 random         0.00     0.0      NaN     0.0
+                          real models    2.40     1.0    25.00     0.8
+           entity a=0.025 random         0.50     0.4  1652.50     0.0
+                          real models    5.20     1.2    26.25     0.8
+           svm            real models    2.80     1.2   102.00     1.0
+                                    alarms  before   delay  hit250
+scenario   detector       model                                   
+shuffled   entity a=0.001 ComplEx      0.0     NaN     NaN     NaN
+                          DistMult     0.2     NaN     NaN     NaN
+                          RotatE       0.0     NaN     NaN     NaN
+                          TransE       0.0     NaN     NaN     NaN
+                          TransH       0.0     NaN     NaN     NaN
+                          random       0.2     NaN     NaN     NaN
+           entity a=0.025 ComplEx      0.8     NaN     NaN     NaN
+                          DistMult     2.0     NaN     NaN     NaN
+                          RotatE       1.4     NaN     NaN     NaN
+                          TransE       1.0     NaN     NaN     NaN
+                          TransH       1.2     NaN     NaN     NaN
+                          random       0.8     NaN     NaN     NaN
+           svm            ComplEx      0.4     NaN     NaN     NaN
+                          DistMult     0.0     NaN     NaN     NaN
+                          RotatE       0.2     NaN     NaN     NaN
+                          TransE       0.4     NaN     NaN     NaN
+                          TransH       0.6     NaN     NaN     NaN
+time order entity a=0.001 ComplEx      3.0     1.0    25.0     1.0
+                          DistMult     1.0     1.0     NaN     0.0
+                          RotatE       3.0     1.0    25.0     1.0
+                          TransE       3.0     1.0    25.0     1.0
+                          TransH       2.0     1.0    25.0     1.0
+                          random       0.0     0.0     NaN     0.0
+           entity a=0.025 ComplEx      5.0     1.0    25.0     1.0
+                          DistMult     1.0     1.0     NaN     0.0
+                          RotatE       6.0     1.0    25.0     1.0
+                          TransE       8.0     1.0    25.0     1.0
+                          TransH       6.0     2.0    30.0     1.0
+                          random       0.5     0.4  1652.5     0.0
+           svm            ComplEx      2.0     1.0   105.0     1.0
+                          DistMult     3.0     1.0   145.0     1.0
+                          RotatE       2.0     1.0    45.0     1.0
+                          TransE       2.0     1.0   125.0     1.0
+                          TransH       5.0     2.0    90.0     1.0
+       model        detector                                    pos
+0     TransE  entity a=0.025  20 1045 1310 1975 2280 3085 3350 3595
+1     TransE  entity a=0.001                           20 1045 1310
+2     TransE             svm                                40 1145
+18    TransH  entity a=0.025             20 385 1050 1875 2440 2705
+19    TransH  entity a=0.001                                20 1045
+20    TransH             svm                  40 425 1110 1695 2460
+36  DistMult  entity a=0.025                                     20
+37  DistMult  entity a=0.001                                     20
+38  DistMult             svm                           60 1165 1750
+54   ComplEx  entity a=0.025                 20 1045 1970 3515 3820
+55   ComplEx  entity a=0.001                           20 1045 3490
+56   ComplEx             svm                                40 1125
+72    RotatE  entity a=0.025            20 1045 1310 1635 2980 3385
+73    RotatE  entity a=0.001                           40 1045 3590
+74    RotatE             svm                                20 1065

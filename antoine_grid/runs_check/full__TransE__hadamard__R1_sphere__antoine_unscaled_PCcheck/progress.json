@@ -1,0 +1,12 @@
+{
+  "timestamp_utc": "2026-11-27T00:01:47.838344+00:00",
+  "run": "full__TransE__hadamard__R1_sphere__antoine_unscaled_PCcheck",
+  "stage": "reembedding_unseen_start",
+  "detail": "training on updated KG",
+  "iteration": 2973,
+  "total": 13294,
+  "percent": 22.36,
+  "drifts": 11,
+  "refreshes": 210,
+  "unseen_all": 338
+}

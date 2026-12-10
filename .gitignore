@@ -67,3 +67,6 @@ final_pipeline/executed/
 antoine_grid/runs/
 antoine_grid/runs_TEST/
 antoine_grid/executed/
+
+# Server login and work folder for the run and copy scripts (local only)
+.server.env

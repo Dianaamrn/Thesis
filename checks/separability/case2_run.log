@@ -1,0 +1,111 @@
+case2: graph 373,548 triples (starting graph + stream), stream 3,829 monitored triples, change year 2022
+  A change (before vs after the change year): 3,829 triples, 1,020 vs 2,809, 240 diseases
+  B time (1st vs 2nd half before the change): 1,020 triples, 510 vs 510, 79 diseases
+  C shuffled labels (chance level): 3,829 triples, 1,020 vs 2,809, 240 diseases
+random vectors (control): embedding trained in 1 s
+  hadamard      A change (before vs after the change year)    logistic regression AUC 0.468 ± 0.036 (5 folds, ~1048 training triples)
+  hadamard      A change (before vs after the change year)    random forest       AUC 0.505 ± 0.091 (5 folds, ~1048 training triples)
+  hadamard      B time (1st vs 2nd half before the change)    logistic regression AUC 0.513 ± 0.050 (5 folds, ~534 training triples)
+  hadamard      B time (1st vs 2nd half before the change)    random forest       AUC 0.517 ± 0.076 (5 folds, ~534 training triples)
+  hadamard      C shuffled labels (chance level)              logistic regression AUC 0.519 ± 0.020 (5 folds, ~1206 training triples)
+  hadamard      C shuffled labels (chance level)              random forest       AUC 0.526 ± 0.011 (5 folds, ~1206 training triples)
+  concatenation A change (before vs after the change year)    logistic regression AUC 0.476 ± 0.257 (5 folds, ~1048 training triples)
+  concatenation A change (before vs after the change year)    random forest       AUC 0.619 ± 0.123 (5 folds, ~1048 training triples)
+  concatenation B time (1st vs 2nd half before the change)    logistic regression AUC 0.483 ± 0.044 (5 folds, ~534 training triples)
+  concatenation B time (1st vs 2nd half before the change)    random forest       AUC 0.512 ± 0.042 (5 folds, ~534 training triples)
+  concatenation C shuffled labels (chance level)              logistic regression AUC 0.528 ± 0.017 (5 folds, ~1206 training triples)
+  concatenation C shuffled labels (chance level)              random forest       AUC 0.502 ± 0.019 (5 folds, ~1206 training triples)
+TransE: embedding trained in 502 s
+  hadamard      A change (before vs after the change year)    logistic regression AUC 0.706 ± 0.070 (5 folds, ~1048 training triples)
+  hadamard      A change (before vs after the change year)    random forest       AUC 0.682 ± 0.154 (5 folds, ~1048 training triples)
+  hadamard      B time (1st vs 2nd half before the change)    logistic regression AUC 0.493 ± 0.061 (5 folds, ~534 training triples)
+  hadamard      B time (1st vs 2nd half before the change)    random forest       AUC 0.509 ± 0.056 (5 folds, ~534 training triples)
+  hadamard      C shuffled labels (chance level)              logistic regression AUC 0.529 ± 0.018 (5 folds, ~1206 training triples)
+  hadamard      C shuffled labels (chance level)              random forest       AUC 0.513 ± 0.012 (5 folds, ~1206 training triples)
+  concatenation A change (before vs after the change year)    logistic regression AUC 0.745 ± 0.051 (5 folds, ~1048 training triples)
+  concatenation A change (before vs after the change year)    random forest       AUC 0.651 ± 0.234 (5 folds, ~1048 training triples)
+  concatenation B time (1st vs 2nd half before the change)    logistic regression AUC 0.485 ± 0.061 (5 folds, ~534 training triples)
+  concatenation B time (1st vs 2nd half before the change)    random forest       AUC 0.460 ± 0.023 (5 folds, ~534 training triples)
+  concatenation C shuffled labels (chance level)              logistic regression AUC 0.508 ± 0.011 (5 folds, ~1206 training triples)
+  concatenation C shuffled labels (chance level)              random forest       AUC 0.504 ± 0.011 (5 folds, ~1206 training triples)
+TransH: embedding trained in 555 s
+  hadamard      A change (before vs after the change year)    logistic regression AUC 0.856 ± 0.054 (5 folds, ~1048 training triples)
+  hadamard      A change (before vs after the change year)    random forest       AUC 0.927 ± 0.054 (5 folds, ~1048 training triples)
+  hadamard      B time (1st vs 2nd half before the change)    logistic regression AUC 0.470 ± 0.036 (5 folds, ~534 training triples)
+  hadamard      B time (1st vs 2nd half before the change)    random forest       AUC 0.410 ± 0.042 (5 folds, ~534 training triples)
+  hadamard      C shuffled labels (chance level)              logistic regression AUC 0.506 ± 0.025 (5 folds, ~1206 training triples)
+  hadamard      C shuffled labels (chance level)              random forest       AUC 0.480 ± 0.023 (5 folds, ~1206 training triples)
+  concatenation A change (before vs after the change year)    logistic regression AUC 0.896 ± 0.056 (5 folds, ~1048 training triples)
+  concatenation A change (before vs after the change year)    random forest       AUC 0.931 ± 0.076 (5 folds, ~1048 training triples)
+  concatenation B time (1st vs 2nd half before the change)    logistic regression AUC 0.472 ± 0.024 (5 folds, ~534 training triples)
+  concatenation B time (1st vs 2nd half before the change)    random forest       AUC 0.404 ± 0.025 (5 folds, ~534 training triples)
+  concatenation C shuffled labels (chance level)              logistic regression AUC 0.509 ± 0.015 (5 folds, ~1206 training triples)
+  concatenation C shuffled labels (chance level)              random forest       AUC 0.488 ± 0.026 (5 folds, ~1206 training triples)
+DistMult: embedding trained in 250 s
+  hadamard      A change (before vs after the change year)    logistic regression AUC 0.444 ± 0.197 (5 folds, ~1048 training triples)
+  hadamard      A change (before vs after the change year)    random forest       AUC 0.368 ± 0.217 (5 folds, ~1048 training triples)
+  hadamard      B time (1st vs 2nd half before the change)    logistic regression AUC 0.486 ± 0.048 (5 folds, ~534 training triples)
+  hadamard      B time (1st vs 2nd half before the change)    random forest       AUC 0.475 ± 0.048 (5 folds, ~534 training triples)
+  hadamard      C shuffled labels (chance level)              logistic regression AUC 0.507 ± 0.026 (5 folds, ~1206 training triples)
+  hadamard      C shuffled labels (chance level)              random forest       AUC 0.501 ± 0.022 (5 folds, ~1206 training triples)
+  concatenation A change (before vs after the change year)    logistic regression AUC 0.473 ± 0.194 (5 folds, ~1048 training triples)
+  concatenation A change (before vs after the change year)    random forest       AUC 0.565 ± 0.262 (5 folds, ~1048 training triples)
+  concatenation B time (1st vs 2nd half before the change)    logistic regression AUC 0.445 ± 0.052 (5 folds, ~534 training triples)
+  concatenation B time (1st vs 2nd half before the change)    random forest       AUC 0.493 ± 0.035 (5 folds, ~534 training triples)
+  concatenation C shuffled labels (chance level)              logistic regression AUC 0.512 ± 0.011 (5 folds, ~1206 training triples)
+  concatenation C shuffled labels (chance level)              random forest       AUC 0.501 ± 0.027 (5 folds, ~1206 training triples)
+ComplEx: embedding trained in 538 s
+  hadamard      A change (before vs after the change year)    logistic regression AUC 0.686 ± 0.107 (5 folds, ~1048 training triples)
+  hadamard      A change (before vs after the change year)    random forest       AUC 0.777 ± 0.076 (5 folds, ~1048 training triples)
+  hadamard      B time (1st vs 2nd half before the change)    logistic regression AUC 0.461 ± 0.080 (5 folds, ~534 training triples)
+  hadamard      B time (1st vs 2nd half before the change)    random forest       AUC 0.473 ± 0.078 (5 folds, ~534 training triples)
+  hadamard      C shuffled labels (chance level)              logistic regression AUC 0.497 ± 0.023 (5 folds, ~1206 training triples)
+  hadamard      C shuffled labels (chance level)              random forest       AUC 0.496 ± 0.032 (5 folds, ~1206 training triples)
+  concatenation A change (before vs after the change year)    logistic regression AUC 0.541 ± 0.325 (5 folds, ~1048 training triples)
+  concatenation A change (before vs after the change year)    random forest       AUC 0.875 ± 0.053 (5 folds, ~1048 training triples)
+  concatenation B time (1st vs 2nd half before the change)    logistic regression AUC 0.477 ± 0.062 (5 folds, ~534 training triples)
+  concatenation B time (1st vs 2nd half before the change)    random forest       AUC 0.533 ± 0.061 (5 folds, ~534 training triples)
+  concatenation C shuffled labels (chance level)              logistic regression AUC 0.501 ± 0.018 (5 folds, ~1206 training triples)
+  concatenation C shuffled labels (chance level)              random forest       AUC 0.498 ± 0.023 (5 folds, ~1206 training triples)
+RotatE: embedding trained in 453 s
+  hadamard      A change (before vs after the change year)    logistic regression AUC 0.677 ± 0.074 (5 folds, ~1048 training triples)
+  hadamard      A change (before vs after the change year)    random forest       AUC 0.717 ± 0.078 (5 folds, ~1048 training triples)
+  hadamard      B time (1st vs 2nd half before the change)    logistic regression AUC 0.494 ± 0.044 (5 folds, ~534 training triples)
+  hadamard      B time (1st vs 2nd half before the change)    random forest       AUC 0.501 ± 0.040 (5 folds, ~534 training triples)
+  hadamard      C shuffled labels (chance level)              logistic regression AUC 0.480 ± 0.025 (5 folds, ~1206 training triples)
+  hadamard      C shuffled labels (chance level)              random forest       AUC 0.492 ± 0.015 (5 folds, ~1206 training triples)
+  concatenation A change (before vs after the change year)    logistic regression AUC 0.808 ± 0.064 (5 folds, ~1048 training triples)
+  concatenation A change (before vs after the change year)    random forest       AUC 0.789 ± 0.233 (5 folds, ~1048 training triples)
+  concatenation B time (1st vs 2nd half before the change)    logistic regression AUC 0.479 ± 0.064 (5 folds, ~534 training triples)
+  concatenation B time (1st vs 2nd half before the change)    random forest       AUC 0.458 ± 0.047 (5 folds, ~534 training triples)
+  concatenation C shuffled labels (chance level)              logistic regression AUC 0.501 ± 0.012 (5 folds, ~1206 training triples)
+  concatenation C shuffled labels (chance level)              random forest       AUC 0.493 ± 0.015 (5 folds, ~1206 training triples)
+
+comparison                                                  A change (before vs after the change year)  B time (1st vs 2nd half before the change)  C shuffled labels (chance level)
+model                    composition   classifier                                                                                                                                   
+ComplEx                  concatenation logistic regression                                       0.541                                       0.477                             0.501
+                                       random forest                                             0.875                                       0.533                             0.498
+                         hadamard      logistic regression                                       0.686                                       0.461                             0.497
+                                       random forest                                             0.777                                       0.473                             0.496
+DistMult                 concatenation logistic regression                                       0.473                                       0.445                             0.512
+                                       random forest                                             0.565                                       0.493                             0.501
+                         hadamard      logistic regression                                       0.444                                       0.486                             0.507
+                                       random forest                                             0.368                                       0.475                             0.501
+RotatE                   concatenation logistic regression                                       0.808                                       0.479                             0.501
+                                       random forest                                             0.789                                       0.458                             0.493
+                         hadamard      logistic regression                                       0.677                                       0.494                             0.480
+                                       random forest                                             0.717                                       0.501                             0.492
+TransE                   concatenation logistic regression                                       0.745                                       0.485                             0.508
+                                       random forest                                             0.651                                       0.460                             0.504
+                         hadamard      logistic regression                                       0.706                                       0.493                             0.529
+                                       random forest                                             0.682                                       0.509                             0.513
+TransH                   concatenation logistic regression                                       0.896                                       0.472                             0.509
+                                       random forest                                             0.931                                       0.404                             0.488
+                         hadamard      logistic regression                                       0.856                                       0.470                             0.506
+                                       random forest                                             0.927                                       0.410                             0.480
+random vectors (control) concatenation logistic regression                                       0.476                                       0.483                             0.528
+                                       random forest                                             0.619                                       0.512                             0.502
+                         hadamard      logistic regression                                       0.468                                       0.513                             0.519
+                                       random forest                                             0.505                                       0.517                             0.526
+
+saved C:\Users\diana\OneDrive\Desktop\Diana Thesis\checks\separability\case2__table.csv

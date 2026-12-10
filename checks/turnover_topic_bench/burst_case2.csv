@@ -1,0 +1,331 @@
+data,model,scenario,alpha,test,alarms,pos,before,delay,hit250,hit500
+case2,TransE,real order,0.025,entity,8,20 1045 1310 1975 2280 3085 3350 3595,1.0,25.0,1.0,1.0
+case2,TransE,real order,0.025,date,4,60 425 1230 2475,2.0,210.0,1.0,1.0
+case2,TransE,real order,0.025,both,4,60 645 1170 3375,2.0,150.0,1.0,1.0
+case2,TransE,real order,0.001,entity,3,20 1045 1310,1.0,25.0,1.0,1.0
+case2,TransE,real order,0.001,date,3,80 485 1350,2.0,330.0,0.0,1.0
+case2,TransE,real order,0.001,both,2,80 1045,1.0,25.0,1.0,1.0
+case2,TransE,dates shuffled,0.025,entity,4,80 465 1050 1575,,,,
+case2,TransE,dates shuffled,0.025,date,2,280 885,,,,
+case2,TransE,dates shuffled,0.025,both,2,280 885,,,,
+case2,TransE,dates shuffled,0.001,entity,1,460,,,,
+case2,TransE,dates shuffled,0.001,date,0,,,,,
+case2,TransE,dates shuffled,0.001,both,0,,,,,
+case2,TransE,dates shuffled,0.025,entity,6,180 485 830 3155 3400 3665,,,,
+case2,TransE,dates shuffled,0.025,date,0,,,,,
+case2,TransE,dates shuffled,0.025,both,0,,,,,
+case2,TransE,dates shuffled,0.001,entity,2,220 625,,,,
+case2,TransE,dates shuffled,0.001,date,0,,,,,
+case2,TransE,dates shuffled,0.001,both,0,,,,,
+case2,TransE,dates shuffled,0.025,entity,5,80 685 1230 2815 3100,,,,
+case2,TransE,dates shuffled,0.025,date,1,980,,,,
+case2,TransE,dates shuffled,0.025,both,0,,,,,
+case2,TransE,dates shuffled,0.001,entity,1,420,,,,
+case2,TransE,dates shuffled,0.001,date,0,,,,,
+case2,TransE,dates shuffled,0.001,both,0,,,,,
+case2,TransE,dates shuffled,0.025,entity,0,,,,,
+case2,TransE,dates shuffled,0.025,date,1,3700,,,,
+case2,TransE,dates shuffled,0.025,both,0,,,,,
+case2,TransE,dates shuffled,0.001,entity,0,,,,,
+case2,TransE,dates shuffled,0.001,date,0,,,,,
+case2,TransE,dates shuffled,0.001,both,0,,,,,
+case2,TransE,dates shuffled,0.025,entity,6,40 285 650 1395 1660 1905,,,,
+case2,TransE,dates shuffled,0.025,date,0,,,,,
+case2,TransE,dates shuffled,0.025,both,0,,,,,
+case2,TransE,dates shuffled,0.001,entity,0,,,,,
+case2,TransE,dates shuffled,0.001,date,0,,,,,
+case2,TransE,dates shuffled,0.001,both,0,,,,,
+case2,TransH,real order,0.025,entity,6,20 385 1050 1875 2440 2705,2.0,30.0,1.0,1.0
+case2,TransH,real order,0.025,date,3,40 485 1190,2.0,170.0,1.0,1.0
+case2,TransH,real order,0.025,both,2,40 1045,1.0,25.0,1.0,1.0
+case2,TransH,real order,0.001,entity,2,20 1045,1.0,25.0,1.0,1.0
+case2,TransH,real order,0.001,date,3,60 525 1230,2.0,210.0,1.0,1.0
+case2,TransH,real order,0.001,both,2,60 1065,1.0,45.0,1.0,1.0
+case2,TransH,dates shuffled,0.025,entity,3,60 725 1730,,,,
+case2,TransH,dates shuffled,0.025,date,2,280 845,,,,
+case2,TransH,dates shuffled,0.025,both,3,240 765 1750,,,,
+case2,TransH,dates shuffled,0.001,entity,1,280,,,,
+case2,TransH,dates shuffled,0.001,date,0,,,,,
+case2,TransH,dates shuffled,0.001,both,0,,,,,
+case2,TransH,dates shuffled,0.025,entity,2,180 825,,,,
+case2,TransH,dates shuffled,0.025,date,0,,,,,
+case2,TransH,dates shuffled,0.025,both,0,,,,,
+case2,TransH,dates shuffled,0.001,entity,1,240,,,,
+case2,TransH,dates shuffled,0.001,date,0,,,,,
+case2,TransH,dates shuffled,0.001,both,0,,,,,
+case2,TransH,dates shuffled,0.025,entity,0,,,,,
+case2,TransH,dates shuffled,0.025,date,1,980,,,,
+case2,TransH,dates shuffled,0.025,both,0,,,,,
+case2,TransH,dates shuffled,0.001,entity,0,,,,,
+case2,TransH,dates shuffled,0.001,date,0,,,,,
+case2,TransH,dates shuffled,0.001,both,0,,,,,
+case2,TransH,dates shuffled,0.025,entity,0,,,,,
+case2,TransH,dates shuffled,0.025,date,0,,,,,
+case2,TransH,dates shuffled,0.025,both,0,,,,,
+case2,TransH,dates shuffled,0.001,entity,0,,,,,
+case2,TransH,dates shuffled,0.001,date,0,,,,,
+case2,TransH,dates shuffled,0.001,both,0,,,,,
+case2,TransH,dates shuffled,0.025,entity,5,40 285 670 1375 3280,,,,
+case2,TransH,dates shuffled,0.025,date,0,,,,,
+case2,TransH,dates shuffled,0.025,both,0,,,,,
+case2,TransH,dates shuffled,0.001,entity,0,,,,,
+case2,TransH,dates shuffled,0.001,date,0,,,,,
+case2,TransH,dates shuffled,0.001,both,0,,,,,
+case2,DistMult,real order,0.025,entity,1,20,1.0,,0.0,0.0
+case2,DistMult,real order,0.025,date,4,80 445 1370 2455,2.0,350.0,0.0,1.0
+case2,DistMult,real order,0.025,both,2,580 1365,1.0,345.0,0.0,1.0
+case2,DistMult,real order,0.001,entity,1,20,1.0,,0.0,0.0
+case2,DistMult,real order,0.001,date,3,120 545 1550,2.0,530.0,0.0,0.0
+case2,DistMult,real order,0.001,both,0,,0.0,,0.0,0.0
+case2,DistMult,dates shuffled,0.025,entity,1,3780,,,,
+case2,DistMult,dates shuffled,0.025,date,0,,,,,
+case2,DistMult,dates shuffled,0.025,both,0,,,,,
+case2,DistMult,dates shuffled,0.001,entity,0,,,,,
+case2,DistMult,dates shuffled,0.001,date,0,,,,,
+case2,DistMult,dates shuffled,0.001,both,0,,,,,
+case2,DistMult,dates shuffled,0.025,entity,3,440 825 2630,,,,
+case2,DistMult,dates shuffled,0.025,date,0,,,,,
+case2,DistMult,dates shuffled,0.025,both,0,,,,,
+case2,DistMult,dates shuffled,0.001,entity,0,,,,,
+case2,DistMult,dates shuffled,0.001,date,0,,,,,
+case2,DistMult,dates shuffled,0.001,both,0,,,,,
+case2,DistMult,dates shuffled,0.025,entity,0,,,,,
+case2,DistMult,dates shuffled,0.025,date,0,,,,,
+case2,DistMult,dates shuffled,0.025,both,0,,,,,
+case2,DistMult,dates shuffled,0.001,entity,0,,,,,
+case2,DistMult,dates shuffled,0.001,date,0,,,,,
+case2,DistMult,dates shuffled,0.001,both,0,,,,,
+case2,DistMult,dates shuffled,0.025,entity,0,,,,,
+case2,DistMult,dates shuffled,0.025,date,0,,,,,
+case2,DistMult,dates shuffled,0.025,both,0,,,,,
+case2,DistMult,dates shuffled,0.001,entity,0,,,,,
+case2,DistMult,dates shuffled,0.001,date,0,,,,,
+case2,DistMult,dates shuffled,0.001,both,0,,,,,
+case2,DistMult,dates shuffled,0.025,entity,0,,,,,
+case2,DistMult,dates shuffled,0.025,date,0,,,,,
+case2,DistMult,dates shuffled,0.025,both,0,,,,,
+case2,DistMult,dates shuffled,0.001,entity,0,,,,,
+case2,DistMult,dates shuffled,0.001,date,0,,,,,
+case2,DistMult,dates shuffled,0.001,both,0,,,,,
+case2,ComplEx,real order,0.025,entity,5,20 1045 1970 3515 3820,1.0,25.0,1.0,1.0
+case2,ComplEx,real order,0.025,date,4,60 425 1210 2275,2.0,190.0,1.0,1.0
+case2,ComplEx,real order,0.025,both,2,60 1045,1.0,25.0,1.0,1.0
+case2,ComplEx,real order,0.001,entity,3,20 1045 3490,1.0,25.0,1.0,1.0
+case2,ComplEx,real order,0.001,date,4,80 525 1330 2415,2.0,310.0,0.0,1.0
+case2,ComplEx,real order,0.001,both,2,80 1045,1.0,25.0,1.0,1.0
+case2,ComplEx,dates shuffled,0.025,entity,7,240 485 1070 1335 2680 3525 3810,,,,
+case2,ComplEx,dates shuffled,0.025,date,1,360,,,,
+case2,ComplEx,dates shuffled,0.025,both,1,280,,,,
+case2,ComplEx,dates shuffled,0.001,entity,1,260,,,,
+case2,ComplEx,dates shuffled,0.001,date,0,,,,,
+case2,ComplEx,dates shuffled,0.001,both,0,,,,,
+case2,ComplEx,dates shuffled,0.025,entity,2,180 625,,,,
+case2,ComplEx,dates shuffled,0.025,date,0,,,,,
+case2,ComplEx,dates shuffled,0.025,both,0,,,,,
+case2,ComplEx,dates shuffled,0.001,entity,1,260,,,,
+case2,ComplEx,dates shuffled,0.001,date,0,,,,,
+case2,ComplEx,dates shuffled,0.001,both,0,,,,,
+case2,ComplEx,dates shuffled,0.025,entity,8,280 605 1010 1475 2160 2905 3210 3575,,,,
+case2,ComplEx,dates shuffled,0.025,date,1,980,,,,
+case2,ComplEx,dates shuffled,0.025,both,0,,,,,
+case2,ComplEx,dates shuffled,0.001,entity,0,,,,,
+case2,ComplEx,dates shuffled,0.001,date,0,,,,,
+case2,ComplEx,dates shuffled,0.001,both,0,,,,,
+case2,ComplEx,dates shuffled,0.025,entity,7,900 1145 1710 2035 2720 3065 3330,,,,
+case2,ComplEx,dates shuffled,0.025,date,0,,,,,
+case2,ComplEx,dates shuffled,0.025,both,0,,,,,
+case2,ComplEx,dates shuffled,0.001,entity,0,,,,,
+case2,ComplEx,dates shuffled,0.001,date,0,,,,,
+case2,ComplEx,dates shuffled,0.001,both,0,,,,,
+case2,ComplEx,dates shuffled,0.025,entity,4,20 285 670 1395,,,,
+case2,ComplEx,dates shuffled,0.025,date,0,,,,,
+case2,ComplEx,dates shuffled,0.025,both,0,,,,,
+case2,ComplEx,dates shuffled,0.001,entity,1,40,,,,
+case2,ComplEx,dates shuffled,0.001,date,0,,,,,
+case2,ComplEx,dates shuffled,0.001,both,0,,,,,
+case2,RotatE,real order,0.025,entity,6,20 1045 1310 1635 2980 3385,1.0,25.0,1.0,1.0
+case2,RotatE,real order,0.025,date,4,60 425 1210 2295,2.0,190.0,1.0,1.0
+case2,RotatE,real order,0.025,both,2,60 1045,1.0,25.0,1.0,1.0
+case2,RotatE,real order,0.001,entity,3,40 1045 3590,1.0,25.0,1.0,1.0
+case2,RotatE,real order,0.001,date,3,80 505 1330,2.0,310.0,0.0,1.0
+case2,RotatE,real order,0.001,both,2,80 1045,1.0,25.0,1.0,1.0
+case2,RotatE,dates shuffled,0.025,entity,6,40 545 1090 1375 1720 3525,,,,
+case2,RotatE,dates shuffled,0.025,date,2,280 865,,,,
+case2,RotatE,dates shuffled,0.025,both,1,280,,,,
+case2,RotatE,dates shuffled,0.001,entity,3,240 925 1570,,,,
+case2,RotatE,dates shuffled,0.001,date,0,,,,,
+case2,RotatE,dates shuffled,0.001,both,0,,,,,
+case2,RotatE,dates shuffled,0.025,entity,2,100 785,,,,
+case2,RotatE,dates shuffled,0.025,date,0,,,,,
+case2,RotatE,dates shuffled,0.025,both,0,,,,,
+case2,RotatE,dates shuffled,0.001,entity,2,220 1485,,,,
+case2,RotatE,dates shuffled,0.001,date,0,,,,,
+case2,RotatE,dates shuffled,0.001,both,0,,,,,
+case2,RotatE,dates shuffled,0.025,entity,5,280 565 1230 1475 1720,,,,
+case2,RotatE,dates shuffled,0.025,date,1,980,,,,
+case2,RotatE,dates shuffled,0.025,both,0,,,,,
+case2,RotatE,dates shuffled,0.001,entity,0,,,,,
+case2,RotatE,dates shuffled,0.001,date,0,,,,,
+case2,RotatE,dates shuffled,0.001,both,0,,,,,
+case2,RotatE,dates shuffled,0.025,entity,1,2460,,,,
+case2,RotatE,dates shuffled,0.025,date,0,,,,,
+case2,RotatE,dates shuffled,0.025,both,0,,,,,
+case2,RotatE,dates shuffled,0.001,entity,0,,,,,
+case2,RotatE,dates shuffled,0.001,date,0,,,,,
+case2,RotatE,dates shuffled,0.001,both,0,,,,,
+case2,RotatE,dates shuffled,0.025,entity,7,20 285 670 1355 1640 3345 3590,,,,
+case2,RotatE,dates shuffled,0.025,date,0,,,,,
+case2,RotatE,dates shuffled,0.025,both,0,,,,,
+case2,RotatE,dates shuffled,0.001,entity,1,40,,,,
+case2,RotatE,dates shuffled,0.001,date,0,,,,,
+case2,RotatE,dates shuffled,0.001,both,0,,,,,
+case2,random,real order,0.025,entity,1,680,1.0,,0.0,0.0
+case2,random,real order,0.025,date,4,80 445 1390 2395,2.0,370.0,0.0,1.0
+case2,random,real order,0.025,both,1,680,1.0,,0.0,0.0
+case2,random,real order,0.001,entity,0,,0.0,,0.0,0.0
+case2,random,real order,0.001,date,3,120 545 2170,2.0,1150.0,0.0,0.0
+case2,random,real order,0.001,both,0,,0.0,,0.0,0.0
+case2,random,real order,0.025,entity,0,,0.0,,0.0,0.0
+case2,random,real order,0.025,date,4,80 485 1390 2395,2.0,370.0,0.0,1.0
+case2,random,real order,0.025,both,0,,0.0,,0.0,0.0
+case2,random,real order,0.001,entity,0,,0.0,,0.0,0.0
+case2,random,real order,0.001,date,3,120 545 1430,2.0,410.0,0.0,1.0
+case2,random,real order,0.001,both,0,,0.0,,0.0,0.0
+case2,random,real order,0.025,entity,0,,0.0,,0.0,0.0
+case2,random,real order,0.025,date,4,80 445 1390 2475,2.0,370.0,0.0,1.0
+case2,random,real order,0.025,both,0,,0.0,,0.0,0.0
+case2,random,real order,0.001,entity,0,,0.0,,0.0,0.0
+case2,random,real order,0.001,date,3,100 545 1470,2.0,450.0,0.0,1.0
+case2,random,real order,0.001,both,0,,0.0,,0.0,0.0
+case2,random,real order,0.025,entity,0,,0.0,,0.0,0.0
+case2,random,real order,0.025,date,4,80 445 1350 2475,2.0,330.0,0.0,1.0
+case2,random,real order,0.025,both,0,,0.0,,0.0,0.0
+case2,random,real order,0.001,entity,0,,0.0,,0.0,0.0
+case2,random,real order,0.001,date,3,120 545 1490,2.0,470.0,0.0,1.0
+case2,random,real order,0.001,both,0,,0.0,,0.0,0.0
+case2,random,real order,0.025,entity,0,,0.0,,0.0,0.0
+case2,random,real order,0.025,date,4,100 485 1370 2475,2.0,350.0,0.0,1.0
+case2,random,real order,0.025,both,0,,0.0,,0.0,0.0
+case2,random,real order,0.001,entity,0,,0.0,,0.0,0.0
+case2,random,real order,0.001,date,3,120 545 1490,2.0,470.0,0.0,1.0
+case2,random,real order,0.001,both,0,,0.0,,0.0,0.0
+case2,random,real order,0.025,entity,2,100 385,2.0,,0.0,0.0
+case2,random,real order,0.025,date,4,80 445 1350 2475,2.0,330.0,0.0,1.0
+case2,random,real order,0.025,both,2,100 1085,1.0,65.0,1.0,1.0
+case2,random,real order,0.001,entity,0,,0.0,,0.0,0.0
+case2,random,real order,0.001,date,3,120 545 1470,2.0,450.0,0.0,1.0
+case2,random,real order,0.001,both,0,,0.0,,0.0,0.0
+case2,random,real order,0.025,entity,1,740,1.0,,0.0,0.0
+case2,random,real order,0.025,date,4,80 445 1350 2475,2.0,330.0,0.0,1.0
+case2,random,real order,0.025,both,1,740,1.0,,0.0,0.0
+case2,random,real order,0.001,entity,0,,0.0,,0.0,0.0
+case2,random,real order,0.001,date,3,120 545 1490,2.0,470.0,0.0,1.0
+case2,random,real order,0.001,both,0,,0.0,,0.0,0.0
+case2,random,real order,0.025,entity,0,,0.0,,0.0,0.0
+case2,random,real order,0.025,date,4,80 465 1370 2535,2.0,350.0,0.0,1.0
+case2,random,real order,0.025,both,0,,0.0,,0.0,0.0
+case2,random,real order,0.001,entity,0,,0.0,,0.0,0.0
+case2,random,real order,0.001,date,3,120 545 1550,2.0,530.0,0.0,0.0
+case2,random,real order,0.001,both,0,,0.0,,0.0,0.0
+case2,random,real order,0.025,entity,0,,0.0,,0.0,0.0
+case2,random,real order,0.025,date,4,80 445 1390 2475,2.0,370.0,0.0,1.0
+case2,random,real order,0.025,both,0,,0.0,,0.0,0.0
+case2,random,real order,0.001,entity,0,,0.0,,0.0,0.0
+case2,random,real order,0.001,date,3,120 545 2010,2.0,990.0,0.0,0.0
+case2,random,real order,0.001,both,0,,0.0,,0.0,0.0
+case2,random,real order,0.025,entity,2,1000 3145,1.0,2125.0,0.0,0.0
+case2,random,real order,0.025,date,4,80 445 1370 2455,2.0,350.0,0.0,1.0
+case2,random,real order,0.025,both,2,1000 3125,1.0,2105.0,0.0,0.0
+case2,random,real order,0.001,entity,0,,0.0,,0.0,0.0
+case2,random,real order,0.001,date,3,120 525 2070,2.0,1050.0,0.0,0.0
+case2,random,real order,0.001,both,0,,0.0,,0.0,0.0
+case2,random,real order,0.025,entity,1,2200,0.0,1180.0,0.0,0.0
+case2,random,real order,0.025,date,4,80 465 1370 2395,2.0,350.0,0.0,1.0
+case2,random,real order,0.025,both,1,2200,0.0,1180.0,0.0,0.0
+case2,random,real order,0.001,entity,0,,0.0,,0.0,0.0
+case2,random,real order,0.001,date,3,120 525 1450,2.0,430.0,0.0,1.0
+case2,random,real order,0.001,both,0,,0.0,,0.0,0.0
+case2,random,real order,0.025,entity,0,,0.0,,0.0,0.0
+case2,random,real order,0.025,date,4,80 465 1370 2535,2.0,350.0,0.0,1.0
+case2,random,real order,0.025,both,0,,0.0,,0.0,0.0
+case2,random,real order,0.001,entity,0,,0.0,,0.0,0.0
+case2,random,real order,0.001,date,3,120 565 1470,2.0,450.0,0.0,1.0
+case2,random,real order,0.001,both,0,,0.0,,0.0,0.0
+case2,random,real order,0.025,entity,0,,0.0,,0.0,0.0
+case2,random,real order,0.025,date,4,80 445 1390 2415,2.0,370.0,0.0,1.0
+case2,random,real order,0.025,both,0,,0.0,,0.0,0.0
+case2,random,real order,0.001,entity,0,,0.0,,0.0,0.0
+case2,random,real order,0.001,date,3,120 525 2130,2.0,1110.0,0.0,0.0
+case2,random,real order,0.001,both,0,,0.0,,0.0,0.0
+case2,random,real order,0.025,entity,0,,0.0,,0.0,0.0
+case2,random,real order,0.025,date,4,80 445 1350 2475,2.0,330.0,0.0,1.0
+case2,random,real order,0.025,both,0,,0.0,,0.0,0.0
+case2,random,real order,0.001,entity,0,,0.0,,0.0,0.0
+case2,random,real order,0.001,date,3,120 545 1550,2.0,530.0,0.0,0.0
+case2,random,real order,0.001,both,0,,0.0,,0.0,0.0
+case2,random,real order,0.025,entity,0,,0.0,,0.0,0.0
+case2,random,real order,0.025,date,4,80 445 1350 2475,2.0,330.0,0.0,1.0
+case2,random,real order,0.025,both,0,,0.0,,0.0,0.0
+case2,random,real order,0.001,entity,0,,0.0,,0.0,0.0
+case2,random,real order,0.001,date,3,120 545 1550,2.0,530.0,0.0,0.0
+case2,random,real order,0.001,both,0,,0.0,,0.0,0.0
+case2,random,real order,0.025,entity,0,,0.0,,0.0,0.0
+case2,random,real order,0.025,date,4,80 445 1350 2475,2.0,330.0,0.0,1.0
+case2,random,real order,0.025,both,0,,0.0,,0.0,0.0
+case2,random,real order,0.001,entity,0,,0.0,,0.0,0.0
+case2,random,real order,0.001,date,3,120 525 2010,2.0,990.0,0.0,0.0
+case2,random,real order,0.001,both,0,,0.0,,0.0,0.0
+case2,random,real order,0.025,entity,0,,0.0,,0.0,0.0
+case2,random,real order,0.025,date,4,80 465 1390 2415,2.0,370.0,0.0,1.0
+case2,random,real order,0.025,both,0,,0.0,,0.0,0.0
+case2,random,real order,0.001,entity,0,,0.0,,0.0,0.0
+case2,random,real order,0.001,date,3,120 525 1510,2.0,490.0,0.0,1.0
+case2,random,real order,0.001,both,0,,0.0,,0.0,0.0
+case2,random,real order,0.025,entity,1,920,1.0,,0.0,0.0
+case2,random,real order,0.025,date,4,80 445 1350 2395,2.0,330.0,0.0,1.0
+case2,random,real order,0.025,both,1,920,1.0,,0.0,0.0
+case2,random,real order,0.001,entity,0,,0.0,,0.0,0.0
+case2,random,real order,0.001,date,3,120 525 1430,2.0,410.0,0.0,1.0
+case2,random,real order,0.001,both,0,,0.0,,0.0,0.0
+case2,random,real order,0.025,entity,0,,0.0,,0.0,0.0
+case2,random,real order,0.025,date,4,80 445 1350 2375,2.0,330.0,0.0,1.0
+case2,random,real order,0.025,both,0,,0.0,,0.0,0.0
+case2,random,real order,0.001,entity,0,,0.0,,0.0,0.0
+case2,random,real order,0.001,date,3,120 545 1530,2.0,510.0,0.0,0.0
+case2,random,real order,0.001,both,0,,0.0,,0.0,0.0
+case2,random,real order,0.025,entity,2,80 325,2.0,,0.0,0.0
+case2,random,real order,0.025,date,4,80 445 1390 2395,2.0,370.0,0.0,1.0
+case2,random,real order,0.025,both,1,80,1.0,,0.0,0.0
+case2,random,real order,0.001,entity,0,,0.0,,0.0,0.0
+case2,random,real order,0.001,date,3,100 545 1550,2.0,530.0,0.0,0.0
+case2,random,real order,0.001,both,0,,0.0,,0.0,0.0
+case2,random,dates shuffled,0.025,entity,1,2280,,,,
+case2,random,dates shuffled,0.025,date,1,380,,,,
+case2,random,dates shuffled,0.025,both,0,,,,,
+case2,random,dates shuffled,0.001,entity,0,,,,,
+case2,random,dates shuffled,0.001,date,0,,,,,
+case2,random,dates shuffled,0.001,both,0,,,,,
+case2,random,dates shuffled,0.025,entity,0,,,,,
+case2,random,dates shuffled,0.025,date,0,,,,,
+case2,random,dates shuffled,0.025,both,0,,,,,
+case2,random,dates shuffled,0.001,entity,0,,,,,
+case2,random,dates shuffled,0.001,date,0,,,,,
+case2,random,dates shuffled,0.001,both,0,,,,,
+case2,random,dates shuffled,0.025,entity,2,1220 3345,,,,
+case2,random,dates shuffled,0.025,date,0,,,,,
+case2,random,dates shuffled,0.025,both,0,,,,,
+case2,random,dates shuffled,0.001,entity,0,,,,,
+case2,random,dates shuffled,0.001,date,0,,,,,
+case2,random,dates shuffled,0.001,both,0,,,,,
+case2,random,dates shuffled,0.025,entity,0,,,,,
+case2,random,dates shuffled,0.025,date,0,,,,,
+case2,random,dates shuffled,0.025,both,0,,,,,
+case2,random,dates shuffled,0.001,entity,0,,,,,
+case2,random,dates shuffled,0.001,date,0,,,,,
+case2,random,dates shuffled,0.001,both,0,,,,,
+case2,random,dates shuffled,0.025,entity,0,,,,,
+case2,random,dates shuffled,0.025,date,0,,,,,
+case2,random,dates shuffled,0.025,both,0,,,,,
+case2,random,dates shuffled,0.001,entity,0,,,,,
+case2,random,dates shuffled,0.001,date,0,,,,,
+case2,random,dates shuffled,0.001,both,0,,,,,

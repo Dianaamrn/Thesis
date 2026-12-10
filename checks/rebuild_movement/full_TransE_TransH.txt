@@ -1,0 +1,29 @@
+full: KG 1428493 rows, reference 22936, window 250; rebuild triggered by file row 1274862
+
+=== TransE  (epochs 2, lr 0.001, dim 32, gamma 0.5, standardize False, seed 42)
+C:\Users\diana\AppData\Local\Programs\Python\Python313\Lib\site-packages\torch\utils\data\dataloader.py:759: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  super().__init__(loader)
+A embedded in 126s
+C:\Users\diana\AppData\Local\Programs\Python\Python313\Lib\site-packages\torch\utils\data\dataloader.py:759: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  super().__init__(loader)
+reference outlier share 0.100 | window, same embedding A: 0.072
+CONTROL (same KG again): window share under old OCSVM 0.072 | entity_cos_median 1.000 | relation_cos 1.000 | feature_cos_median 1.000 | feature_norm_ratio 1.000
+C:\Users\diana\AppData\Local\Programs\Python\Python313\Lib\site-packages\torch\utils\data\dataloader.py:759: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  super().__init__(loader)
+REBUILD (+1 triple, from scratch): window share under OLD OCSVM 0.088 | under an OCSVM refitted on B 0.060 (its reference 0.100)
+   entity_cos_median -0.002 | relation_cos -0.192 | feature_cos_median 0.017 | feature_norm_ratio 0.975
+   entities whose index changed: 5826 of 97767
+
+=== TransH  (epochs 2, lr 0.001, dim 32, gamma 0.5, standardize False, seed 42)
+C:\Users\diana\AppData\Local\Programs\Python\Python313\Lib\site-packages\torch\utils\data\dataloader.py:759: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  super().__init__(loader)
+A embedded in 151s
+C:\Users\diana\AppData\Local\Programs\Python\Python313\Lib\site-packages\torch\utils\data\dataloader.py:759: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  super().__init__(loader)
+reference outlier share 0.100 | window, same embedding A: 0.136
+CONTROL (same KG again): window share under old OCSVM 0.136 | entity_cos_median 1.000 | relation_cos 1.000 | feature_cos_median 1.000 | feature_norm_ratio 1.000
+C:\Users\diana\AppData\Local\Programs\Python\Python313\Lib\site-packages\torch\utils\data\dataloader.py:759: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  super().__init__(loader)
+REBUILD (+1 triple, from scratch): window share under OLD OCSVM 0.828 | under an OCSVM refitted on B 0.120 (its reference 0.100)
+   entity_cos_median 0.084 | relation_cos -0.044 | feature_cos_median 0.043 | feature_norm_ratio 0.948
+   entities whose index changed: 5826 of 97767

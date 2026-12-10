@@ -1,0 +1,123 @@
+case2: starting graph 369,719 triples, stream 3,829 monitored triples, change year 2022, vectors: stream
+  A change (before vs after the change year): 3,829 triples, 1,020 vs 2,809, 240 diseases
+  B time (1st vs 2nd half before the change): 1,020 triples, 510 vs 510, 79 diseases
+  C shuffled labels (chance level): 3,829 triples, 1,020 vs 2,809, 240 diseases
+random vectors (control):
+  first embedding (starting graph only) in 1 s
+  hadamard: 20 warm updates (1 epochs, lr 0.001), 0 min
+  hadamard: 40 warm updates (1 epochs, lr 0.001), 0 min
+  hadamard: 60 warm updates (1 epochs, lr 0.001), 1 min
+  hadamard: 80 warm updates (1 epochs, lr 0.001), 1 min
+  hadamard: 100 warm updates (1 epochs, lr 0.001), 1 min
+  hadamard: 120 warm updates (1 epochs, lr 0.001), 1 min
+  hadamard: 140 warm updates (1 epochs, lr 0.001), 1 min
+  hadamard: 160 warm updates (1 epochs, lr 0.001), 2 min
+  hadamard: 180 warm updates (1 epochs, lr 0.001), 2 min
+  hadamard: 200 warm updates (1 epochs, lr 0.001), 2 min
+  hadamard: 212 warm updates done in 2 min
+  concatenation: 20 warm updates (1 epochs, lr 0.001), 0 min
+  concatenation: 40 warm updates (1 epochs, lr 0.001), 0 min
+  concatenation: 60 warm updates (1 epochs, lr 0.001), 1 min
+  concatenation: 80 warm updates (1 epochs, lr 0.001), 1 min
+  concatenation: 100 warm updates (1 epochs, lr 0.001), 1 min
+  concatenation: 120 warm updates (1 epochs, lr 0.001), 1 min
+  concatenation: 140 warm updates (1 epochs, lr 0.001), 1 min
+  concatenation: 160 warm updates (1 epochs, lr 0.001), 1 min
+  concatenation: 180 warm updates (1 epochs, lr 0.001), 2 min
+  concatenation: 200 warm updates (1 epochs, lr 0.001), 2 min
+  concatenation: 212 warm updates done in 2 min
+random vectors (control): vectors ready in 4.0 min
+  stream: at arrival     hadamard      A change logistic regression AUC 0.503 +- 0.036 (5 folds, ~1048 training triples)
+  stream: at arrival     hadamard      A change random forest       AUC 0.586 +- 0.087 (5 folds, ~1048 training triples)
+  stream: at arrival     hadamard      B time ( logistic regression AUC 0.504 +- 0.050 (5 folds, ~534 training triples)
+  stream: at arrival     hadamard      B time ( random forest       AUC 0.500 +- 0.008 (5 folds, ~534 training triples)
+  stream: at arrival     hadamard      C shuffl logistic regression AUC 0.489 +- 0.016 (5 folds, ~1206 training triples)
+  stream: at arrival     hadamard      C shuffl random forest       AUC 0.492 +- 0.018 (5 folds, ~1206 training triples)
+  stream: at arrival     concatenation A change logistic regression AUC 0.253 +- 0.063 (5 folds, ~1048 training triples)
+  stream: at arrival     concatenation A change random forest       AUC 0.486 +- 0.215 (5 folds, ~1048 training triples)
+  stream: at arrival     concatenation B time ( logistic regression AUC 0.439 +- 0.041 (5 folds, ~534 training triples)
+  stream: at arrival     concatenation B time ( random forest       AUC 0.448 +- 0.052 (5 folds, ~534 training triples)
+  stream: at arrival     concatenation C shuffl logistic regression AUC 0.493 +- 0.030 (5 folds, ~1206 training triples)
+  stream: at arrival     concatenation C shuffl random forest       AUC 0.504 +- 0.021 (5 folds, ~1206 training triples)
+  stream: end of stream  hadamard      A change logistic regression AUC 0.503 +- 0.036 (5 folds, ~1048 training triples)
+  stream: end of stream  hadamard      A change random forest       AUC 0.586 +- 0.087 (5 folds, ~1048 training triples)
+  stream: end of stream  hadamard      B time ( logistic regression AUC 0.504 +- 0.050 (5 folds, ~534 training triples)
+  stream: end of stream  hadamard      B time ( random forest       AUC 0.500 +- 0.008 (5 folds, ~534 training triples)
+  stream: end of stream  hadamard      C shuffl logistic regression AUC 0.489 +- 0.016 (5 folds, ~1206 training triples)
+  stream: end of stream  hadamard      C shuffl random forest       AUC 0.492 +- 0.018 (5 folds, ~1206 training triples)
+  stream: end of stream  concatenation A change logistic regression AUC 0.253 +- 0.063 (5 folds, ~1048 training triples)
+  stream: end of stream  concatenation A change random forest       AUC 0.486 +- 0.215 (5 folds, ~1048 training triples)
+  stream: end of stream  concatenation B time ( logistic regression AUC 0.439 +- 0.041 (5 folds, ~534 training triples)
+  stream: end of stream  concatenation B time ( random forest       AUC 0.448 +- 0.052 (5 folds, ~534 training triples)
+  stream: end of stream  concatenation C shuffl logistic regression AUC 0.493 +- 0.030 (5 folds, ~1206 training triples)
+  stream: end of stream  concatenation C shuffl random forest       AUC 0.504 +- 0.021 (5 folds, ~1206 training triples)
+TransH:
+  first embedding (starting graph only) in 517 s
+  hadamard: 20 warm updates (1 epochs, lr 0.0002), 3 min
+  hadamard: 40 warm updates (1 epochs, lr 0.0002), 6 min
+  hadamard: 60 warm updates (1 epochs, lr 0.0002), 9 min
+  hadamard: 80 warm updates (1 epochs, lr 0.0002), 12 min
+  hadamard: 100 warm updates (1 epochs, lr 0.0002), 14 min
+  hadamard: 120 warm updates (1 epochs, lr 0.0002), 17 min
+  hadamard: 140 warm updates (1 epochs, lr 0.0002), 20 min
+  hadamard: 160 warm updates (1 epochs, lr 0.0002), 23 min
+  hadamard: 180 warm updates (1 epochs, lr 0.0002), 27 min
+  hadamard: 200 warm updates (1 epochs, lr 0.0002), 30 min
+  hadamard: 212 warm updates done in 31 min
+  concatenation: 20 warm updates (5 epochs, lr 0.0002), 13 min
+  concatenation: 40 warm updates (5 epochs, lr 0.0002), 26 min
+  concatenation: 60 warm updates (5 epochs, lr 0.0002), 39 min
+  concatenation: 80 warm updates (5 epochs, lr 0.0002), 51 min
+  concatenation: 100 warm updates (5 epochs, lr 0.0002), 64 min
+  concatenation: 120 warm updates (5 epochs, lr 0.0002), 76 min
+  concatenation: 140 warm updates (5 epochs, lr 0.0002), 88 min
+  concatenation: 160 warm updates (5 epochs, lr 0.0002), 101 min
+  concatenation: 180 warm updates (5 epochs, lr 0.0002), 113 min
+  concatenation: 200 warm updates (5 epochs, lr 0.0002), 125 min
+  concatenation: 212 warm updates done in 133 min
+TransH: vectors ready in 172.6 min
+  stream: at arrival     hadamard      A change logistic regression AUC 0.942 +- 0.024 (5 folds, ~1048 training triples)
+  stream: at arrival     hadamard      A change random forest       AUC 0.997 +- 0.003 (5 folds, ~1048 training triples)
+  stream: at arrival     hadamard      B time ( logistic regression AUC 0.860 +- 0.058 (5 folds, ~534 training triples)
+  stream: at arrival     hadamard      B time ( random forest       AUC 0.895 +- 0.070 (5 folds, ~534 training triples)
+  stream: at arrival     hadamard      C shuffl logistic regression AUC 0.528 +- 0.017 (5 folds, ~1206 training triples)
+  stream: at arrival     hadamard      C shuffl random forest       AUC 0.502 +- 0.018 (5 folds, ~1206 training triples)
+  stream: at arrival     concatenation A change logistic regression AUC 1.000 +- 0.000 (5 folds, ~1048 training triples)
+  stream: at arrival     concatenation A change random forest       AUC 1.000 +- 0.000 (5 folds, ~1048 training triples)
+  stream: at arrival     concatenation B time ( logistic regression AUC 0.998 +- 0.002 (5 folds, ~534 training triples)
+  stream: at arrival     concatenation B time ( random forest       AUC 1.000 +- 0.000 (5 folds, ~534 training triples)
+  stream: at arrival     concatenation C shuffl logistic regression AUC 0.503 +- 0.026 (5 folds, ~1206 training triples)
+  stream: at arrival     concatenation C shuffl random forest       AUC 0.484 +- 0.024 (5 folds, ~1206 training triples)
+  stream: end of stream  hadamard      A change logistic regression AUC 0.872 +- 0.073 (5 folds, ~1048 training triples)
+  stream: end of stream  hadamard      A change random forest       AUC 0.899 +- 0.059 (5 folds, ~1048 training triples)
+  stream: end of stream  hadamard      B time ( logistic regression AUC 0.478 +- 0.067 (5 folds, ~534 training triples)
+  stream: end of stream  hadamard      B time ( random forest       AUC 0.441 +- 0.043 (5 folds, ~534 training triples)
+  stream: end of stream  hadamard      C shuffl logistic regression AUC 0.489 +- 0.012 (5 folds, ~1206 training triples)
+  stream: end of stream  hadamard      C shuffl random forest       AUC 0.486 +- 0.030 (5 folds, ~1206 training triples)
+  stream: end of stream  concatenation A change logistic regression AUC 0.897 +- 0.069 (5 folds, ~1048 training triples)
+  stream: end of stream  concatenation A change random forest       AUC 0.947 +- 0.055 (5 folds, ~1048 training triples)
+  stream: end of stream  concatenation B time ( logistic regression AUC 0.465 +- 0.082 (5 folds, ~534 training triples)
+  stream: end of stream  concatenation B time ( random forest       AUC 0.420 +- 0.068 (5 folds, ~534 training triples)
+  stream: end of stream  concatenation C shuffl logistic regression AUC 0.488 +- 0.019 (5 folds, ~1206 training triples)
+  stream: end of stream  concatenation C shuffl random forest       AUC 0.492 +- 0.036 (5 folds, ~1206 training triples)
+
+comparison                                                                        A change (before vs after the change year)  B time (1st vs 2nd half before the change)  C shuffled labels (chance level)
+vectors               model                    composition   classifier                                                                                                                                   
+stream: at arrival    TransH                   concatenation logistic regression                                       1.000                                       0.998                             0.503
+                                                             random forest                                             1.000                                       1.000                             0.484
+                                               hadamard      logistic regression                                       0.942                                       0.860                             0.528
+                                                             random forest                                             0.997                                       0.895                             0.502
+                      random vectors (control) concatenation logistic regression                                       0.253                                       0.439                             0.493
+                                                             random forest                                             0.486                                       0.448                             0.504
+                                               hadamard      logistic regression                                       0.503                                       0.504                             0.489
+                                                             random forest                                             0.586                                       0.500                             0.492
+stream: end of stream TransH                   concatenation logistic regression                                       0.897                                       0.465                             0.488
+                                                             random forest                                             0.947                                       0.420                             0.492
+                                               hadamard      logistic regression                                       0.872                                       0.478                             0.489
+                                                             random forest                                             0.899                                       0.441                             0.486
+                      random vectors (control) concatenation logistic regression                                       0.253                                       0.439                             0.493
+                                                             random forest                                             0.486                                       0.448                             0.504
+                                               hadamard      logistic regression                                       0.503                                       0.504                             0.489
+                                                             random forest                                             0.586                                       0.500                             0.492
+
+saved C:\Users\diana\OneDrive\Desktop\Diana Thesis\checks\separability\case2__table__stream.csv

@@ -1,0 +1,141 @@
+data,model,scenario,detector,pos,alarms,before,delay,hit250
+case2,TransE,time order,entity a=0.025,20 1045 1310 1975 2280 3085 3350 3595,8,1.0,25.0,True
+case2,TransE,time order,entity a=0.001,20 1045 1310,3,1.0,25.0,True
+case2,TransE,time order,svm,40 1145,2,1.0,125.0,True
+case2,TransE,shuffled,entity a=0.025,620 3345,2,,,
+case2,TransE,shuffled,entity a=0.001,,0,,,
+case2,TransE,shuffled,svm,,0,,,
+case2,TransE,shuffled,entity a=0.025,2100,1,,,
+case2,TransE,shuffled,entity a=0.001,,0,,,
+case2,TransE,shuffled,svm,140,1,,,
+case2,TransE,shuffled,entity a=0.025,200,1,,,
+case2,TransE,shuffled,entity a=0.001,,0,,,
+case2,TransE,shuffled,svm,,0,,,
+case2,TransE,shuffled,entity a=0.025,,0,,,
+case2,TransE,shuffled,entity a=0.001,,0,,,
+case2,TransE,shuffled,svm,,0,,,
+case2,TransE,shuffled,entity a=0.025,100,1,,,
+case2,TransE,shuffled,entity a=0.001,,0,,,
+case2,TransE,shuffled,svm,1600,1,,,
+case2,TransH,time order,entity a=0.025,20 385 1050 1875 2440 2705,6,2.0,30.0,True
+case2,TransH,time order,entity a=0.001,20 1045,2,1.0,25.0,True
+case2,TransH,time order,svm,40 425 1110 1695 2460,5,2.0,90.0,True
+case2,TransH,shuffled,entity a=0.025,820 2145 2390,3,,,
+case2,TransH,shuffled,entity a=0.001,,0,,,
+case2,TransH,shuffled,svm,,0,,,
+case2,TransH,shuffled,entity a=0.025,780,1,,,
+case2,TransH,shuffled,entity a=0.001,,0,,,
+case2,TransH,shuffled,svm,,0,,,
+case2,TransH,shuffled,entity a=0.025,680 3085,2,,,
+case2,TransH,shuffled,entity a=0.001,,0,,,
+case2,TransH,shuffled,svm,600 1125,2,,,
+case2,TransH,shuffled,entity a=0.025,,0,,,
+case2,TransH,shuffled,entity a=0.001,,0,,,
+case2,TransH,shuffled,svm,,0,,,
+case2,TransH,shuffled,entity a=0.025,,0,,,
+case2,TransH,shuffled,entity a=0.001,,0,,,
+case2,TransH,shuffled,svm,440,1,,,
+case2,DistMult,time order,entity a=0.025,20,1,1.0,,False
+case2,DistMult,time order,entity a=0.001,20,1,1.0,,False
+case2,DistMult,time order,svm,60 1165 1750,3,1.0,145.0,True
+case2,DistMult,shuffled,entity a=0.025,780 1765 3630,3,,,
+case2,DistMult,shuffled,entity a=0.001,,0,,,
+case2,DistMult,shuffled,svm,,0,,,
+case2,DistMult,shuffled,entity a=0.025,2300 2885,2,,,
+case2,DistMult,shuffled,entity a=0.001,2880,1,,,
+case2,DistMult,shuffled,svm,,0,,,
+case2,DistMult,shuffled,entity a=0.025,460 1725,2,,,
+case2,DistMult,shuffled,entity a=0.001,,0,,,
+case2,DistMult,shuffled,svm,,0,,,
+case2,DistMult,shuffled,entity a=0.025,2560 2825,2,,,
+case2,DistMult,shuffled,entity a=0.001,,0,,,
+case2,DistMult,shuffled,svm,,0,,,
+case2,DistMult,shuffled,entity a=0.025,2940,1,,,
+case2,DistMult,shuffled,entity a=0.001,,0,,,
+case2,DistMult,shuffled,svm,,0,,,
+case2,ComplEx,time order,entity a=0.025,20 1045 1970 3515 3820,5,1.0,25.0,True
+case2,ComplEx,time order,entity a=0.001,20 1045 3490,3,1.0,25.0,True
+case2,ComplEx,time order,svm,40 1125,2,1.0,105.0,True
+case2,ComplEx,shuffled,entity a=0.025,,0,,,
+case2,ComplEx,shuffled,entity a=0.001,,0,,,
+case2,ComplEx,shuffled,svm,,0,,,
+case2,ComplEx,shuffled,entity a=0.025,,0,,,
+case2,ComplEx,shuffled,entity a=0.001,,0,,,
+case2,ComplEx,shuffled,svm,2320 2925,2,,,
+case2,ComplEx,shuffled,entity a=0.025,1400,1,,,
+case2,ComplEx,shuffled,entity a=0.001,,0,,,
+case2,ComplEx,shuffled,svm,,0,,,
+case2,ComplEx,shuffled,entity a=0.025,700,1,,,
+case2,ComplEx,shuffled,entity a=0.001,,0,,,
+case2,ComplEx,shuffled,svm,,0,,,
+case2,ComplEx,shuffled,entity a=0.025,80 965,2,,,
+case2,ComplEx,shuffled,entity a=0.001,,0,,,
+case2,ComplEx,shuffled,svm,,0,,,
+case2,RotatE,time order,entity a=0.025,20 1045 1310 1635 2980 3385,6,1.0,25.0,True
+case2,RotatE,time order,entity a=0.001,40 1045 3590,3,1.0,25.0,True
+case2,RotatE,time order,svm,20 1065,2,1.0,45.0,True
+case2,RotatE,shuffled,entity a=0.025,80 645 3310,3,,,
+case2,RotatE,shuffled,entity a=0.001,,0,,,
+case2,RotatE,shuffled,svm,,0,,,
+case2,RotatE,shuffled,entity a=0.025,40,1,,,
+case2,RotatE,shuffled,entity a=0.001,,0,,,
+case2,RotatE,shuffled,svm,,0,,,
+case2,RotatE,shuffled,entity a=0.025,1740,1,,,
+case2,RotatE,shuffled,entity a=0.001,,0,,,
+case2,RotatE,shuffled,svm,,0,,,
+case2,RotatE,shuffled,entity a=0.025,,0,,,
+case2,RotatE,shuffled,entity a=0.001,,0,,,
+case2,RotatE,shuffled,svm,1160,1,,,
+case2,RotatE,shuffled,entity a=0.025,1080 2625,2,,,
+case2,RotatE,shuffled,entity a=0.001,,0,,,
+case2,RotatE,shuffled,svm,,0,,,
+case2,random,time order,entity a=0.025,680,1,1.0,,False
+case2,random,time order,entity a=0.001,,0,0.0,,False
+case2,random,time order,entity a=0.025,,0,0.0,,False
+case2,random,time order,entity a=0.001,,0,0.0,,False
+case2,random,time order,entity a=0.025,,0,0.0,,False
+case2,random,time order,entity a=0.001,,0,0.0,,False
+case2,random,time order,entity a=0.025,,0,0.0,,False
+case2,random,time order,entity a=0.001,,0,0.0,,False
+case2,random,time order,entity a=0.025,,0,0.0,,False
+case2,random,time order,entity a=0.001,,0,0.0,,False
+case2,random,time order,entity a=0.025,100 385,2,2.0,,False
+case2,random,time order,entity a=0.001,,0,0.0,,False
+case2,random,time order,entity a=0.025,740,1,1.0,,False
+case2,random,time order,entity a=0.001,,0,0.0,,False
+case2,random,time order,entity a=0.025,,0,0.0,,False
+case2,random,time order,entity a=0.001,,0,0.0,,False
+case2,random,time order,entity a=0.025,,0,0.0,,False
+case2,random,time order,entity a=0.001,,0,0.0,,False
+case2,random,time order,entity a=0.025,1000 3145,2,1.0,2125.0,False
+case2,random,time order,entity a=0.001,,0,0.0,,False
+case2,random,time order,entity a=0.025,2200,1,0.0,1180.0,False
+case2,random,time order,entity a=0.001,,0,0.0,,False
+case2,random,time order,entity a=0.025,,0,0.0,,False
+case2,random,time order,entity a=0.001,,0,0.0,,False
+case2,random,time order,entity a=0.025,,0,0.0,,False
+case2,random,time order,entity a=0.001,,0,0.0,,False
+case2,random,time order,entity a=0.025,,0,0.0,,False
+case2,random,time order,entity a=0.001,,0,0.0,,False
+case2,random,time order,entity a=0.025,,0,0.0,,False
+case2,random,time order,entity a=0.001,,0,0.0,,False
+case2,random,time order,entity a=0.025,,0,0.0,,False
+case2,random,time order,entity a=0.001,,0,0.0,,False
+case2,random,time order,entity a=0.025,,0,0.0,,False
+case2,random,time order,entity a=0.001,,0,0.0,,False
+case2,random,time order,entity a=0.025,920,1,1.0,,False
+case2,random,time order,entity a=0.001,,0,0.0,,False
+case2,random,time order,entity a=0.025,,0,0.0,,False
+case2,random,time order,entity a=0.001,,0,0.0,,False
+case2,random,time order,entity a=0.025,80 325,2,2.0,,False
+case2,random,time order,entity a=0.001,,0,0.0,,False
+case2,random,shuffled,entity a=0.025,2280 3045,2,,,
+case2,random,shuffled,entity a=0.001,3140,1,,,
+case2,random,shuffled,entity a=0.025,,0,,,
+case2,random,shuffled,entity a=0.001,,0,,,
+case2,random,shuffled,entity a=0.025,1080,1,,,
+case2,random,shuffled,entity a=0.001,,0,,,
+case2,random,shuffled,entity a=0.025,,0,,,
+case2,random,shuffled,entity a=0.001,,0,,,
+case2,random,shuffled,entity a=0.025,2600,1,,,
+case2,random,shuffled,entity a=0.001,,0,,,

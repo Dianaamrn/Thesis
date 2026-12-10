@@ -1,0 +1,57 @@
+                                    alarms  before   delay  hit250  hit500
+scenario       alpha test   group                                         
+dates shuffled 0.001 both   random    0.00     NaN     NaN     NaN     NaN
+                            real      0.00     NaN     NaN     NaN     NaN
+                     date   random    0.00     NaN     NaN     NaN     NaN
+                            real      0.00     NaN     NaN     NaN     NaN
+                     entity random    0.00     NaN     NaN     NaN     NaN
+                            real      2.52     NaN     NaN     NaN     NaN
+               0.025 both   random    0.00     NaN     NaN     NaN     NaN
+                            real      0.20     NaN     NaN     NaN     NaN
+                     date   random    0.00     NaN     NaN     NaN     NaN
+                            real      0.20     NaN     NaN     NaN     NaN
+                     entity random    0.60     NaN     NaN     NaN     NaN
+                            real      3.20     NaN     NaN     NaN     NaN
+real order     0.001 both   random    0.00    0.00     NaN    0.00    0.00
+                            real      1.00    0.00  114.00    1.00    1.00
+                     date   random    0.05    0.00  194.00    0.05    0.05
+                            real      1.00    0.00  114.00    1.00    1.00
+                     entity random    0.05    0.05     NaN    0.00    0.00
+                            real      2.80    1.80   35.00    1.00    1.00
+               0.025 both   random    0.05    0.00  174.00    0.05    0.05
+                            real      1.00    0.00   58.00    1.00    1.00
+                     date   random    0.95    0.00  155.05    0.95    0.95
+                            real      1.00    0.00   58.00    1.00    1.00
+                     entity random    0.30    0.30     NaN    0.00    0.00
+                            real      3.20    2.40   50.25    0.80    0.80
+        model  alpha    test             pos
+0      TransE  0.025  entity      40 325 570
+1      TransE  0.025    date             620
+2      TransE  0.025    both             620
+3      TransE  0.001  entity      40 345 590
+4      TransE  0.001    date             680
+5      TransE  0.001    both             680
+36     TransH  0.025  entity      20 285 570
+37     TransH  0.025    date             600
+38     TransH  0.025    both             600
+39     TransH  0.001  entity          40 585
+40     TransH  0.001    date             640
+41     TransH  0.001    both             660
+72   DistMult  0.025  entity  20 265 510 755
+73   DistMult  0.025    date             620
+74   DistMult  0.025    both             620
+75   DistMult  0.001  entity     120 365 630
+76   DistMult  0.001    date             680
+77   DistMult  0.001    both             680
+108   ComplEx  0.025  entity      20 265 570
+109   ComplEx  0.025    date             620
+110   ComplEx  0.025    both             620
+111   ComplEx  0.001  entity      40 345 590
+112   ComplEx  0.001    date             680
+113   ComplEx  0.001    both             660
+144    RotatE  0.025  entity      20 265 550
+145    RotatE  0.025    date             660
+146    RotatE  0.025    both             660
+147    RotatE  0.001  entity     120 365 610
+148    RotatE  0.001    date             720
+149    RotatE  0.001    both             720

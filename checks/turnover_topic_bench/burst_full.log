@@ -1,0 +1,62 @@
+                                          alarms  before   delay  hit250  hit500
+scenario             alpha test   group                                         
+continue             0.001 both   random    0.00    0.00     NaN    0.00    0.00
+                                  real      0.06    0.04  370.00    0.00    0.02
+                           date   random    0.00    0.00     NaN    0.00    0.00
+                                  real      0.04    0.04     NaN    0.00    0.00
+                           entity random    0.20    0.20     NaN    0.00    0.00
+                                  real      9.56    6.80   99.20    0.94    1.00
+                     0.025 both   random    0.30    0.10  472.50    0.00    0.10
+                                  real      0.92    0.76  318.57    0.08    0.10
+                           date   random    0.30    0.10  660.00    0.00    0.00
+                                  real      0.92    0.76  225.00    0.10    0.14
+                           entity random    0.70    0.60  550.00    0.00    0.00
+                                  real     10.44    7.40  137.00    1.00    1.00
+dates shuffled       0.001 both   random    0.00     NaN     NaN     NaN     NaN
+                                  real      0.12     NaN     NaN     NaN     NaN
+                           date   random    0.00     NaN     NaN     NaN     NaN
+                                  real      0.12     NaN     NaN     NaN     NaN
+                           entity random    0.00     NaN     NaN     NaN     NaN
+                                  real     31.72     NaN     NaN     NaN     NaN
+                     0.025 both   random    0.20     NaN     NaN     NaN     NaN
+                                  real      0.76     NaN     NaN     NaN     NaN
+                           date   random    0.80     NaN     NaN     NaN     NaN
+                                  real      0.88     NaN     NaN     NaN     NaN
+                           entity random    1.00     NaN     NaN     NaN     NaN
+                                  real     34.20     NaN     NaN     NaN     NaN
+real order           0.001 both   random    0.00     NaN     NaN     NaN     NaN
+                                  real      0.40     NaN     NaN     NaN     NaN
+                           date   random    0.00     NaN     NaN     NaN     NaN
+                                  real      0.20     NaN     NaN     NaN     NaN
+                           entity random    0.00     NaN     NaN     NaN     NaN
+                                  real     31.60     NaN     NaN     NaN     NaN
+                     0.025 both   random    0.00     NaN     NaN     NaN     NaN
+                                  real      1.60     NaN     NaN     NaN     NaN
+                           date   random    1.00     NaN     NaN     NaN     NaN
+                                  real      1.80     NaN     NaN     NaN     NaN
+                           entity random    0.00     NaN     NaN     NaN     NaN
+                                  real     33.80     NaN     NaN     NaN     NaN
+shuffled inside year 0.001 both   random    0.00     NaN     NaN     NaN     NaN
+                                  real      0.07     NaN     NaN     NaN     NaN
+                           date   random    0.00     NaN     NaN     NaN     NaN
+                                  real      0.07     NaN     NaN     NaN     NaN
+                           entity random    0.33     NaN     NaN     NaN     NaN
+                                  real     10.07     NaN     NaN     NaN     NaN
+                     0.025 both   random    0.33     NaN     NaN     NaN     NaN
+                                  real      1.20     NaN     NaN     NaN     NaN
+                           date   random    1.00     NaN     NaN     NaN     NaN
+                                  real      1.20     NaN     NaN     NaN     NaN
+                           entity random    1.33     NaN     NaN     NaN     NaN
+                                  real     12.87     NaN     NaN     NaN     NaN
+topic                0.001 both   random    0.00    0.00     NaN    0.00    0.00
+                                  real      1.04    0.04  205.40    0.90    1.00
+                           date   random    1.00    0.00  318.00    0.40    0.90
+                                  real      1.04    0.04  206.60    0.92    1.00
+                           entity random    0.20    0.20     NaN    0.00    0.00
+                                  real      9.14    6.80   84.40    0.98    1.00
+                     0.025 both   random    0.20    0.10  310.00    0.00    0.10
+                                  real      1.76    0.76  174.60    0.92    1.00
+                           date   random    1.10    0.10  234.50    0.80    1.00
+                                  real      1.80    0.76  171.40    0.94    1.00
+                           entity random    0.70    0.60  310.00    0.00    0.10
+                                  real     10.00    7.40  134.20    1.00    1.00

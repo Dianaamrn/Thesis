@@ -1,0 +1,12 @@
+22936 reference triples, 32 numbers each
+one gene vector (length 1): mean |value| 0.1512, largest 0.4546
+Hadamard features, raw (Antoine): mean |value| 0.00367 | smallest -0.0697 | largest 0.0516 | mean of each column ~ 0.00063 | mean st. dev. of a column 0.00493 | mean distance between two triples 0.0486
+after standardization (ours): mean |value| 0.73682 | smallest -5.6728 | largest 4.9592 | mean of each column ~ 0.00000 | mean st. dev. of a column 1.00000 | mean distance between two triples 7.9304
+Antoine: raw, gamma 0.5: mean kernel value between two triples 0.9988 (1 = identical); smallest 0.9937
+ours: standardized, gamma 1/32: mean kernel value between two triples 0.1502 (1 = identical); smallest 0.0104
+gene vectors: smallest value -0.4546, largest 0.4539, mean |value| 0.1512
+Concatenation features, raw (Antoine): mean |value| 0.15022 | smallest -0.4712 | largest 0.5188 | mean of each column ~ 0.08300 | mean st. dev. of a column 0.11076 | mean distance between two triples 1.8796
+Concatenation after standardization (ours): mean |value| 0.56671 | smallest -3.0551 | largest 3.3410 | mean of each column ~ 0.00000 | mean st. dev. of a column 0.66667 | mean distance between two triples 11.2980
+constant columns (relation block): 0 of 96; gamma scale = 1/64.0
+Concatenation, Antoine: raw, gamma 0.5: mean kernel value 0.1754; smallest 0.0507; largest 0.7297
+Concatenation, ours: standardized, gamma scale: mean kernel value 0.1408; smallest 0.0346; largest 0.7016

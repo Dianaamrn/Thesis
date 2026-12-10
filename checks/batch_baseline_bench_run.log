@@ -1,0 +1,32 @@
+13:39:16 full TransE: 8755 scorable triples, jobs so far 136
+13:39:17 full TransH: 8755 scorable triples, jobs so far 224
+13:39:18 full DistMult: 8755 scorable triples, jobs so far 312
+13:39:18 full ComplEx: 8755 scorable triples, jobs so far 400
+13:39:19 full RotatE: 8755 scorable triples, jobs so far 488
+13:39:20 full_random random: 8755 scorable triples, jobs so far 576
+13:39:20 576 replay jobs x 10 settings, 10 workers
+13:39:27 25/576 jobs (0.1 min)
+13:39:31 50/576 jobs (0.2 min)
+13:39:32 75/576 jobs (0.2 min)
+13:39:39 100/576 jobs (0.3 min)
+13:39:39 125/576 jobs (0.3 min)
+13:39:39 150/576 jobs (0.3 min)
+13:39:39 175/576 jobs (0.3 min)
+13:39:43 200/576 jobs (0.4 min)
+13:39:43 225/576 jobs (0.4 min)
+13:39:45 250/576 jobs (0.4 min)
+13:39:49 275/576 jobs (0.5 min)
+13:39:49 300/576 jobs (0.5 min)
+13:39:51 325/576 jobs (0.5 min)
+13:39:51 350/576 jobs (0.5 min)
+13:39:57 375/576 jobs (0.6 min)
+13:39:57 400/576 jobs (0.6 min)
+13:39:59 425/576 jobs (0.6 min)
+13:40:04 450/576 jobs (0.7 min)
+13:40:04 475/576 jobs (0.7 min)
+13:40:04 500/576 jobs (0.7 min)
+13:40:05 525/576 jobs (0.7 min)
+13:40:13 550/576 jobs (0.9 min)
+13:40:13 575/576 jobs (0.9 min)
+13:40:13 576/576 jobs (0.9 min)
+saved C:\Users\diana\OneDrive\Desktop\Diana Thesis\checks\batch_baseline_bench

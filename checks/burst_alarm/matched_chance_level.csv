@@ -1,0 +1,21 @@
+setting,stream,runs,alarm_in_2001_2500,rate_tests_1_2000,rate_tests_2001_2750,tests_post
+Prof. every 5th (i80p),no change,30,0.97,0.233,0.17,395
+Prof. every 5th (i80p),sudden,30,0.87,0.233,0.14,458
+Prof. every 5th (i80p),gradual,30,0.97,0.233,0.143,435
+A whole dates,no change,30,0.67,0.065,0.058,703
+A whole dates,sudden,30,0.7,0.065,0.046,753
+A whole dates,gradual,30,0.77,0.065,0.063,663
+B alpha 0.001,no change,30,0.5,0.034,0.026,878
+B alpha 0.001,sudden,30,0.23,0.034,0.014,1020
+B alpha 0.001,gradual,30,0.57,0.034,0.031,862
+C weekly,no change,30,0.87,0.044,0.028,1524
+C weekly,sudden,30,0.63,0.044,0.029,1392
+C weekly,gradual,30,0.9,0.044,0.009,5184
+D kept out,no change,30,0.77,0.072,0.065,660
+D kept out,sudden,30,0.57,0.072,0.051,689
+D kept out,gradual,30,0.73,0.072,0.068,620
+E neighbour,no change,30,0.8,0.071,0.069,637
+E neighbour,sudden,30,0.73,0.071,0.063,651
+E neighbour,gradual,30,0.8,0.071,0.065,658
+"A, single triples",no change,30,0.1,0.023,0.006,1068
+"A, single triples",sudden,28,0.64,0.022,0.024,848

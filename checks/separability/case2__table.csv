@@ -1,0 +1,73 @@
+dataset,model,composition,comparison,classifier,auc_mean,auc_sd,folds,mean_train_triples,n
+case2,random vectors (control),hadamard,A change (before vs after the change year),logistic regression,0.468,0.036,5,1048,3829
+case2,random vectors (control),hadamard,A change (before vs after the change year),random forest,0.505,0.091,5,1048,3829
+case2,random vectors (control),hadamard,B time (1st vs 2nd half before the change),logistic regression,0.513,0.05,5,534,1020
+case2,random vectors (control),hadamard,B time (1st vs 2nd half before the change),random forest,0.517,0.076,5,534,1020
+case2,random vectors (control),hadamard,C shuffled labels (chance level),logistic regression,0.519,0.02,5,1206,3829
+case2,random vectors (control),hadamard,C shuffled labels (chance level),random forest,0.526,0.011,5,1206,3829
+case2,random vectors (control),concatenation,A change (before vs after the change year),logistic regression,0.476,0.257,5,1048,3829
+case2,random vectors (control),concatenation,A change (before vs after the change year),random forest,0.619,0.123,5,1048,3829
+case2,random vectors (control),concatenation,B time (1st vs 2nd half before the change),logistic regression,0.483,0.044,5,534,1020
+case2,random vectors (control),concatenation,B time (1st vs 2nd half before the change),random forest,0.512,0.042,5,534,1020
+case2,random vectors (control),concatenation,C shuffled labels (chance level),logistic regression,0.528,0.017,5,1206,3829
+case2,random vectors (control),concatenation,C shuffled labels (chance level),random forest,0.502,0.019,5,1206,3829
+case2,TransE,hadamard,A change (before vs after the change year),logistic regression,0.706,0.07,5,1048,3829
+case2,TransE,hadamard,A change (before vs after the change year),random forest,0.682,0.154,5,1048,3829
+case2,TransE,hadamard,B time (1st vs 2nd half before the change),logistic regression,0.493,0.061,5,534,1020
+case2,TransE,hadamard,B time (1st vs 2nd half before the change),random forest,0.509,0.056,5,534,1020
+case2,TransE,hadamard,C shuffled labels (chance level),logistic regression,0.529,0.018,5,1206,3829
+case2,TransE,hadamard,C shuffled labels (chance level),random forest,0.513,0.012,5,1206,3829
+case2,TransE,concatenation,A change (before vs after the change year),logistic regression,0.745,0.051,5,1048,3829
+case2,TransE,concatenation,A change (before vs after the change year),random forest,0.651,0.234,5,1048,3829
+case2,TransE,concatenation,B time (1st vs 2nd half before the change),logistic regression,0.485,0.061,5,534,1020
+case2,TransE,concatenation,B time (1st vs 2nd half before the change),random forest,0.46,0.023,5,534,1020
+case2,TransE,concatenation,C shuffled labels (chance level),logistic regression,0.508,0.011,5,1206,3829
+case2,TransE,concatenation,C shuffled labels (chance level),random forest,0.504,0.011,5,1206,3829
+case2,TransH,hadamard,A change (before vs after the change year),logistic regression,0.856,0.054,5,1048,3829
+case2,TransH,hadamard,A change (before vs after the change year),random forest,0.927,0.054,5,1048,3829
+case2,TransH,hadamard,B time (1st vs 2nd half before the change),logistic regression,0.47,0.036,5,534,1020
+case2,TransH,hadamard,B time (1st vs 2nd half before the change),random forest,0.41,0.042,5,534,1020
+case2,TransH,hadamard,C shuffled labels (chance level),logistic regression,0.506,0.025,5,1206,3829
+case2,TransH,hadamard,C shuffled labels (chance level),random forest,0.48,0.023,5,1206,3829
+case2,TransH,concatenation,A change (before vs after the change year),logistic regression,0.896,0.056,5,1048,3829
+case2,TransH,concatenation,A change (before vs after the change year),random forest,0.931,0.076,5,1048,3829
+case2,TransH,concatenation,B time (1st vs 2nd half before the change),logistic regression,0.472,0.024,5,534,1020
+case2,TransH,concatenation,B time (1st vs 2nd half before the change),random forest,0.404,0.025,5,534,1020
+case2,TransH,concatenation,C shuffled labels (chance level),logistic regression,0.509,0.015,5,1206,3829
+case2,TransH,concatenation,C shuffled labels (chance level),random forest,0.488,0.026,5,1206,3829
+case2,DistMult,hadamard,A change (before vs after the change year),logistic regression,0.444,0.197,5,1048,3829
+case2,DistMult,hadamard,A change (before vs after the change year),random forest,0.368,0.217,5,1048,3829
+case2,DistMult,hadamard,B time (1st vs 2nd half before the change),logistic regression,0.486,0.048,5,534,1020
+case2,DistMult,hadamard,B time (1st vs 2nd half before the change),random forest,0.475,0.048,5,534,1020
+case2,DistMult,hadamard,C shuffled labels (chance level),logistic regression,0.507,0.026,5,1206,3829
+case2,DistMult,hadamard,C shuffled labels (chance level),random forest,0.501,0.022,5,1206,3829
+case2,DistMult,concatenation,A change (before vs after the change year),logistic regression,0.473,0.194,5,1048,3829
+case2,DistMult,concatenation,A change (before vs after the change year),random forest,0.565,0.262,5,1048,3829
+case2,DistMult,concatenation,B time (1st vs 2nd half before the change),logistic regression,0.445,0.052,5,534,1020
+case2,DistMult,concatenation,B time (1st vs 2nd half before the change),random forest,0.493,0.035,5,534,1020
+case2,DistMult,concatenation,C shuffled labels (chance level),logistic regression,0.512,0.011,5,1206,3829
+case2,DistMult,concatenation,C shuffled labels (chance level),random forest,0.501,0.027,5,1206,3829
+case2,ComplEx,hadamard,A change (before vs after the change year),logistic regression,0.686,0.107,5,1048,3829
+case2,ComplEx,hadamard,A change (before vs after the change year),random forest,0.777,0.076,5,1048,3829
+case2,ComplEx,hadamard,B time (1st vs 2nd half before the change),logistic regression,0.461,0.08,5,534,1020
+case2,ComplEx,hadamard,B time (1st vs 2nd half before the change),random forest,0.473,0.078,5,534,1020
+case2,ComplEx,hadamard,C shuffled labels (chance level),logistic regression,0.497,0.023,5,1206,3829
+case2,ComplEx,hadamard,C shuffled labels (chance level),random forest,0.496,0.032,5,1206,3829
+case2,ComplEx,concatenation,A change (before vs after the change year),logistic regression,0.541,0.325,5,1048,3829
+case2,ComplEx,concatenation,A change (before vs after the change year),random forest,0.875,0.053,5,1048,3829
+case2,ComplEx,concatenation,B time (1st vs 2nd half before the change),logistic regression,0.477,0.062,5,534,1020
+case2,ComplEx,concatenation,B time (1st vs 2nd half before the change),random forest,0.533,0.061,5,534,1020
+case2,ComplEx,concatenation,C shuffled labels (chance level),logistic regression,0.501,0.018,5,1206,3829
+case2,ComplEx,concatenation,C shuffled labels (chance level),random forest,0.498,0.023,5,1206,3829
+case2,RotatE,hadamard,A change (before vs after the change year),logistic regression,0.677,0.074,5,1048,3829
+case2,RotatE,hadamard,A change (before vs after the change year),random forest,0.717,0.078,5,1048,3829
+case2,RotatE,hadamard,B time (1st vs 2nd half before the change),logistic regression,0.494,0.044,5,534,1020
+case2,RotatE,hadamard,B time (1st vs 2nd half before the change),random forest,0.501,0.04,5,534,1020
+case2,RotatE,hadamard,C shuffled labels (chance level),logistic regression,0.48,0.025,5,1206,3829
+case2,RotatE,hadamard,C shuffled labels (chance level),random forest,0.492,0.015,5,1206,3829
+case2,RotatE,concatenation,A change (before vs after the change year),logistic regression,0.808,0.064,5,1048,3829
+case2,RotatE,concatenation,A change (before vs after the change year),random forest,0.789,0.233,5,1048,3829
+case2,RotatE,concatenation,B time (1st vs 2nd half before the change),logistic regression,0.479,0.064,5,534,1020
+case2,RotatE,concatenation,B time (1st vs 2nd half before the change),random forest,0.458,0.047,5,534,1020
+case2,RotatE,concatenation,C shuffled labels (chance level),logistic regression,0.501,0.012,5,1206,3829
+case2,RotatE,concatenation,C shuffled labels (chance level),random forest,0.493,0.015,5,1206,3829

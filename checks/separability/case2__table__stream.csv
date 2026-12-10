@@ -1,0 +1,49 @@
+dataset,vectors,model,composition,comparison,classifier,auc_mean,auc_sd,folds,mean_train_triples,n
+case2,stream: at arrival,random vectors (control),hadamard,A change (before vs after the change year),logistic regression,0.503,0.036,5,1048,3829
+case2,stream: at arrival,random vectors (control),hadamard,A change (before vs after the change year),random forest,0.586,0.087,5,1048,3829
+case2,stream: at arrival,random vectors (control),hadamard,B time (1st vs 2nd half before the change),logistic regression,0.504,0.05,5,534,1020
+case2,stream: at arrival,random vectors (control),hadamard,B time (1st vs 2nd half before the change),random forest,0.5,0.008,5,534,1020
+case2,stream: at arrival,random vectors (control),hadamard,C shuffled labels (chance level),logistic regression,0.489,0.016,5,1206,3829
+case2,stream: at arrival,random vectors (control),hadamard,C shuffled labels (chance level),random forest,0.492,0.018,5,1206,3829
+case2,stream: at arrival,random vectors (control),concatenation,A change (before vs after the change year),logistic regression,0.253,0.063,5,1048,3829
+case2,stream: at arrival,random vectors (control),concatenation,A change (before vs after the change year),random forest,0.486,0.215,5,1048,3829
+case2,stream: at arrival,random vectors (control),concatenation,B time (1st vs 2nd half before the change),logistic regression,0.439,0.041,5,534,1020
+case2,stream: at arrival,random vectors (control),concatenation,B time (1st vs 2nd half before the change),random forest,0.448,0.052,5,534,1020
+case2,stream: at arrival,random vectors (control),concatenation,C shuffled labels (chance level),logistic regression,0.493,0.03,5,1206,3829
+case2,stream: at arrival,random vectors (control),concatenation,C shuffled labels (chance level),random forest,0.504,0.021,5,1206,3829
+case2,stream: end of stream,random vectors (control),hadamard,A change (before vs after the change year),logistic regression,0.503,0.036,5,1048,3829
+case2,stream: end of stream,random vectors (control),hadamard,A change (before vs after the change year),random forest,0.586,0.087,5,1048,3829
+case2,stream: end of stream,random vectors (control),hadamard,B time (1st vs 2nd half before the change),logistic regression,0.504,0.05,5,534,1020
+case2,stream: end of stream,random vectors (control),hadamard,B time (1st vs 2nd half before the change),random forest,0.5,0.008,5,534,1020
+case2,stream: end of stream,random vectors (control),hadamard,C shuffled labels (chance level),logistic regression,0.489,0.016,5,1206,3829
+case2,stream: end of stream,random vectors (control),hadamard,C shuffled labels (chance level),random forest,0.492,0.018,5,1206,3829
+case2,stream: end of stream,random vectors (control),concatenation,A change (before vs after the change year),logistic regression,0.253,0.063,5,1048,3829
+case2,stream: end of stream,random vectors (control),concatenation,A change (before vs after the change year),random forest,0.486,0.215,5,1048,3829
+case2,stream: end of stream,random vectors (control),concatenation,B time (1st vs 2nd half before the change),logistic regression,0.439,0.041,5,534,1020
+case2,stream: end of stream,random vectors (control),concatenation,B time (1st vs 2nd half before the change),random forest,0.448,0.052,5,534,1020
+case2,stream: end of stream,random vectors (control),concatenation,C shuffled labels (chance level),logistic regression,0.493,0.03,5,1206,3829
+case2,stream: end of stream,random vectors (control),concatenation,C shuffled labels (chance level),random forest,0.504,0.021,5,1206,3829
+case2,stream: at arrival,TransH,hadamard,A change (before vs after the change year),logistic regression,0.942,0.024,5,1048,3829
+case2,stream: at arrival,TransH,hadamard,A change (before vs after the change year),random forest,0.997,0.003,5,1048,3829
+case2,stream: at arrival,TransH,hadamard,B time (1st vs 2nd half before the change),logistic regression,0.86,0.058,5,534,1020
+case2,stream: at arrival,TransH,hadamard,B time (1st vs 2nd half before the change),random forest,0.895,0.07,5,534,1020
+case2,stream: at arrival,TransH,hadamard,C shuffled labels (chance level),logistic regression,0.528,0.017,5,1206,3829
+case2,stream: at arrival,TransH,hadamard,C shuffled labels (chance level),random forest,0.502,0.018,5,1206,3829
+case2,stream: at arrival,TransH,concatenation,A change (before vs after the change year),logistic regression,1.0,0.0,5,1048,3829
+case2,stream: at arrival,TransH,concatenation,A change (before vs after the change year),random forest,1.0,0.0,5,1048,3829
+case2,stream: at arrival,TransH,concatenation,B time (1st vs 2nd half before the change),logistic regression,0.998,0.002,5,534,1020
+case2,stream: at arrival,TransH,concatenation,B time (1st vs 2nd half before the change),random forest,1.0,0.0,5,534,1020
+case2,stream: at arrival,TransH,concatenation,C shuffled labels (chance level),logistic regression,0.503,0.026,5,1206,3829
+case2,stream: at arrival,TransH,concatenation,C shuffled labels (chance level),random forest,0.484,0.024,5,1206,3829
+case2,stream: end of stream,TransH,hadamard,A change (before vs after the change year),logistic regression,0.872,0.073,5,1048,3829
+case2,stream: end of stream,TransH,hadamard,A change (before vs after the change year),random forest,0.899,0.059,5,1048,3829
+case2,stream: end of stream,TransH,hadamard,B time (1st vs 2nd half before the change),logistic regression,0.478,0.067,5,534,1020
+case2,stream: end of stream,TransH,hadamard,B time (1st vs 2nd half before the change),random forest,0.441,0.043,5,534,1020
+case2,stream: end of stream,TransH,hadamard,C shuffled labels (chance level),logistic regression,0.489,0.012,5,1206,3829
+case2,stream: end of stream,TransH,hadamard,C shuffled labels (chance level),random forest,0.486,0.03,5,1206,3829
+case2,stream: end of stream,TransH,concatenation,A change (before vs after the change year),logistic regression,0.897,0.069,5,1048,3829
+case2,stream: end of stream,TransH,concatenation,A change (before vs after the change year),random forest,0.947,0.055,5,1048,3829
+case2,stream: end of stream,TransH,concatenation,B time (1st vs 2nd half before the change),logistic regression,0.465,0.082,5,534,1020
+case2,stream: end of stream,TransH,concatenation,B time (1st vs 2nd half before the change),random forest,0.42,0.068,5,534,1020
+case2,stream: end of stream,TransH,concatenation,C shuffled labels (chance level),logistic regression,0.488,0.019,5,1206,3829
+case2,stream: end of stream,TransH,concatenation,C shuffled labels (chance level),random forest,0.492,0.036,5,1206,3829

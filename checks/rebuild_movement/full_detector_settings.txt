@@ -1,0 +1,29 @@
+full: reference period 22936 triples; detector adazor z-test alpha 0.025; 200 repetitions
+C:\Users\diana\AppData\Local\Programs\Python\Python313\Lib\site-packages\torch\utils\data\dataloader.py:759: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  super().__init__(loader)
+
+===== TransE   Hadamard feature values: median |x| 0.00175, median distance between two triples 0.04598
+--- Antoine (no scaling, gamma 0.5)
+T1 kernel between two triples: median 0.9989, 5th-95th percentile 0.9978-0.9994
+T2 no drift: in-sample baseline 0.100 | window (unseen, same period) 0.111 | held-out baseline 0.112
+   Z-test alarms: in-sample baseline 1/200 | held-out baseline 0/200
+T3 rebuild: old SVM on the window, before 0.072 -> after one rebuild 0.088 (reference 0.100)
+--- ours (StandardScaler, gamma scale)
+T1 kernel between two triples: median 0.1379, 5th-95th percentile 0.0632-0.2670
+T2 no drift: in-sample baseline 0.153 | window (unseen, same period) 0.317 | held-out baseline 0.318
+   Z-test alarms: in-sample baseline 184/200 | held-out baseline 5/200
+T3 rebuild: old SVM on the window, before 0.108 -> after one rebuild 1.000 (reference 0.100)
+C:\Users\diana\AppData\Local\Programs\Python\Python313\Lib\site-packages\torch\utils\data\dataloader.py:759: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  super().__init__(loader)
+
+===== TransH   Hadamard feature values: median |x| 0.00178, median distance between two triples 0.01723
+--- Antoine (no scaling, gamma 0.5)
+T1 kernel between two triples: median 0.9998, 5th-95th percentile 0.9991-1.0000
+T2 no drift: in-sample baseline 0.101 | window (unseen, same period) 0.109 | held-out baseline 0.109
+   Z-test alarms: in-sample baseline 0/200 | held-out baseline 0/200
+T3 rebuild: old SVM on the window, before 0.136 -> after one rebuild 0.828 (reference 0.100)
+--- ours (StandardScaler, gamma scale)
+T1 kernel between two triples: median 0.2045, 5th-95th percentile 0.0041-0.9731
+T2 no drift: in-sample baseline 0.114 | window (unseen, same period) 0.229 | held-out baseline 0.227
+   Z-test alarms: in-sample baseline 129/200 | held-out baseline 0/200
+T3 rebuild: old SVM on the window, before 0.148 -> after one rebuild 1.000 (reference 0.100)

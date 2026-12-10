@@ -1,0 +1,1153 @@
+data,model,scenario,detector,pos,alarms,before,delay,hit250
+full,TransE,time order,entity a=0.025,40 285 530 775 1020 1305 1550 1795 2040 2285 2530 2795 3040 3285 3530 3775 4020 4265 4530 4795 5040 5285 5530 5775 6020 6265 6510 6755 7000 7245 7490 7735 7980 8225 8490,35,,,
+full,TransE,time order,entity a=0.001,40 285 530 775 1020 1325 1590 1835 2100 2365 2610 2855 3100 3345 3610 3875 4120 4365 4610 4855 5100 5345 5670 5915 6160 6405 6650 6895 7160 7405 7650 7915 8160 8405,34,,,
+full,TransE,time order,svm,420 745 990 1315 1620 2025 2490 2835 3300 4005 4290 4655 4920 5565 5910 6695 6980 7345 7910 8215 8500,21,,,
+full,TransE,shuffled,entity a=0.025,2940 7365,2,,,
+full,TransE,shuffled,entity a=0.001,,0,,,
+full,TransE,shuffled,svm,,0,,,
+full,TransE,shuffled,entity a=0.025,,0,,,
+full,TransE,shuffled,entity a=0.001,,0,,,
+full,TransE,shuffled,svm,,0,,,
+full,TransE,shuffled,entity a=0.025,8320,1,,,
+full,TransE,shuffled,entity a=0.001,,0,,,
+full,TransE,shuffled,svm,,0,,,
+full,TransE,same,entity a=0.025,,0,0.0,,False
+full,TransE,same,entity a=0.001,,0,0.0,,False
+full,TransE,same,svm,,0,0.0,,False
+full,TransE,turnover,entity a=0.025,2220,1,0.0,470.0,False
+full,TransE,turnover,entity a=0.001,,0,0.0,,False
+full,TransE,turnover,svm,,0,0.0,,False
+full,TransE,topic,entity a=0.025,1820,1,0.0,70.0,True
+full,TransE,topic,entity a=0.001,1860,1,0.0,110.0,True
+full,TransE,topic,svm,,0,0.0,,False
+full,TransE,same,entity a=0.025,,0,0.0,,False
+full,TransE,same,entity a=0.001,,0,0.0,,False
+full,TransE,same,svm,,0,0.0,,False
+full,TransE,turnover,entity a=0.025,2040 2305,2,0.0,290.0,False
+full,TransE,turnover,entity a=0.001,,0,0.0,,False
+full,TransE,turnover,svm,,0,0.0,,False
+full,TransE,topic,entity a=0.025,1780,1,0.0,30.0,True
+full,TransE,topic,entity a=0.001,1800,1,0.0,50.0,True
+full,TransE,topic,svm,,0,0.0,,False
+full,TransE,same,entity a=0.025,,0,0.0,,False
+full,TransE,same,entity a=0.001,,0,0.0,,False
+full,TransE,same,svm,,0,0.0,,False
+full,TransE,turnover,entity a=0.025,,0,0.0,,False
+full,TransE,turnover,entity a=0.001,,0,0.0,,False
+full,TransE,turnover,svm,,0,0.0,,False
+full,TransE,topic,entity a=0.025,1820,1,0.0,70.0,True
+full,TransE,topic,entity a=0.001,1840,1,0.0,90.0,True
+full,TransE,topic,svm,,0,0.0,,False
+full,TransE,same,entity a=0.025,1260,1,1.0,,False
+full,TransE,same,entity a=0.001,,0,0.0,,False
+full,TransE,same,svm,,0,0.0,,False
+full,TransE,turnover,entity a=0.025,1260,1,1.0,,False
+full,TransE,turnover,entity a=0.001,,0,0.0,,False
+full,TransE,turnover,svm,,0,0.0,,False
+full,TransE,topic,entity a=0.025,1260 1785,2,1.0,35.0,True
+full,TransE,topic,entity a=0.001,1820,1,0.0,70.0,True
+full,TransE,topic,svm,,0,0.0,,False
+full,TransE,same,entity a=0.025,,0,0.0,,False
+full,TransE,same,entity a=0.001,,0,0.0,,False
+full,TransE,same,svm,,0,0.0,,False
+full,TransE,turnover,entity a=0.025,,0,0.0,,False
+full,TransE,turnover,entity a=0.001,,0,0.0,,False
+full,TransE,turnover,svm,,0,0.0,,False
+full,TransE,topic,entity a=0.025,1820,1,0.0,70.0,True
+full,TransE,topic,entity a=0.001,1820,1,0.0,70.0,True
+full,TransE,topic,svm,,0,0.0,,False
+full,TransE,same,entity a=0.025,1040,1,1.0,,False
+full,TransE,same,entity a=0.001,,0,0.0,,False
+full,TransE,same,svm,1600,1,1.0,,False
+full,TransE,turnover,entity a=0.025,1040,1,1.0,,False
+full,TransE,turnover,entity a=0.001,,0,0.0,,False
+full,TransE,turnover,svm,1600,1,1.0,,False
+full,TransE,topic,entity a=0.025,1040 1825 2090,3,1.0,75.0,True
+full,TransE,topic,entity a=0.001,1840,1,0.0,90.0,True
+full,TransE,topic,svm,1600,1,1.0,,False
+full,TransE,same,entity a=0.025,,0,0.0,,False
+full,TransE,same,entity a=0.001,,0,0.0,,False
+full,TransE,same,svm,,0,0.0,,False
+full,TransE,turnover,entity a=0.025,,0,0.0,,False
+full,TransE,turnover,entity a=0.001,,0,0.0,,False
+full,TransE,turnover,svm,,0,0.0,,False
+full,TransE,topic,entity a=0.025,1800,1,0.0,50.0,True
+full,TransE,topic,entity a=0.001,1820,1,0.0,70.0,True
+full,TransE,topic,svm,,0,0.0,,False
+full,TransE,same,entity a=0.025,40 1665,2,2.0,,False
+full,TransE,same,entity a=0.001,,0,0.0,,False
+full,TransE,same,svm,,0,0.0,,False
+full,TransE,turnover,entity a=0.025,40 1665,2,2.0,,False
+full,TransE,turnover,entity a=0.001,,0,0.0,,False
+full,TransE,turnover,svm,,0,0.0,,False
+full,TransE,topic,entity a=0.025,40 1665 1910,3,2.0,160.0,True
+full,TransE,topic,entity a=0.001,1820,1,0.0,70.0,True
+full,TransE,topic,svm,2060,1,0.0,310.0,False
+full,TransE,same,entity a=0.025,,0,0.0,,False
+full,TransE,same,entity a=0.001,,0,0.0,,False
+full,TransE,same,svm,,0,0.0,,False
+full,TransE,turnover,entity a=0.025,,0,0.0,,False
+full,TransE,turnover,entity a=0.001,,0,0.0,,False
+full,TransE,turnover,svm,,0,0.0,,False
+full,TransE,topic,entity a=0.025,1800,1,0.0,50.0,True
+full,TransE,topic,entity a=0.001,1820,1,0.0,70.0,True
+full,TransE,topic,svm,,0,0.0,,False
+full,TransE,same,entity a=0.025,1780 2065,2,0.0,30.0,True
+full,TransE,same,entity a=0.001,,0,0.0,,False
+full,TransE,same,svm,,0,0.0,,False
+full,TransE,turnover,entity a=0.025,,0,0.0,,False
+full,TransE,turnover,entity a=0.001,,0,0.0,,False
+full,TransE,turnover,svm,,0,0.0,,False
+full,TransE,topic,entity a=0.025,1780,1,0.0,30.0,True
+full,TransE,topic,entity a=0.001,1800,1,0.0,50.0,True
+full,TransE,topic,svm,,0,0.0,,False
+full,TransE,same,entity a=0.025,2440,1,0.0,690.0,False
+full,TransE,same,entity a=0.001,,0,0.0,,False
+full,TransE,same,svm,100,1,1.0,,False
+full,TransE,turnover,entity a=0.025,1760,1,0.0,10.0,True
+full,TransE,turnover,entity a=0.001,,0,0.0,,False
+full,TransE,turnover,svm,100,1,1.0,,False
+full,TransE,topic,entity a=0.025,1760 2005 2250,3,0.0,10.0,True
+full,TransE,topic,entity a=0.001,1820,1,0.0,70.0,True
+full,TransE,topic,svm,100,1,1.0,,False
+full,TransE,same,entity a=0.025,,0,0.0,,False
+full,TransE,same,entity a=0.001,,0,0.0,,False
+full,TransE,same,svm,360,1,1.0,,False
+full,TransE,turnover,entity a=0.025,,0,0.0,,False
+full,TransE,turnover,entity a=0.001,,0,0.0,,False
+full,TransE,turnover,svm,360,1,1.0,,False
+full,TransE,topic,entity a=0.025,1820,1,0.0,70.0,True
+full,TransE,topic,entity a=0.001,1840,1,0.0,90.0,True
+full,TransE,topic,svm,360,1,1.0,,False
+full,TransE,same,entity a=0.025,1160,1,1.0,,False
+full,TransE,same,entity a=0.001,,0,0.0,,False
+full,TransE,same,svm,,0,0.0,,False
+full,TransE,turnover,entity a=0.025,1160,1,1.0,,False
+full,TransE,turnover,entity a=0.001,2480,1,0.0,730.0,False
+full,TransE,turnover,svm,,0,0.0,,False
+full,TransE,topic,entity a=0.025,1160 1785,2,1.0,35.0,True
+full,TransE,topic,entity a=0.001,1820,1,0.0,70.0,True
+full,TransE,topic,svm,,0,0.0,,False
+full,TransE,same,entity a=0.025,,0,0.0,,False
+full,TransE,same,entity a=0.001,,0,0.0,,False
+full,TransE,same,svm,,0,0.0,,False
+full,TransE,turnover,entity a=0.025,,0,0.0,,False
+full,TransE,turnover,entity a=0.001,,0,0.0,,False
+full,TransE,turnover,svm,,0,0.0,,False
+full,TransE,topic,entity a=0.025,1780,1,0.0,30.0,True
+full,TransE,topic,entity a=0.001,1800,1,0.0,50.0,True
+full,TransE,topic,svm,,0,0.0,,False
+full,TransE,same,entity a=0.025,660 1025,2,2.0,,False
+full,TransE,same,entity a=0.001,940,1,1.0,,False
+full,TransE,same,svm,,0,0.0,,False
+full,TransE,turnover,entity a=0.025,660 1025,2,2.0,,False
+full,TransE,turnover,entity a=0.001,940,1,1.0,,False
+full,TransE,turnover,svm,2020,1,0.0,270.0,False
+full,TransE,topic,entity a=0.025,660 1025 1790 2035 2340,5,2.0,40.0,True
+full,TransE,topic,entity a=0.001,940 1805,2,1.0,55.0,True
+full,TransE,topic,svm,,0,0.0,,False
+full,TransE,same,entity a=0.025,,0,0.0,,False
+full,TransE,same,entity a=0.001,,0,0.0,,False
+full,TransE,same,svm,,0,0.0,,False
+full,TransE,turnover,entity a=0.025,,0,0.0,,False
+full,TransE,turnover,entity a=0.001,,0,0.0,,False
+full,TransE,turnover,svm,,0,0.0,,False
+full,TransE,topic,entity a=0.025,1820,1,0.0,70.0,True
+full,TransE,topic,entity a=0.001,1860,1,0.0,110.0,True
+full,TransE,topic,svm,,0,0.0,,False
+full,TransE,same,entity a=0.025,,0,0.0,,False
+full,TransE,same,entity a=0.001,,0,0.0,,False
+full,TransE,same,svm,,0,0.0,,False
+full,TransE,turnover,entity a=0.025,,0,0.0,,False
+full,TransE,turnover,entity a=0.001,,0,0.0,,False
+full,TransE,turnover,svm,,0,0.0,,False
+full,TransE,topic,entity a=0.025,1800,1,0.0,50.0,True
+full,TransE,topic,entity a=0.001,1820,1,0.0,70.0,True
+full,TransE,topic,svm,,0,0.0,,False
+full,TransE,same,entity a=0.025,,0,0.0,,False
+full,TransE,same,entity a=0.001,,0,0.0,,False
+full,TransE,same,svm,,0,0.0,,False
+full,TransE,turnover,entity a=0.025,,0,0.0,,False
+full,TransE,turnover,entity a=0.001,,0,0.0,,False
+full,TransE,turnover,svm,,0,0.0,,False
+full,TransE,topic,entity a=0.025,1840 2465,2,0.0,90.0,True
+full,TransE,topic,entity a=0.001,1860,1,0.0,110.0,True
+full,TransE,topic,svm,,0,0.0,,False
+full,TransE,same,entity a=0.025,,0,0.0,,False
+full,TransE,same,entity a=0.001,,0,0.0,,False
+full,TransE,same,svm,,0,0.0,,False
+full,TransE,turnover,entity a=0.025,,0,0.0,,False
+full,TransE,turnover,entity a=0.001,,0,0.0,,False
+full,TransE,turnover,svm,,0,0.0,,False
+full,TransE,topic,entity a=0.025,1800,1,0.0,50.0,True
+full,TransE,topic,entity a=0.001,1820,1,0.0,70.0,True
+full,TransE,topic,svm,,0,0.0,,False
+full,TransE,same,entity a=0.025,,0,0.0,,False
+full,TransE,same,entity a=0.001,,0,0.0,,False
+full,TransE,same,svm,660,1,1.0,,False
+full,TransE,turnover,entity a=0.025,,0,0.0,,False
+full,TransE,turnover,entity a=0.001,,0,0.0,,False
+full,TransE,turnover,svm,660,1,1.0,,False
+full,TransE,topic,entity a=0.025,1800,1,0.0,50.0,True
+full,TransE,topic,entity a=0.001,1820,1,0.0,70.0,True
+full,TransE,topic,svm,660,1,1.0,,False
+full,TransH,time order,entity a=0.025,40 285 530 775 1020 1305 1610 1915 2200 2485 2730 2975 3220 3545 3790 4055 4300 4545 4790 5055 5300 5565 5870 6135 6440 6685 6930 7195 7440 7705 7950 8215,32,,,
+full,TransH,time order,entity a=0.001,60 345 610 935 1460 1725 1970 2235 2480 2725 2970 3215 3560 3805 4130 4395 4640 4885 6170 6435 6680 6925 7170 7455 7840 8165 8410,27,,,
+full,TransH,time order,svm,160 1065 2190 2975 4240 4485 4790 5055 5300 5565 5850 6235 6720 7005 7970 8215,16,,,
+full,TransH,shuffled,entity a=0.025,1580,1,,,
+full,TransH,shuffled,entity a=0.001,,0,,,
+full,TransH,shuffled,svm,,0,,,
+full,TransH,shuffled,entity a=0.025,1500,1,,,
+full,TransH,shuffled,entity a=0.001,,0,,,
+full,TransH,shuffled,svm,,0,,,
+full,TransH,shuffled,entity a=0.025,,0,,,
+full,TransH,shuffled,entity a=0.001,,0,,,
+full,TransH,shuffled,svm,440,1,,,
+full,TransH,same,entity a=0.025,620,1,1.0,,False
+full,TransH,same,entity a=0.001,,0,0.0,,False
+full,TransH,same,svm,,0,0.0,,False
+full,TransH,turnover,entity a=0.025,620,1,1.0,,False
+full,TransH,turnover,entity a=0.001,,0,0.0,,False
+full,TransH,turnover,svm,,0,0.0,,False
+full,TransH,topic,entity a=0.025,620 1785,2,1.0,35.0,True
+full,TransH,topic,entity a=0.001,1820,1,0.0,70.0,True
+full,TransH,topic,svm,,0,0.0,,False
+full,TransH,same,entity a=0.025,,0,0.0,,False
+full,TransH,same,entity a=0.001,,0,0.0,,False
+full,TransH,same,svm,,0,0.0,,False
+full,TransH,turnover,entity a=0.025,2140,1,0.0,390.0,False
+full,TransH,turnover,entity a=0.001,,0,0.0,,False
+full,TransH,turnover,svm,,0,0.0,,False
+full,TransH,topic,entity a=0.025,1780,1,0.0,30.0,True
+full,TransH,topic,entity a=0.001,1800,1,0.0,50.0,True
+full,TransH,topic,svm,,0,0.0,,False
+full,TransH,same,entity a=0.025,580,1,1.0,,False
+full,TransH,same,entity a=0.001,,0,0.0,,False
+full,TransH,same,svm,,0,0.0,,False
+full,TransH,turnover,entity a=0.025,580,1,1.0,,False
+full,TransH,turnover,entity a=0.001,,0,0.0,,False
+full,TransH,turnover,svm,,0,0.0,,False
+full,TransH,topic,entity a=0.025,580 1785,2,1.0,35.0,True
+full,TransH,topic,entity a=0.001,1820,1,0.0,70.0,True
+full,TransH,topic,svm,1940,1,0.0,190.0,True
+full,TransH,same,entity a=0.025,1320 1965,2,1.0,215.0,True
+full,TransH,same,entity a=0.001,,0,0.0,,False
+full,TransH,same,svm,,0,0.0,,False
+full,TransH,turnover,entity a=0.025,1320,1,1.0,,False
+full,TransH,turnover,entity a=0.001,2140,1,0.0,390.0,False
+full,TransH,turnover,svm,,0,0.0,,False
+full,TransH,topic,entity a=0.025,1320 1765 2010,3,1.0,15.0,True
+full,TransH,topic,entity a=0.001,1820,1,0.0,70.0,True
+full,TransH,topic,svm,,0,0.0,,False
+full,TransH,same,entity a=0.025,,0,0.0,,False
+full,TransH,same,entity a=0.001,,0,0.0,,False
+full,TransH,same,svm,,0,0.0,,False
+full,TransH,turnover,entity a=0.025,,0,0.0,,False
+full,TransH,turnover,entity a=0.001,,0,0.0,,False
+full,TransH,turnover,svm,,0,0.0,,False
+full,TransH,topic,entity a=0.025,1800,1,0.0,50.0,True
+full,TransH,topic,entity a=0.001,1820,1,0.0,70.0,True
+full,TransH,topic,svm,,0,0.0,,False
+full,TransH,same,entity a=0.025,,0,0.0,,False
+full,TransH,same,entity a=0.001,,0,0.0,,False
+full,TransH,same,svm,1640,1,1.0,,False
+full,TransH,turnover,entity a=0.025,,0,0.0,,False
+full,TransH,turnover,entity a=0.001,,0,0.0,,False
+full,TransH,turnover,svm,1640 2165,2,1.0,415.0,False
+full,TransH,topic,entity a=0.025,1800 2085,2,0.0,50.0,True
+full,TransH,topic,entity a=0.001,1820,1,0.0,70.0,True
+full,TransH,topic,svm,1640,1,1.0,,False
+full,TransH,same,entity a=0.025,,0,0.0,,False
+full,TransH,same,entity a=0.001,,0,0.0,,False
+full,TransH,same,svm,,0,0.0,,False
+full,TransH,turnover,entity a=0.025,,0,0.0,,False
+full,TransH,turnover,entity a=0.001,,0,0.0,,False
+full,TransH,turnover,svm,,0,0.0,,False
+full,TransH,topic,entity a=0.025,1800,1,0.0,50.0,True
+full,TransH,topic,entity a=0.001,1820,1,0.0,70.0,True
+full,TransH,topic,svm,,0,0.0,,False
+full,TransH,same,entity a=0.025,20 285 1170,3,3.0,,False
+full,TransH,same,entity a=0.001,,0,0.0,,False
+full,TransH,same,svm,,0,0.0,,False
+full,TransH,turnover,entity a=0.025,20 285 1170 1875,4,3.0,125.0,True
+full,TransH,turnover,entity a=0.001,,0,0.0,,False
+full,TransH,turnover,svm,,0,0.0,,False
+full,TransH,topic,entity a=0.025,20 285 1170 1795,4,3.0,45.0,True
+full,TransH,topic,entity a=0.001,1800,1,0.0,50.0,True
+full,TransH,topic,svm,,0,0.0,,False
+full,TransH,same,entity a=0.025,1240,1,1.0,,False
+full,TransH,same,entity a=0.001,,0,0.0,,False
+full,TransH,same,svm,1220,1,1.0,,False
+full,TransH,turnover,entity a=0.025,1240,1,1.0,,False
+full,TransH,turnover,entity a=0.001,,0,0.0,,False
+full,TransH,turnover,svm,1220,1,1.0,,False
+full,TransH,topic,entity a=0.025,1240 1785 2070,3,1.0,35.0,True
+full,TransH,topic,entity a=0.001,1800,1,0.0,50.0,True
+full,TransH,topic,svm,1220 1985,2,1.0,235.0,True
+full,TransH,same,entity a=0.025,1320,1,1.0,,False
+full,TransH,same,entity a=0.001,,0,0.0,,False
+full,TransH,same,svm,,0,0.0,,False
+full,TransH,turnover,entity a=0.025,1320,1,1.0,,False
+full,TransH,turnover,entity a=0.001,,0,0.0,,False
+full,TransH,turnover,svm,,0,0.0,,False
+full,TransH,topic,entity a=0.025,1320 1785,2,1.0,35.0,True
+full,TransH,topic,entity a=0.001,1800,1,0.0,50.0,True
+full,TransH,topic,svm,,0,0.0,,False
+full,TransH,same,entity a=0.025,,0,0.0,,False
+full,TransH,same,entity a=0.001,,0,0.0,,False
+full,TransH,same,svm,,0,0.0,,False
+full,TransH,turnover,entity a=0.025,,0,0.0,,False
+full,TransH,turnover,entity a=0.001,,0,0.0,,False
+full,TransH,turnover,svm,,0,0.0,,False
+full,TransH,topic,entity a=0.025,1820,1,0.0,70.0,True
+full,TransH,topic,entity a=0.001,1840,1,0.0,90.0,True
+full,TransH,topic,svm,,0,0.0,,False
+full,TransH,same,entity a=0.025,1260,1,1.0,,False
+full,TransH,same,entity a=0.001,,0,0.0,,False
+full,TransH,same,svm,,0,0.0,,False
+full,TransH,turnover,entity a=0.025,1260 1805,2,1.0,55.0,True
+full,TransH,turnover,entity a=0.001,,0,0.0,,False
+full,TransH,turnover,svm,,0,0.0,,False
+full,TransH,topic,entity a=0.025,1260 1785,2,1.0,35.0,True
+full,TransH,topic,entity a=0.001,1820,1,0.0,70.0,True
+full,TransH,topic,svm,,0,0.0,,False
+full,TransH,same,entity a=0.025,2020,1,0.0,270.0,False
+full,TransH,same,entity a=0.001,,0,0.0,,False
+full,TransH,same,svm,,0,0.0,,False
+full,TransH,turnover,entity a=0.025,,0,0.0,,False
+full,TransH,turnover,entity a=0.001,,0,0.0,,False
+full,TransH,turnover,svm,,0,0.0,,False
+full,TransH,topic,entity a=0.025,1780,1,0.0,30.0,True
+full,TransH,topic,entity a=0.001,1800,1,0.0,50.0,True
+full,TransH,topic,svm,,0,0.0,,False
+full,TransH,same,entity a=0.025,,0,0.0,,False
+full,TransH,same,entity a=0.001,,0,0.0,,False
+full,TransH,same,svm,,0,0.0,,False
+full,TransH,turnover,entity a=0.025,,0,0.0,,False
+full,TransH,turnover,entity a=0.001,,0,0.0,,False
+full,TransH,turnover,svm,,0,0.0,,False
+full,TransH,topic,entity a=0.025,1780,1,0.0,30.0,True
+full,TransH,topic,entity a=0.001,1780,1,0.0,30.0,True
+full,TransH,topic,svm,2060,1,0.0,310.0,False
+full,TransH,same,entity a=0.025,940,1,1.0,,False
+full,TransH,same,entity a=0.001,,0,0.0,,False
+full,TransH,same,svm,,0,0.0,,False
+full,TransH,turnover,entity a=0.025,940,1,1.0,,False
+full,TransH,turnover,entity a=0.001,,0,0.0,,False
+full,TransH,turnover,svm,,0,0.0,,False
+full,TransH,topic,entity a=0.025,940 1765,2,1.0,15.0,True
+full,TransH,topic,entity a=0.001,1800,1,0.0,50.0,True
+full,TransH,topic,svm,,0,0.0,,False
+full,TransH,same,entity a=0.025,,0,0.0,,False
+full,TransH,same,entity a=0.001,,0,0.0,,False
+full,TransH,same,svm,,0,0.0,,False
+full,TransH,turnover,entity a=0.025,,0,0.0,,False
+full,TransH,turnover,entity a=0.001,,0,0.0,,False
+full,TransH,turnover,svm,,0,0.0,,False
+full,TransH,topic,entity a=0.025,1800,1,0.0,50.0,True
+full,TransH,topic,entity a=0.001,1820,1,0.0,70.0,True
+full,TransH,topic,svm,1980,1,0.0,230.0,True
+full,TransH,same,entity a=0.025,40 765,2,2.0,,False
+full,TransH,same,entity a=0.001,,0,0.0,,False
+full,TransH,same,svm,,0,0.0,,False
+full,TransH,turnover,entity a=0.025,40 765,2,2.0,,False
+full,TransH,turnover,entity a=0.001,,0,0.0,,False
+full,TransH,turnover,svm,,0,0.0,,False
+full,TransH,topic,entity a=0.025,40 765 1790,3,2.0,40.0,True
+full,TransH,topic,entity a=0.001,1820,1,0.0,70.0,True
+full,TransH,topic,svm,,0,0.0,,False
+full,TransH,same,entity a=0.025,1660,1,1.0,,False
+full,TransH,same,entity a=0.001,1720,1,1.0,,False
+full,TransH,same,svm,,0,0.0,,False
+full,TransH,turnover,entity a=0.025,1660 2045,2,1.0,295.0,False
+full,TransH,turnover,entity a=0.001,1720,1,1.0,,False
+full,TransH,turnover,svm,,0,0.0,,False
+full,TransH,topic,entity a=0.025,1660 1925,2,1.0,175.0,True
+full,TransH,topic,entity a=0.001,1720 1985,2,1.0,235.0,True
+full,TransH,topic,svm,,0,0.0,,False
+full,TransH,same,entity a=0.025,,0,0.0,,False
+full,TransH,same,entity a=0.001,,0,0.0,,False
+full,TransH,same,svm,,0,0.0,,False
+full,TransH,turnover,entity a=0.025,,0,0.0,,False
+full,TransH,turnover,entity a=0.001,,0,0.0,,False
+full,TransH,turnover,svm,,0,0.0,,False
+full,TransH,topic,entity a=0.025,1780,1,0.0,30.0,True
+full,TransH,topic,entity a=0.001,1800,1,0.0,50.0,True
+full,TransH,topic,svm,,0,0.0,,False
+full,TransH,same,entity a=0.025,,0,0.0,,False
+full,TransH,same,entity a=0.001,,0,0.0,,False
+full,TransH,same,svm,,0,0.0,,False
+full,TransH,turnover,entity a=0.025,,0,0.0,,False
+full,TransH,turnover,entity a=0.001,,0,0.0,,False
+full,TransH,turnover,svm,,0,0.0,,False
+full,TransH,topic,entity a=0.025,1780,1,0.0,30.0,True
+full,TransH,topic,entity a=0.001,1800,1,0.0,50.0,True
+full,TransH,topic,svm,,0,0.0,,False
+full,DistMult,time order,entity a=0.025,60 345 610 855 1120 1385 1710 1975 2240 2485 2730 2975 3220 3485 3730 3975 4220 4465 4710 4955 5200 5465 5710 5955 6220 6485 6750 7015 7260 7505 7750 8055 8320,33,,,
+full,DistMult,time order,entity a=0.001,220 465 730 975 1460 1725 1970 2235 2480 2725 2970 3275 3520 3785 4130 4375 4620 4865 5110 5475 6180 6425 6670 6935 7200 7445 7710 7955 8380,29,,,
+full,DistMult,time order,svm,800 1065 2590 2835 3180 3685 4230 4495 4800 5065 5570 5875 6460 6725 7050 7395 7940 8405,18,,,
+full,DistMult,shuffled,entity a=0.025,1580 7165,2,,,
+full,DistMult,shuffled,entity a=0.001,,0,,,
+full,DistMult,shuffled,svm,420 1425,2,,,
+full,DistMult,shuffled,entity a=0.025,2140,1,,,
+full,DistMult,shuffled,entity a=0.001,,0,,,
+full,DistMult,shuffled,svm,,0,,,
+full,DistMult,shuffled,entity a=0.025,5740 7805,2,,,
+full,DistMult,shuffled,entity a=0.001,,0,,,
+full,DistMult,shuffled,svm,480,1,,,
+full,DistMult,same,entity a=0.025,640,1,1.0,,False
+full,DistMult,same,entity a=0.001,,0,0.0,,False
+full,DistMult,same,svm,,0,0.0,,False
+full,DistMult,turnover,entity a=0.025,640,1,1.0,,False
+full,DistMult,turnover,entity a=0.001,,0,0.0,,False
+full,DistMult,turnover,svm,,0,0.0,,False
+full,DistMult,topic,entity a=0.025,640 1805,2,1.0,55.0,True
+full,DistMult,topic,entity a=0.001,1840,1,0.0,90.0,True
+full,DistMult,topic,svm,2260,1,0.0,510.0,False
+full,DistMult,same,entity a=0.025,,0,0.0,,False
+full,DistMult,same,entity a=0.001,,0,0.0,,False
+full,DistMult,same,svm,,0,0.0,,False
+full,DistMult,turnover,entity a=0.025,2140,1,0.0,390.0,False
+full,DistMult,turnover,entity a=0.001,,0,0.0,,False
+full,DistMult,turnover,svm,,0,0.0,,False
+full,DistMult,topic,entity a=0.025,1780,1,0.0,30.0,True
+full,DistMult,topic,entity a=0.001,1800,1,0.0,50.0,True
+full,DistMult,topic,svm,1860 2325,2,0.0,110.0,True
+full,DistMult,same,entity a=0.025,620 1525,2,2.0,,False
+full,DistMult,same,entity a=0.001,,0,0.0,,False
+full,DistMult,same,svm,,0,0.0,,False
+full,DistMult,turnover,entity a=0.025,620 1525,2,2.0,,False
+full,DistMult,turnover,entity a=0.001,,0,0.0,,False
+full,DistMult,turnover,svm,,0,0.0,,False
+full,DistMult,topic,entity a=0.025,620 1525 1770,3,2.0,20.0,True
+full,DistMult,topic,entity a=0.001,1840,1,0.0,90.0,True
+full,DistMult,topic,svm,1940,1,0.0,190.0,True
+full,DistMult,same,entity a=0.025,1320 2005,2,1.0,255.0,False
+full,DistMult,same,entity a=0.001,,0,0.0,,False
+full,DistMult,same,svm,,0,0.0,,False
+full,DistMult,turnover,entity a=0.025,1320,1,1.0,,False
+full,DistMult,turnover,entity a=0.001,,0,0.0,,False
+full,DistMult,turnover,svm,,0,0.0,,False
+full,DistMult,topic,entity a=0.025,1320 1785,2,1.0,35.0,True
+full,DistMult,topic,entity a=0.001,1820,1,0.0,70.0,True
+full,DistMult,topic,svm,,0,0.0,,False
+full,DistMult,same,entity a=0.025,,0,0.0,,False
+full,DistMult,same,entity a=0.001,,0,0.0,,False
+full,DistMult,same,svm,,0,0.0,,False
+full,DistMult,turnover,entity a=0.025,,0,0.0,,False
+full,DistMult,turnover,entity a=0.001,,0,0.0,,False
+full,DistMult,turnover,svm,,0,0.0,,False
+full,DistMult,topic,entity a=0.025,1800,1,0.0,50.0,True
+full,DistMult,topic,entity a=0.001,1820,1,0.0,70.0,True
+full,DistMult,topic,svm,1960,1,0.0,210.0,True
+full,DistMult,same,entity a=0.025,,0,0.0,,False
+full,DistMult,same,entity a=0.001,,0,0.0,,False
+full,DistMult,same,svm,,0,0.0,,False
+full,DistMult,turnover,entity a=0.025,,0,0.0,,False
+full,DistMult,turnover,entity a=0.001,,0,0.0,,False
+full,DistMult,turnover,svm,,0,0.0,,False
+full,DistMult,topic,entity a=0.025,1800 2125,2,0.0,50.0,True
+full,DistMult,topic,entity a=0.001,1840,1,0.0,90.0,True
+full,DistMult,topic,svm,,0,0.0,,False
+full,DistMult,same,entity a=0.025,,0,0.0,,False
+full,DistMult,same,entity a=0.001,,0,0.0,,False
+full,DistMult,same,svm,,0,0.0,,False
+full,DistMult,turnover,entity a=0.025,,0,0.0,,False
+full,DistMult,turnover,entity a=0.001,,0,0.0,,False
+full,DistMult,turnover,svm,,0,0.0,,False
+full,DistMult,topic,entity a=0.025,1800,1,0.0,50.0,True
+full,DistMult,topic,entity a=0.001,1820,1,0.0,70.0,True
+full,DistMult,topic,svm,,0,0.0,,False
+full,DistMult,same,entity a=0.025,20 305 1110,3,3.0,,False
+full,DistMult,same,entity a=0.001,,0,0.0,,False
+full,DistMult,same,svm,,0,0.0,,False
+full,DistMult,turnover,entity a=0.025,20 305 1110,3,3.0,,False
+full,DistMult,turnover,entity a=0.001,,0,0.0,,False
+full,DistMult,turnover,svm,,0,0.0,,False
+full,DistMult,topic,entity a=0.025,20 305 1110 1795,4,3.0,45.0,True
+full,DistMult,topic,entity a=0.001,1820,1,0.0,70.0,True
+full,DistMult,topic,svm,1980,1,0.0,230.0,True
+full,DistMult,same,entity a=0.025,1240,1,1.0,,False
+full,DistMult,same,entity a=0.001,,0,0.0,,False
+full,DistMult,same,svm,,0,0.0,,False
+full,DistMult,turnover,entity a=0.025,1240,1,1.0,,False
+full,DistMult,turnover,entity a=0.001,,0,0.0,,False
+full,DistMult,turnover,svm,,0,0.0,,False
+full,DistMult,topic,entity a=0.025,1240 1785 2070,3,1.0,35.0,True
+full,DistMult,topic,entity a=0.001,1800,1,0.0,50.0,True
+full,DistMult,topic,svm,2040,1,0.0,290.0,False
+full,DistMult,same,entity a=0.025,,0,0.0,,False
+full,DistMult,same,entity a=0.001,,0,0.0,,False
+full,DistMult,same,svm,,0,0.0,,False
+full,DistMult,turnover,entity a=0.025,,0,0.0,,False
+full,DistMult,turnover,entity a=0.001,,0,0.0,,False
+full,DistMult,turnover,svm,,0,0.0,,False
+full,DistMult,topic,entity a=0.025,1800,1,0.0,50.0,True
+full,DistMult,topic,entity a=0.001,1820,1,0.0,70.0,True
+full,DistMult,topic,svm,,0,0.0,,False
+full,DistMult,same,entity a=0.025,,0,0.0,,False
+full,DistMult,same,entity a=0.001,,0,0.0,,False
+full,DistMult,same,svm,,0,0.0,,False
+full,DistMult,turnover,entity a=0.025,1960,1,0.0,210.0,True
+full,DistMult,turnover,entity a=0.001,,0,0.0,,False
+full,DistMult,turnover,svm,,0,0.0,,False
+full,DistMult,topic,entity a=0.025,1820,1,0.0,70.0,True
+full,DistMult,topic,entity a=0.001,1840,1,0.0,90.0,True
+full,DistMult,topic,svm,1900,1,0.0,150.0,True
+full,DistMult,same,entity a=0.025,,0,0.0,,False
+full,DistMult,same,entity a=0.001,,0,0.0,,False
+full,DistMult,same,svm,,0,0.0,,False
+full,DistMult,turnover,entity a=0.025,,0,0.0,,False
+full,DistMult,turnover,entity a=0.001,,0,0.0,,False
+full,DistMult,turnover,svm,,0,0.0,,False
+full,DistMult,topic,entity a=0.025,1800,1,0.0,50.0,True
+full,DistMult,topic,entity a=0.001,1820,1,0.0,70.0,True
+full,DistMult,topic,svm,2000,1,0.0,250.0,True
+full,DistMult,same,entity a=0.025,2020,1,0.0,270.0,False
+full,DistMult,same,entity a=0.001,,0,0.0,,False
+full,DistMult,same,svm,,0,0.0,,False
+full,DistMult,turnover,entity a=0.025,1920,1,0.0,170.0,True
+full,DistMult,turnover,entity a=0.001,,0,0.0,,False
+full,DistMult,turnover,svm,,0,0.0,,False
+full,DistMult,topic,entity a=0.025,1780,1,0.0,30.0,True
+full,DistMult,topic,entity a=0.001,1820,1,0.0,70.0,True
+full,DistMult,topic,svm,,0,0.0,,False
+full,DistMult,same,entity a=0.025,,0,0.0,,False
+full,DistMult,same,entity a=0.001,,0,0.0,,False
+full,DistMult,same,svm,,0,0.0,,False
+full,DistMult,turnover,entity a=0.025,,0,0.0,,False
+full,DistMult,turnover,entity a=0.001,,0,0.0,,False
+full,DistMult,turnover,svm,,0,0.0,,False
+full,DistMult,topic,entity a=0.025,1780,1,0.0,30.0,True
+full,DistMult,topic,entity a=0.001,1780,1,0.0,30.0,True
+full,DistMult,topic,svm,1860,1,0.0,110.0,True
+full,DistMult,same,entity a=0.025,920,1,1.0,,False
+full,DistMult,same,entity a=0.001,,0,0.0,,False
+full,DistMult,same,svm,,0,0.0,,False
+full,DistMult,turnover,entity a=0.025,920 1825,2,1.0,75.0,True
+full,DistMult,turnover,entity a=0.001,,0,0.0,,False
+full,DistMult,turnover,svm,,0,0.0,,False
+full,DistMult,topic,entity a=0.025,920 1765,2,1.0,15.0,True
+full,DistMult,topic,entity a=0.001,1800,1,0.0,50.0,True
+full,DistMult,topic,svm,2000,1,0.0,250.0,True
+full,DistMult,same,entity a=0.025,1720,1,1.0,,False
+full,DistMult,same,entity a=0.001,,0,0.0,,False
+full,DistMult,same,svm,,0,0.0,,False
+full,DistMult,turnover,entity a=0.025,1720,1,1.0,,False
+full,DistMult,turnover,entity a=0.001,,0,0.0,,False
+full,DistMult,turnover,svm,,0,0.0,,False
+full,DistMult,topic,entity a=0.025,1720 1985,2,1.0,235.0,True
+full,DistMult,topic,entity a=0.001,1840,1,0.0,90.0,True
+full,DistMult,topic,svm,2380,1,0.0,630.0,False
+full,DistMult,same,entity a=0.025,40,1,1.0,,False
+full,DistMult,same,entity a=0.001,,0,0.0,,False
+full,DistMult,same,svm,,0,0.0,,False
+full,DistMult,turnover,entity a=0.025,40,1,1.0,,False
+full,DistMult,turnover,entity a=0.001,,0,0.0,,False
+full,DistMult,turnover,svm,,0,0.0,,False
+full,DistMult,topic,entity a=0.025,40 1785,2,1.0,35.0,True
+full,DistMult,topic,entity a=0.001,1820,1,0.0,70.0,True
+full,DistMult,topic,svm,1960,1,0.0,210.0,True
+full,DistMult,same,entity a=0.025,1560 1885,2,1.0,135.0,True
+full,DistMult,same,entity a=0.001,,0,0.0,,False
+full,DistMult,same,svm,,0,0.0,,False
+full,DistMult,turnover,entity a=0.025,1560 1925,2,1.0,175.0,True
+full,DistMult,turnover,entity a=0.001,,0,0.0,,False
+full,DistMult,turnover,svm,,0,0.0,,False
+full,DistMult,topic,entity a=0.025,1560 1805,2,1.0,55.0,True
+full,DistMult,topic,entity a=0.001,1860,1,0.0,110.0,True
+full,DistMult,topic,svm,2260,1,0.0,510.0,False
+full,DistMult,same,entity a=0.025,,0,0.0,,False
+full,DistMult,same,entity a=0.001,,0,0.0,,False
+full,DistMult,same,svm,2420,1,0.0,670.0,False
+full,DistMult,turnover,entity a=0.025,,0,0.0,,False
+full,DistMult,turnover,entity a=0.001,,0,0.0,,False
+full,DistMult,turnover,svm,,0,0.0,,False
+full,DistMult,topic,entity a=0.025,1800,1,0.0,50.0,True
+full,DistMult,topic,entity a=0.001,1820,1,0.0,70.0,True
+full,DistMult,topic,svm,,0,0.0,,False
+full,DistMult,same,entity a=0.025,380,1,1.0,,False
+full,DistMult,same,entity a=0.001,,0,0.0,,False
+full,DistMult,same,svm,,0,0.0,,False
+full,DistMult,turnover,entity a=0.025,380,1,1.0,,False
+full,DistMult,turnover,entity a=0.001,,0,0.0,,False
+full,DistMult,turnover,svm,,0,0.0,,False
+full,DistMult,topic,entity a=0.025,380 1785,2,1.0,35.0,True
+full,DistMult,topic,entity a=0.001,1820,1,0.0,70.0,True
+full,DistMult,topic,svm,,0,0.0,,False
+full,ComplEx,time order,entity a=0.025,40 285 530 775 1020 1305 1550 1795 2040 2285 2530 2795 3040 3285 3530 3775 4020 4265 4510 4755 5000 5245 5510 5755 6000 6245 6490 6755 7000 7245 7490 7735 7980 8225 8470,35,,,
+full,ComplEx,time order,entity a=0.001,40 285 530 775 1020 1325 1590 1835 2080 2325 2570 2815 3060 3325 3570 3815 4060 4305 4550 4795 5040 5285 5530 5795 6060 6325 6570 6855 7140 7405 7650 7915 8160 8425,34,,,
+full,ComplEx,time order,svm,180 465 730 995 1240 1625 2070 2495 2820 3425 3690 3955 4220 4565 4830 5095 5360 5665 5930 6335 6700 7485 7790 8175 8480,25,,,
+full,ComplEx,shuffled,entity a=0.025,6800,1,,,
+full,ComplEx,shuffled,entity a=0.001,,0,,,
+full,ComplEx,shuffled,svm,5220,1,,,
+full,ComplEx,shuffled,entity a=0.025,,0,,,
+full,ComplEx,shuffled,entity a=0.001,,0,,,
+full,ComplEx,shuffled,svm,1280,1,,,
+full,ComplEx,shuffled,entity a=0.025,,0,,,
+full,ComplEx,shuffled,entity a=0.001,,0,,,
+full,ComplEx,shuffled,svm,,0,,,
+full,ComplEx,same,entity a=0.025,,0,0.0,,False
+full,ComplEx,same,entity a=0.001,,0,0.0,,False
+full,ComplEx,same,svm,,0,0.0,,False
+full,ComplEx,turnover,entity a=0.025,,0,0.0,,False
+full,ComplEx,turnover,entity a=0.001,,0,0.0,,False
+full,ComplEx,turnover,svm,,0,0.0,,False
+full,ComplEx,topic,entity a=0.025,1800,1,0.0,50.0,True
+full,ComplEx,topic,entity a=0.001,1820,1,0.0,70.0,True
+full,ComplEx,topic,svm,,0,0.0,,False
+full,ComplEx,same,entity a=0.025,,0,0.0,,False
+full,ComplEx,same,entity a=0.001,,0,0.0,,False
+full,ComplEx,same,svm,,0,0.0,,False
+full,ComplEx,turnover,entity a=0.025,2500,1,0.0,750.0,False
+full,ComplEx,turnover,entity a=0.001,,0,0.0,,False
+full,ComplEx,turnover,svm,,0,0.0,,False
+full,ComplEx,topic,entity a=0.025,1800 2205,2,0.0,50.0,True
+full,ComplEx,topic,entity a=0.001,1800,1,0.0,50.0,True
+full,ComplEx,topic,svm,,0,0.0,,False
+full,ComplEx,same,entity a=0.025,,0,0.0,,False
+full,ComplEx,same,entity a=0.001,,0,0.0,,False
+full,ComplEx,same,svm,,0,0.0,,False
+full,ComplEx,turnover,entity a=0.025,,0,0.0,,False
+full,ComplEx,turnover,entity a=0.001,,0,0.0,,False
+full,ComplEx,turnover,svm,,0,0.0,,False
+full,ComplEx,topic,entity a=0.025,1820,1,0.0,70.0,True
+full,ComplEx,topic,entity a=0.001,1820,1,0.0,70.0,True
+full,ComplEx,topic,svm,,0,0.0,,False
+full,ComplEx,same,entity a=0.025,1320,1,1.0,,False
+full,ComplEx,same,entity a=0.001,1340,1,1.0,,False
+full,ComplEx,same,svm,,0,0.0,,False
+full,ComplEx,turnover,entity a=0.025,1320,1,1.0,,False
+full,ComplEx,turnover,entity a=0.001,1340,1,1.0,,False
+full,ComplEx,turnover,svm,,0,0.0,,False
+full,ComplEx,topic,entity a=0.025,1320 1785,2,1.0,35.0,True
+full,ComplEx,topic,entity a=0.001,1340 1805,2,1.0,55.0,True
+full,ComplEx,topic,svm,,0,0.0,,False
+full,ComplEx,same,entity a=0.025,,0,0.0,,False
+full,ComplEx,same,entity a=0.001,,0,0.0,,False
+full,ComplEx,same,svm,,0,0.0,,False
+full,ComplEx,turnover,entity a=0.025,,0,0.0,,False
+full,ComplEx,turnover,entity a=0.001,,0,0.0,,False
+full,ComplEx,turnover,svm,,0,0.0,,False
+full,ComplEx,topic,entity a=0.025,1820,1,0.0,70.0,True
+full,ComplEx,topic,entity a=0.001,1820,1,0.0,70.0,True
+full,ComplEx,topic,svm,,0,0.0,,False
+full,ComplEx,same,entity a=0.025,1100,1,1.0,,False
+full,ComplEx,same,entity a=0.001,,0,0.0,,False
+full,ComplEx,same,svm,,0,0.0,,False
+full,ComplEx,turnover,entity a=0.025,1100,1,1.0,,False
+full,ComplEx,turnover,entity a=0.001,,0,0.0,,False
+full,ComplEx,turnover,svm,,0,0.0,,False
+full,ComplEx,topic,entity a=0.025,1100 1825 2070 2395,4,1.0,75.0,True
+full,ComplEx,topic,entity a=0.001,1820 2105,2,0.0,70.0,True
+full,ComplEx,topic,svm,,0,0.0,,False
+full,ComplEx,same,entity a=0.025,1280 2285,2,1.0,535.0,False
+full,ComplEx,same,entity a=0.001,,0,0.0,,False
+full,ComplEx,same,svm,,0,0.0,,False
+full,ComplEx,turnover,entity a=0.025,1280,1,1.0,,False
+full,ComplEx,turnover,entity a=0.001,,0,0.0,,False
+full,ComplEx,turnover,svm,,0,0.0,,False
+full,ComplEx,topic,entity a=0.025,1280 1785,2,1.0,35.0,True
+full,ComplEx,topic,entity a=0.001,1800,1,0.0,50.0,True
+full,ComplEx,topic,svm,,0,0.0,,False
+full,ComplEx,same,entity a=0.025,40,1,1.0,,False
+full,ComplEx,same,entity a=0.001,,0,0.0,,False
+full,ComplEx,same,svm,300,1,1.0,,False
+full,ComplEx,turnover,entity a=0.025,40,1,1.0,,False
+full,ComplEx,turnover,entity a=0.001,,0,0.0,,False
+full,ComplEx,turnover,svm,300,1,1.0,,False
+full,ComplEx,topic,entity a=0.025,40 1805,2,1.0,55.0,True
+full,ComplEx,topic,entity a=0.001,1820,1,0.0,70.0,True
+full,ComplEx,topic,svm,300,1,1.0,,False
+full,ComplEx,same,entity a=0.025,,0,0.0,,False
+full,ComplEx,same,entity a=0.001,,0,0.0,,False
+full,ComplEx,same,svm,,0,0.0,,False
+full,ComplEx,turnover,entity a=0.025,,0,0.0,,False
+full,ComplEx,turnover,entity a=0.001,,0,0.0,,False
+full,ComplEx,turnover,svm,,0,0.0,,False
+full,ComplEx,topic,entity a=0.025,1800,1,0.0,50.0,True
+full,ComplEx,topic,entity a=0.001,1820,1,0.0,70.0,True
+full,ComplEx,topic,svm,2500,1,0.0,750.0,False
+full,ComplEx,same,entity a=0.025,,0,0.0,,False
+full,ComplEx,same,entity a=0.001,,0,0.0,,False
+full,ComplEx,same,svm,,0,0.0,,False
+full,ComplEx,turnover,entity a=0.025,,0,0.0,,False
+full,ComplEx,turnover,entity a=0.001,,0,0.0,,False
+full,ComplEx,turnover,svm,,0,0.0,,False
+full,ComplEx,topic,entity a=0.025,1780,1,0.0,30.0,True
+full,ComplEx,topic,entity a=0.001,1780,1,0.0,30.0,True
+full,ComplEx,topic,svm,,0,0.0,,False
+full,ComplEx,same,entity a=0.025,20 765,2,2.0,,False
+full,ComplEx,same,entity a=0.001,,0,0.0,,False
+full,ComplEx,same,svm,,0,0.0,,False
+full,ComplEx,turnover,entity a=0.025,20 765,2,2.0,,False
+full,ComplEx,turnover,entity a=0.001,,0,0.0,,False
+full,ComplEx,turnover,svm,,0,0.0,,False
+full,ComplEx,topic,entity a=0.025,20 765 1790,3,2.0,40.0,True
+full,ComplEx,topic,entity a=0.001,1820,1,0.0,70.0,True
+full,ComplEx,topic,svm,,0,0.0,,False
+full,ComplEx,same,entity a=0.025,,0,0.0,,False
+full,ComplEx,same,entity a=0.001,,0,0.0,,False
+full,ComplEx,same,svm,,0,0.0,,False
+full,ComplEx,turnover,entity a=0.025,,0,0.0,,False
+full,ComplEx,turnover,entity a=0.001,,0,0.0,,False
+full,ComplEx,turnover,svm,,0,0.0,,False
+full,ComplEx,topic,entity a=0.025,1800,1,0.0,50.0,True
+full,ComplEx,topic,entity a=0.001,1820,1,0.0,70.0,True
+full,ComplEx,topic,svm,,0,0.0,,False
+full,ComplEx,same,entity a=0.025,1720,1,1.0,,False
+full,ComplEx,same,entity a=0.001,,0,0.0,,False
+full,ComplEx,same,svm,,0,0.0,,False
+full,ComplEx,turnover,entity a=0.025,1720 2405,2,1.0,655.0,False
+full,ComplEx,turnover,entity a=0.001,2420,1,0.0,670.0,False
+full,ComplEx,turnover,svm,,0,0.0,,False
+full,ComplEx,topic,entity a=0.025,1720 1965,2,1.0,215.0,True
+full,ComplEx,topic,entity a=0.001,1800,1,0.0,50.0,True
+full,ComplEx,topic,svm,,0,0.0,,False
+full,ComplEx,same,entity a=0.025,,0,0.0,,False
+full,ComplEx,same,entity a=0.001,,0,0.0,,False
+full,ComplEx,same,svm,,0,0.0,,False
+full,ComplEx,turnover,entity a=0.025,,0,0.0,,False
+full,ComplEx,turnover,entity a=0.001,,0,0.0,,False
+full,ComplEx,turnover,svm,,0,0.0,,False
+full,ComplEx,topic,entity a=0.025,1780,1,0.0,30.0,True
+full,ComplEx,topic,entity a=0.001,1800,1,0.0,50.0,True
+full,ComplEx,topic,svm,,0,0.0,,False
+full,ComplEx,same,entity a=0.025,860,1,1.0,,False
+full,ComplEx,same,entity a=0.001,,0,0.0,,False
+full,ComplEx,same,svm,,0,0.0,,False
+full,ComplEx,turnover,entity a=0.025,860,1,1.0,,False
+full,ComplEx,turnover,entity a=0.001,,0,0.0,,False
+full,ComplEx,turnover,svm,,0,0.0,,False
+full,ComplEx,topic,entity a=0.025,860 1785 2030 2375,4,1.0,35.0,True
+full,ComplEx,topic,entity a=0.001,1800,1,0.0,50.0,True
+full,ComplEx,topic,svm,,0,0.0,,False
+full,ComplEx,same,entity a=0.025,,0,0.0,,False
+full,ComplEx,same,entity a=0.001,,0,0.0,,False
+full,ComplEx,same,svm,,0,0.0,,False
+full,ComplEx,turnover,entity a=0.025,2040,1,0.0,290.0,False
+full,ComplEx,turnover,entity a=0.001,,0,0.0,,False
+full,ComplEx,turnover,svm,,0,0.0,,False
+full,ComplEx,topic,entity a=0.025,1800,1,0.0,50.0,True
+full,ComplEx,topic,entity a=0.001,1840,1,0.0,90.0,True
+full,ComplEx,topic,svm,1960,1,0.0,210.0,True
+full,ComplEx,same,entity a=0.025,520,1,1.0,,False
+full,ComplEx,same,entity a=0.001,,0,0.0,,False
+full,ComplEx,same,svm,,0,0.0,,False
+full,ComplEx,turnover,entity a=0.025,520,1,1.0,,False
+full,ComplEx,turnover,entity a=0.001,,0,0.0,,False
+full,ComplEx,turnover,svm,,0,0.0,,False
+full,ComplEx,topic,entity a=0.025,520 1805,2,1.0,55.0,True
+full,ComplEx,topic,entity a=0.001,1820,1,0.0,70.0,True
+full,ComplEx,topic,svm,,0,0.0,,False
+full,ComplEx,same,entity a=0.025,,0,0.0,,False
+full,ComplEx,same,entity a=0.001,,0,0.0,,False
+full,ComplEx,same,svm,,0,0.0,,False
+full,ComplEx,turnover,entity a=0.025,,0,0.0,,False
+full,ComplEx,turnover,entity a=0.001,,0,0.0,,False
+full,ComplEx,turnover,svm,,0,0.0,,False
+full,ComplEx,topic,entity a=0.025,1820,1,0.0,70.0,True
+full,ComplEx,topic,entity a=0.001,1840,1,0.0,90.0,True
+full,ComplEx,topic,svm,,0,0.0,,False
+full,ComplEx,same,entity a=0.025,,0,0.0,,False
+full,ComplEx,same,entity a=0.001,,0,0.0,,False
+full,ComplEx,same,svm,,0,0.0,,False
+full,ComplEx,turnover,entity a=0.025,,0,0.0,,False
+full,ComplEx,turnover,entity a=0.001,,0,0.0,,False
+full,ComplEx,turnover,svm,,0,0.0,,False
+full,ComplEx,topic,entity a=0.025,1820 2105,2,0.0,70.0,True
+full,ComplEx,topic,entity a=0.001,1840,1,0.0,90.0,True
+full,ComplEx,topic,svm,,0,0.0,,False
+full,ComplEx,same,entity a=0.025,,0,0.0,,False
+full,ComplEx,same,entity a=0.001,,0,0.0,,False
+full,ComplEx,same,svm,,0,0.0,,False
+full,ComplEx,turnover,entity a=0.025,,0,0.0,,False
+full,ComplEx,turnover,entity a=0.001,,0,0.0,,False
+full,ComplEx,turnover,svm,,0,0.0,,False
+full,ComplEx,topic,entity a=0.025,1820,1,0.0,70.0,True
+full,ComplEx,topic,entity a=0.001,1820,1,0.0,70.0,True
+full,ComplEx,topic,svm,,0,0.0,,False
+full,RotatE,time order,entity a=0.025,40 285 530 775 1020 1305 1550 1795 2040 2285 2530 2795 3040 3285 3530 3775 4020 4265 4510 4755 5000 5265 5510 5755 6000 6285 6530 6775 7020 7265 7510 7755 8020 8265,34,,,
+full,RotatE,time order,entity a=0.001,40 285 530 775 1020 1345 1590 1835 2100 2345 2650 2895 3160 3405 3650 3895 4140 4405 4650 4895 5140 5405 5670 5915 6160 6405 6650 6895 7160 7405 7650 7915 8160 8405,34,,,
+full,RotatE,time order,svm,140 545 810 1155 1440 2505 2810 3135 3580 3905 4290 4635 4880 5165 5530 5795 6100 6445 6690 6975 7240 7585 7870 8155 8440,25,,,
+full,RotatE,shuffled,entity a=0.025,2440 2925,2,,,
+full,RotatE,shuffled,entity a=0.001,2940,1,,,
+full,RotatE,shuffled,svm,,0,,,
+full,RotatE,shuffled,entity a=0.025,,0,,,
+full,RotatE,shuffled,entity a=0.001,,0,,,
+full,RotatE,shuffled,svm,,0,,,
+full,RotatE,shuffled,entity a=0.025,3160 3765 4350,3,,,
+full,RotatE,shuffled,entity a=0.001,,0,,,
+full,RotatE,shuffled,svm,420 3985,2,,,
+full,RotatE,same,entity a=0.025,1900,1,0.0,150.0,True
+full,RotatE,same,entity a=0.001,,0,0.0,,False
+full,RotatE,same,svm,,0,0.0,,False
+full,RotatE,turnover,entity a=0.025,2240 2485,2,0.0,490.0,False
+full,RotatE,turnover,entity a=0.001,,0,0.0,,False
+full,RotatE,turnover,svm,,0,0.0,,False
+full,RotatE,topic,entity a=0.025,1800,1,0.0,50.0,True
+full,RotatE,topic,entity a=0.001,1820,1,0.0,70.0,True
+full,RotatE,topic,svm,,0,0.0,,False
+full,RotatE,same,entity a=0.025,,0,0.0,,False
+full,RotatE,same,entity a=0.001,,0,0.0,,False
+full,RotatE,same,svm,900,1,1.0,,False
+full,RotatE,turnover,entity a=0.025,2040 2305,2,0.0,290.0,False
+full,RotatE,turnover,entity a=0.001,,0,0.0,,False
+full,RotatE,turnover,svm,900,1,1.0,,False
+full,RotatE,topic,entity a=0.025,1780,1,0.0,30.0,True
+full,RotatE,topic,entity a=0.001,1800,1,0.0,50.0,True
+full,RotatE,topic,svm,900,1,1.0,,False
+full,RotatE,same,entity a=0.025,,0,0.0,,False
+full,RotatE,same,entity a=0.001,,0,0.0,,False
+full,RotatE,same,svm,,0,0.0,,False
+full,RotatE,turnover,entity a=0.025,,0,0.0,,False
+full,RotatE,turnover,entity a=0.001,,0,0.0,,False
+full,RotatE,turnover,svm,,0,0.0,,False
+full,RotatE,topic,entity a=0.025,1800,1,0.0,50.0,True
+full,RotatE,topic,entity a=0.001,1820,1,0.0,70.0,True
+full,RotatE,topic,svm,,0,0.0,,False
+full,RotatE,same,entity a=0.025,1320,1,1.0,,False
+full,RotatE,same,entity a=0.001,,0,0.0,,False
+full,RotatE,same,svm,,0,0.0,,False
+full,RotatE,turnover,entity a=0.025,1320,1,1.0,,False
+full,RotatE,turnover,entity a=0.001,,0,0.0,,False
+full,RotatE,turnover,svm,,0,0.0,,False
+full,RotatE,topic,entity a=0.025,1320 1785 2030,3,1.0,35.0,True
+full,RotatE,topic,entity a=0.001,1820,1,0.0,70.0,True
+full,RotatE,topic,svm,,0,0.0,,False
+full,RotatE,same,entity a=0.025,,0,0.0,,False
+full,RotatE,same,entity a=0.001,,0,0.0,,False
+full,RotatE,same,svm,,0,0.0,,False
+full,RotatE,turnover,entity a=0.025,,0,0.0,,False
+full,RotatE,turnover,entity a=0.001,,0,0.0,,False
+full,RotatE,turnover,svm,,0,0.0,,False
+full,RotatE,topic,entity a=0.025,1800 2045,2,0.0,50.0,True
+full,RotatE,topic,entity a=0.001,1820,1,0.0,70.0,True
+full,RotatE,topic,svm,,0,0.0,,False
+full,RotatE,same,entity a=0.025,,0,0.0,,False
+full,RotatE,same,entity a=0.001,,0,0.0,,False
+full,RotatE,same,svm,,0,0.0,,False
+full,RotatE,turnover,entity a=0.025,,0,0.0,,False
+full,RotatE,turnover,entity a=0.001,,0,0.0,,False
+full,RotatE,turnover,svm,,0,0.0,,False
+full,RotatE,topic,entity a=0.025,1800 2085,2,0.0,50.0,True
+full,RotatE,topic,entity a=0.001,1820,1,0.0,70.0,True
+full,RotatE,topic,svm,,0,0.0,,False
+full,RotatE,same,entity a=0.025,,0,0.0,,False
+full,RotatE,same,entity a=0.001,,0,0.0,,False
+full,RotatE,same,svm,,0,0.0,,False
+full,RotatE,turnover,entity a=0.025,1820 2085,2,0.0,70.0,True
+full,RotatE,turnover,entity a=0.001,,0,0.0,,False
+full,RotatE,turnover,svm,,0,0.0,,False
+full,RotatE,topic,entity a=0.025,1780,1,0.0,30.0,True
+full,RotatE,topic,entity a=0.001,1800,1,0.0,50.0,True
+full,RotatE,topic,svm,,0,0.0,,False
+full,RotatE,same,entity a=0.025,40,1,1.0,,False
+full,RotatE,same,entity a=0.001,,0,0.0,,False
+full,RotatE,same,svm,,0,0.0,,False
+full,RotatE,turnover,entity a=0.025,40,1,1.0,,False
+full,RotatE,turnover,entity a=0.001,,0,0.0,,False
+full,RotatE,turnover,svm,,0,0.0,,False
+full,RotatE,topic,entity a=0.025,40 1805,2,1.0,55.0,True
+full,RotatE,topic,entity a=0.001,1800,1,0.0,50.0,True
+full,RotatE,topic,svm,,0,0.0,,False
+full,RotatE,same,entity a=0.025,,0,0.0,,False
+full,RotatE,same,entity a=0.001,,0,0.0,,False
+full,RotatE,same,svm,,0,0.0,,False
+full,RotatE,turnover,entity a=0.025,,0,0.0,,False
+full,RotatE,turnover,entity a=0.001,,0,0.0,,False
+full,RotatE,turnover,svm,,0,0.0,,False
+full,RotatE,topic,entity a=0.025,1780 2085,2,0.0,30.0,True
+full,RotatE,topic,entity a=0.001,1800,1,0.0,50.0,True
+full,RotatE,topic,svm,,0,0.0,,False
+full,RotatE,same,entity a=0.025,1780 2065,2,0.0,30.0,True
+full,RotatE,same,entity a=0.001,,0,0.0,,False
+full,RotatE,same,svm,,0,0.0,,False
+full,RotatE,turnover,entity a=0.025,,0,0.0,,False
+full,RotatE,turnover,entity a=0.001,,0,0.0,,False
+full,RotatE,turnover,svm,,0,0.0,,False
+full,RotatE,topic,entity a=0.025,1780,1,0.0,30.0,True
+full,RotatE,topic,entity a=0.001,1780,1,0.0,30.0,True
+full,RotatE,topic,svm,,0,0.0,,False
+full,RotatE,same,entity a=0.025,20 545 1390 2475,4,3.0,725.0,False
+full,RotatE,same,entity a=0.001,,0,0.0,,False
+full,RotatE,same,svm,,0,0.0,,False
+full,RotatE,turnover,entity a=0.025,20 545 1390,3,3.0,,False
+full,RotatE,turnover,entity a=0.001,,0,0.0,,False
+full,RotatE,turnover,svm,,0,0.0,,False
+full,RotatE,topic,entity a=0.025,20 545 1390 1775,4,3.0,25.0,True
+full,RotatE,topic,entity a=0.001,1800,1,0.0,50.0,True
+full,RotatE,topic,svm,,0,0.0,,False
+full,RotatE,same,entity a=0.025,,0,0.0,,False
+full,RotatE,same,entity a=0.001,,0,0.0,,False
+full,RotatE,same,svm,,0,0.0,,False
+full,RotatE,turnover,entity a=0.025,,0,0.0,,False
+full,RotatE,turnover,entity a=0.001,,0,0.0,,False
+full,RotatE,turnover,svm,,0,0.0,,False
+full,RotatE,topic,entity a=0.025,1800 2185,2,0.0,50.0,True
+full,RotatE,topic,entity a=0.001,1820,1,0.0,70.0,True
+full,RotatE,topic,svm,,0,0.0,,False
+full,RotatE,same,entity a=0.025,1560,1,1.0,,False
+full,RotatE,same,entity a=0.001,,0,0.0,,False
+full,RotatE,same,svm,2360,1,0.0,610.0,False
+full,RotatE,turnover,entity a=0.025,1560 2405,2,1.0,655.0,False
+full,RotatE,turnover,entity a=0.001,2360,1,0.0,610.0,False
+full,RotatE,turnover,svm,,0,0.0,,False
+full,RotatE,topic,entity a=0.025,1560 1825 2430,3,1.0,75.0,True
+full,RotatE,topic,entity a=0.001,1780,1,0.0,30.0,True
+full,RotatE,topic,svm,,0,0.0,,False
+full,RotatE,same,entity a=0.025,,0,0.0,,False
+full,RotatE,same,entity a=0.001,,0,0.0,,False
+full,RotatE,same,svm,,0,0.0,,False
+full,RotatE,turnover,entity a=0.025,,0,0.0,,False
+full,RotatE,turnover,entity a=0.001,,0,0.0,,False
+full,RotatE,turnover,svm,,0,0.0,,False
+full,RotatE,topic,entity a=0.025,1780,1,0.0,30.0,True
+full,RotatE,topic,entity a=0.001,1780,1,0.0,30.0,True
+full,RotatE,topic,svm,,0,0.0,,False
+full,RotatE,same,entity a=0.025,760,1,1.0,,False
+full,RotatE,same,entity a=0.001,940,1,1.0,,False
+full,RotatE,same,svm,,0,0.0,,False
+full,RotatE,turnover,entity a=0.025,760 2305,2,1.0,555.0,False
+full,RotatE,turnover,entity a=0.001,940,1,1.0,,False
+full,RotatE,turnover,svm,,0,0.0,,False
+full,RotatE,topic,entity a=0.025,760 1785 2030 2375,4,1.0,35.0,True
+full,RotatE,topic,entity a=0.001,940 1805,2,1.0,55.0,True
+full,RotatE,topic,svm,,0,0.0,,False
+full,RotatE,same,entity a=0.025,,0,0.0,,False
+full,RotatE,same,entity a=0.001,,0,0.0,,False
+full,RotatE,same,svm,,0,0.0,,False
+full,RotatE,turnover,entity a=0.025,,0,0.0,,False
+full,RotatE,turnover,entity a=0.001,,0,0.0,,False
+full,RotatE,turnover,svm,,0,0.0,,False
+full,RotatE,topic,entity a=0.025,1800 2145,2,0.0,50.0,True
+full,RotatE,topic,entity a=0.001,1820,1,0.0,70.0,True
+full,RotatE,topic,svm,,0,0.0,,False
+full,RotatE,same,entity a=0.025,520,1,1.0,,False
+full,RotatE,same,entity a=0.001,,0,0.0,,False
+full,RotatE,same,svm,,0,0.0,,False
+full,RotatE,turnover,entity a=0.025,520 2045,2,1.0,295.0,False
+full,RotatE,turnover,entity a=0.001,,0,0.0,,False
+full,RotatE,turnover,svm,,0,0.0,,False
+full,RotatE,topic,entity a=0.025,520 1785,2,1.0,35.0,True
+full,RotatE,topic,entity a=0.001,1820,1,0.0,70.0,True
+full,RotatE,topic,svm,,0,0.0,,False
+full,RotatE,same,entity a=0.025,,0,0.0,,False
+full,RotatE,same,entity a=0.001,,0,0.0,,False
+full,RotatE,same,svm,600,1,1.0,,False
+full,RotatE,turnover,entity a=0.025,,0,0.0,,False
+full,RotatE,turnover,entity a=0.001,,0,0.0,,False
+full,RotatE,turnover,svm,600,1,1.0,,False
+full,RotatE,topic,entity a=0.025,1820,1,0.0,70.0,True
+full,RotatE,topic,entity a=0.001,1840,1,0.0,90.0,True
+full,RotatE,topic,svm,600,1,1.0,,False
+full,RotatE,same,entity a=0.025,,0,0.0,,False
+full,RotatE,same,entity a=0.001,,0,0.0,,False
+full,RotatE,same,svm,300,1,1.0,,False
+full,RotatE,turnover,entity a=0.025,,0,0.0,,False
+full,RotatE,turnover,entity a=0.001,,0,0.0,,False
+full,RotatE,turnover,svm,300,1,1.0,,False
+full,RotatE,topic,entity a=0.025,1800,1,0.0,50.0,True
+full,RotatE,topic,entity a=0.001,1820,1,0.0,70.0,True
+full,RotatE,topic,svm,300 2065,2,1.0,315.0,False
+full,RotatE,same,entity a=0.025,,0,0.0,,False
+full,RotatE,same,entity a=0.001,,0,0.0,,False
+full,RotatE,same,svm,,0,0.0,,False
+full,RotatE,turnover,entity a=0.025,,0,0.0,,False
+full,RotatE,turnover,entity a=0.001,,0,0.0,,False
+full,RotatE,turnover,svm,,0,0.0,,False
+full,RotatE,topic,entity a=0.025,1800,1,0.0,50.0,True
+full,RotatE,topic,entity a=0.001,1820,1,0.0,70.0,True
+full,RotatE,topic,svm,,0,0.0,,False
+full,random,time order,entity a=0.025,1960,1,,,
+full,random,time order,entity a=0.001,,0,,,
+full,random,time order,svm,820 1545 1850 8115,4,,,
+full,random,shuffled,entity a=0.025,3700 4245 6250,3,,,
+full,random,shuffled,entity a=0.001,,0,,,
+full,random,shuffled,svm,,0,,,
+full,random,shuffled,entity a=0.025,6040 7485,2,,,
+full,random,shuffled,entity a=0.001,,0,,,
+full,random,shuffled,svm,,0,,,
+full,random,shuffled,entity a=0.025,,0,,,
+full,random,shuffled,entity a=0.001,,0,,,
+full,random,shuffled,svm,,0,,,
+full,random,same,entity a=0.025,,0,0.0,,False
+full,random,same,entity a=0.001,,0,0.0,,False
+full,random,same,svm,,0,0.0,,False
+full,random,turnover,entity a=0.025,,0,0.0,,False
+full,random,turnover,entity a=0.001,,0,0.0,,False
+full,random,turnover,svm,,0,0.0,,False
+full,random,topic,entity a=0.025,,0,0.0,,False
+full,random,topic,entity a=0.001,,0,0.0,,False
+full,random,topic,svm,,0,0.0,,False
+full,random,same,entity a=0.025,20,1,1.0,,False
+full,random,same,entity a=0.001,,0,0.0,,False
+full,random,same,svm,,0,0.0,,False
+full,random,turnover,entity a=0.025,20,1,1.0,,False
+full,random,turnover,entity a=0.001,,0,0.0,,False
+full,random,turnover,svm,,0,0.0,,False
+full,random,topic,entity a=0.025,20,1,1.0,,False
+full,random,topic,entity a=0.001,,0,0.0,,False
+full,random,topic,svm,,0,0.0,,False
+full,random,same,entity a=0.025,,0,0.0,,False
+full,random,same,entity a=0.001,,0,0.0,,False
+full,random,same,svm,,0,0.0,,False
+full,random,turnover,entity a=0.025,,0,0.0,,False
+full,random,turnover,entity a=0.001,,0,0.0,,False
+full,random,turnover,svm,,0,0.0,,False
+full,random,topic,entity a=0.025,,0,0.0,,False
+full,random,topic,entity a=0.001,,0,0.0,,False
+full,random,topic,svm,,0,0.0,,False
+full,random,same,entity a=0.025,,0,0.0,,False
+full,random,same,entity a=0.001,,0,0.0,,False
+full,random,same,svm,,0,0.0,,False
+full,random,turnover,entity a=0.025,,0,0.0,,False
+full,random,turnover,entity a=0.001,,0,0.0,,False
+full,random,turnover,svm,,0,0.0,,False
+full,random,topic,entity a=0.025,,0,0.0,,False
+full,random,topic,entity a=0.001,,0,0.0,,False
+full,random,topic,svm,,0,0.0,,False
+full,random,same,entity a=0.025,1580,1,1.0,,False
+full,random,same,entity a=0.001,,0,0.0,,False
+full,random,same,svm,1420,1,1.0,,False
+full,random,turnover,entity a=0.025,1580 1905 2330,3,1.0,155.0,True
+full,random,turnover,entity a=0.001,,0,0.0,,False
+full,random,turnover,svm,1420,1,1.0,,False
+full,random,topic,entity a=0.025,1580,1,1.0,,False
+full,random,topic,entity a=0.001,,0,0.0,,False
+full,random,topic,svm,1420,1,1.0,,False
+full,random,same,entity a=0.025,,0,0.0,,False
+full,random,same,entity a=0.001,,0,0.0,,False
+full,random,same,svm,,0,0.0,,False
+full,random,turnover,entity a=0.025,,0,0.0,,False
+full,random,turnover,entity a=0.001,,0,0.0,,False
+full,random,turnover,svm,,0,0.0,,False
+full,random,topic,entity a=0.025,,0,0.0,,False
+full,random,topic,entity a=0.001,,0,0.0,,False
+full,random,topic,svm,,0,0.0,,False
+full,random,same,entity a=0.025,,0,0.0,,False
+full,random,same,entity a=0.001,,0,0.0,,False
+full,random,same,svm,1120,1,1.0,,False
+full,random,turnover,entity a=0.025,,0,0.0,,False
+full,random,turnover,entity a=0.001,,0,0.0,,False
+full,random,turnover,svm,1120,1,1.0,,False
+full,random,topic,entity a=0.025,,0,0.0,,False
+full,random,topic,entity a=0.001,,0,0.0,,False
+full,random,topic,svm,1120,1,1.0,,False
+full,random,same,entity a=0.025,180,1,1.0,,False
+full,random,same,entity a=0.001,,0,0.0,,False
+full,random,same,svm,,0,0.0,,False
+full,random,turnover,entity a=0.025,180 1825,2,1.0,75.0,True
+full,random,turnover,entity a=0.001,,0,0.0,,False
+full,random,turnover,svm,,0,0.0,,False
+full,random,topic,entity a=0.025,180,1,1.0,,False
+full,random,topic,entity a=0.001,,0,0.0,,False
+full,random,topic,svm,2500,1,0.0,750.0,False
+full,random,same,entity a=0.025,,0,0.0,,False
+full,random,same,entity a=0.001,,0,0.0,,False
+full,random,same,svm,,0,0.0,,False
+full,random,turnover,entity a=0.025,,0,0.0,,False
+full,random,turnover,entity a=0.001,,0,0.0,,False
+full,random,turnover,svm,,0,0.0,,False
+full,random,topic,entity a=0.025,,0,0.0,,False
+full,random,topic,entity a=0.001,,0,0.0,,False
+full,random,topic,svm,,0,0.0,,False
+full,random,same,entity a=0.025,,0,0.0,,False
+full,random,same,entity a=0.001,,0,0.0,,False
+full,random,same,svm,,0,0.0,,False
+full,random,turnover,entity a=0.025,,0,0.0,,False
+full,random,turnover,entity a=0.001,,0,0.0,,False
+full,random,turnover,svm,,0,0.0,,False
+full,random,topic,entity a=0.025,,0,0.0,,False
+full,random,topic,entity a=0.001,,0,0.0,,False
+full,random,topic,svm,,0,0.0,,False
+full,random,same,entity a=0.025,360 865,2,2.0,,False
+full,random,same,entity a=0.001,,0,0.0,,False
+full,random,same,svm,,0,0.0,,False
+full,random,turnover,entity a=0.025,360 865,2,2.0,,False
+full,random,turnover,entity a=0.001,,0,0.0,,False
+full,random,turnover,svm,,0,0.0,,False
+full,random,topic,entity a=0.025,360 865,2,2.0,,False
+full,random,topic,entity a=0.001,,0,0.0,,False
+full,random,topic,svm,,0,0.0,,False
+full,random,same,entity a=0.025,,0,0.0,,False
+full,random,same,entity a=0.001,,0,0.0,,False
+full,random,same,svm,,0,0.0,,False
+full,random,turnover,entity a=0.025,,0,0.0,,False
+full,random,turnover,entity a=0.001,,0,0.0,,False
+full,random,turnover,svm,,0,0.0,,False
+full,random,topic,entity a=0.025,,0,0.0,,False
+full,random,topic,entity a=0.001,,0,0.0,,False
+full,random,topic,svm,,0,0.0,,False
+full,random,same,entity a=0.025,600 1105,2,2.0,,False
+full,random,same,entity a=0.001,,0,0.0,,False
+full,random,same,svm,,0,0.0,,False
+full,random,turnover,entity a=0.025,600 1105,2,2.0,,False
+full,random,turnover,entity a=0.001,,0,0.0,,False
+full,random,turnover,svm,,0,0.0,,False
+full,random,topic,entity a=0.025,600 1105,2,2.0,,False
+full,random,topic,entity a=0.001,,0,0.0,,False
+full,random,topic,svm,,0,0.0,,False
+full,random,same,entity a=0.025,200 905,2,2.0,,False
+full,random,same,entity a=0.001,,0,0.0,,False
+full,random,same,svm,,0,0.0,,False
+full,random,turnover,entity a=0.025,200 905 2430,3,2.0,680.0,False
+full,random,turnover,entity a=0.001,,0,0.0,,False
+full,random,turnover,svm,,0,0.0,,False
+full,random,topic,entity a=0.025,200 905,2,2.0,,False
+full,random,topic,entity a=0.001,,0,0.0,,False
+full,random,topic,svm,,0,0.0,,False
+full,random,same,entity a=0.025,80 705,2,2.0,,False
+full,random,same,entity a=0.001,,0,0.0,,False
+full,random,same,svm,,0,0.0,,False
+full,random,turnover,entity a=0.025,80 705,2,2.0,,False
+full,random,turnover,entity a=0.001,1820,1,0.0,70.0,True
+full,random,turnover,svm,,0,0.0,,False
+full,random,topic,entity a=0.025,80 705,2,2.0,,False
+full,random,topic,entity a=0.001,,0,0.0,,False
+full,random,topic,svm,,0,0.0,,False
+full,random,same,entity a=0.025,,0,0.0,,False
+full,random,same,entity a=0.001,,0,0.0,,False
+full,random,same,svm,,0,0.0,,False
+full,random,turnover,entity a=0.025,,0,0.0,,False
+full,random,turnover,entity a=0.001,,0,0.0,,False
+full,random,turnover,svm,,0,0.0,,False
+full,random,topic,entity a=0.025,,0,0.0,,False
+full,random,topic,entity a=0.001,,0,0.0,,False
+full,random,topic,svm,,0,0.0,,False
+full,random,same,entity a=0.025,620 965 1310,3,3.0,,False
+full,random,same,entity a=0.001,,0,0.0,,False
+full,random,same,svm,,0,0.0,,False
+full,random,turnover,entity a=0.025,620 965 1310,3,3.0,,False
+full,random,turnover,entity a=0.001,,0,0.0,,False
+full,random,turnover,svm,,0,0.0,,False
+full,random,topic,entity a=0.025,620 965 1310,3,3.0,,False
+full,random,topic,entity a=0.001,,0,0.0,,False
+full,random,topic,svm,,0,0.0,,False
+full,random,same,entity a=0.025,,0,0.0,,False
+full,random,same,entity a=0.001,,0,0.0,,False
+full,random,same,svm,,0,0.0,,False
+full,random,turnover,entity a=0.025,,0,0.0,,False
+full,random,turnover,entity a=0.001,,0,0.0,,False
+full,random,turnover,svm,,0,0.0,,False
+full,random,topic,entity a=0.025,,0,0.0,,False
+full,random,topic,entity a=0.001,,0,0.0,,False
+full,random,topic,svm,,0,0.0,,False
+full,random,same,entity a=0.025,2460,1,0.0,710.0,False
+full,random,same,entity a=0.001,,0,0.0,,False
+full,random,same,svm,,0,0.0,,False
+full,random,turnover,entity a=0.025,,0,0.0,,False
+full,random,turnover,entity a=0.001,,0,0.0,,False
+full,random,turnover,svm,,0,0.0,,False
+full,random,topic,entity a=0.025,,0,0.0,,False
+full,random,topic,entity a=0.001,,0,0.0,,False
+full,random,topic,svm,,0,0.0,,False
+full,random,same,entity a=0.025,40,1,1.0,,False
+full,random,same,entity a=0.001,,0,0.0,,False
+full,random,same,svm,,0,0.0,,False
+full,random,turnover,entity a=0.025,40,1,1.0,,False
+full,random,turnover,entity a=0.001,,0,0.0,,False
+full,random,turnover,svm,,0,0.0,,False
+full,random,topic,entity a=0.025,40,1,1.0,,False
+full,random,topic,entity a=0.001,,0,0.0,,False
+full,random,topic,svm,,0,0.0,,False

@@ -1,0 +1,3 @@
+model,composition,reference,scorable_stream,baseline_in_sample,baseline_held_out,stream_outlier_share_all,A_mean_noncancer,A_p2.5,A_p97.5,A_share_beyond_line,B_mean_cancer,B_minus_A,B_share_beyond_line,verdict,C_blocks,C_spearman_outlier_vs_cancer,decision_mean_noncancer,decision_mean_cancer,fit_seconds
+TransE,hadamard,22936,8755,0.1,0.098,0.1,0.1,0.068,0.132,0.0,0.102,0.002,0.0,does not see the change,35,0.288,56.2126,56.6986,3.3
+TransE,concatenation,22936,8755,0.1,0.16,0.19,0.206,0.164,0.252,0.0,0.144,-0.062,0.05,does not see the change,35,-0.15,1.7861,2.2437,8.0

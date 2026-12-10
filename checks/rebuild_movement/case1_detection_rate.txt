@@ -1,0 +1,41 @@
+CASE1: stream 763 triples, change (2005) from stream triple 567; BEFORE pool 1072, AFTER 197; 200 repetitions; window n = 197
+
+===== TransE, hadamard (embedding: 2 epochs, lr 0.001, dim 32)
+--- Antoine (no scaling, gamma 0.5)
+   mean outlier share: in-sample baseline 0.104 | held-out baseline 0.119 | control window (before 2005) 0.117 | change window (from 2005) 0.117
+   held-out baseline:  false alarms 0/200 | detections 0/200
+   in-sample baseline: false alarms 0/200 | detections 0/200
+--- Phase 1 (StandardScaler, gamma scale)
+   mean outlier share: in-sample baseline 0.163 | held-out baseline 0.341 | control window (before 2005) 0.338 | change window (from 2005) 0.357
+   held-out baseline:  false alarms 5/200 | detections 0/200
+   in-sample baseline: false alarms 180/200 | detections 199/200
+
+===== TransE, concatenation (embedding: 2 epochs, lr 0.001, dim 32)
+--- Antoine (no scaling, gamma 0.5)
+   mean outlier share: in-sample baseline 0.425 | held-out baseline 0.823 | control window (before 2005) 0.827 | change window (from 2005) 0.964
+   held-out baseline:  false alarms 2/200 | detections 170/200
+   in-sample baseline: false alarms 200/200 | detections 200/200
+--- Phase 1 (StandardScaler, gamma scale)
+   mean outlier share: in-sample baseline 0.391 | held-out baseline 0.794 | control window (before 2005) 0.796 | change window (from 2005) 0.969
+   held-out baseline:  false alarms 1/200 | detections 194/200
+   in-sample baseline: false alarms 200/200 | detections 200/200
+
+===== TransH, hadamard (embedding: 2 epochs, lr 0.001, dim 32)
+--- Antoine (no scaling, gamma 0.5)
+   mean outlier share: in-sample baseline 0.107 | held-out baseline 0.112 | control window (before 2005) 0.113 | change window (from 2005) 0.341
+   held-out baseline:  false alarms 0/200 | detections 200/200
+   in-sample baseline: false alarms 0/200 | detections 200/200
+--- Phase 1 (StandardScaler, gamma scale)
+   mean outlier share: in-sample baseline 0.136 | held-out baseline 0.276 | control window (before 2005) 0.281 | change window (from 2005) 0.678
+   held-out baseline:  false alarms 1/200 | detections 200/200
+   in-sample baseline: false alarms 156/200 | detections 200/200
+
+===== TransH, concatenation (embedding: 2 epochs, lr 0.001, dim 32)
+--- Antoine (no scaling, gamma 0.5)
+   mean outlier share: in-sample baseline 0.101 | held-out baseline 0.131 | control window (before 2005) 0.133 | change window (from 2005) 0.583
+   held-out baseline:  false alarms 1/200 | detections 200/200
+   in-sample baseline: false alarms 0/200 | detections 200/200
+--- Phase 1 (StandardScaler, gamma scale)
+   mean outlier share: in-sample baseline 0.139 | held-out baseline 0.274 | control window (before 2005) 0.277 | change window (from 2005) 0.866
+   held-out baseline:  false alarms 1/200 | detections 200/200
+   in-sample baseline: false alarms 146/200 | detections 200/200

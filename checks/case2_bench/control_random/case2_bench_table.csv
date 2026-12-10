@@ -1,0 +1,9 @@
+model,composition,pca,baseline_in_sample,baseline_held_out,pre_blocks,post_blocks,pre_mean,pre_min,pre_max,post_mean,post_minus_pre,post_share_beyond_line,verdict,verdict_blocks100,post_share_beyond_line_100
+TransE,hadamard,none,0.173,0.496,4,10,0.681,0.664,0.7,0.809,0.128,0.8,sees the change,does not see the change,0.185
+TransE,hadamard,8,0.128,0.212,4,10,0.066,0.048,0.096,0.105,0.039,0.0,does not see the change,does not see the change,0.0
+TransE,hadamard,16,0.252,0.142,4,10,0.118,0.1,0.164,0.175,0.057,0.1,does not see the change,does not see the change,0.0
+TransE,hadamard,32,0.208,0.239,4,10,0.284,0.244,0.348,0.394,0.11,0.7,sees the change,does not see the change,0.111
+TransE,concatenation,none,0.274,0.558,4,10,0.954,0.94,0.968,1.0,0.046,0.0,does not see the change,does not see the change,0.0
+TransE,concatenation,8,0.314,0.088,4,10,0.027,0.02,0.032,0.0,-0.027,0.0,does not see the change,does not see the change,0.0
+TransE,concatenation,16,0.155,0.106,4,10,0.025,0.02,0.032,0.002,-0.023,0.0,does not see the change,does not see the change,0.0
+TransE,concatenation,32,0.186,0.23,4,10,0.091,0.076,0.116,0.026,-0.065,0.0,does not see the change,does not see the change,0.0

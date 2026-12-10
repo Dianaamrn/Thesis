@@ -1,0 +1,45 @@
+KG0 1428493 rows; KG1 adds file row 1274862
+C:\Users\diana\AppData\Local\Programs\Python\Python313\Lib\site-packages\torch\utils\data\dataloader.py:759: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  super().__init__(loader)
+C:\Users\diana\AppData\Local\Programs\Python\Python313\Lib\site-packages\torch\utils\data\dataloader.py:759: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  super().__init__(loader)
+
+=== TransE  (97767 shared entities, 5826 with a different row)
+start KG0 vs start KG1, by entity name:  -0.001
+start KG0 vs start KG1, by row position: -0.001
+start vs trained, KG0:                   0.982
+trained KG0 vs trained KG1, by name:     -0.001
+vector length: start 1.0000 -> trained 1.0000; change per vector (median |trained - start|) 0.1918
+C:\Users\diana\AppData\Local\Programs\Python\Python313\Lib\site-packages\torch\utils\data\dataloader.py:759: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  super().__init__(loader)
+C:\Users\diana\AppData\Local\Programs\Python\Python313\Lib\site-packages\torch\utils\data\dataloader.py:759: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  super().__init__(loader)
+
+=== TransH  (97767 shared entities, 5826 with a different row)
+start KG0 vs start KG1, by entity name:  0.001
+start KG0 vs start KG1, by row position: 0.002
+start vs trained, KG0:                   0.146
+trained KG0 vs trained KG1, by name:     0.049
+vector length: start 0.0253 -> trained 0.4366; change per vector (median |trained - start|) 0.4327
+C:\Users\diana\AppData\Local\Programs\Python\Python313\Lib\site-packages\torch\utils\data\dataloader.py:759: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  super().__init__(loader)
+C:\Users\diana\AppData\Local\Programs\Python\Python313\Lib\site-packages\torch\utils\data\dataloader.py:759: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  super().__init__(loader)
+
+=== DistMult  (97767 shared entities, 5826 with a different row)
+start KG0 vs start KG1, by entity name:  -0.001
+start KG0 vs start KG1, by row position: -0.001
+start vs trained, KG0:                   0.997
+trained KG0 vs trained KG1, by name:     -0.001
+vector length: start 1.0000 -> trained 1.0000; change per vector (median |trained - start|) 0.0743
+C:\Users\diana\AppData\Local\Programs\Python\Python313\Lib\site-packages\torch\utils\data\dataloader.py:759: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  super().__init__(loader)
+C:\Users\diana\AppData\Local\Programs\Python\Python313\Lib\site-packages\torch\utils\data\dataloader.py:759: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  super().__init__(loader)
+
+=== RotatE  (97767 shared entities, 5826 with a different row)
+start KG0 vs start KG1, by entity name:  0.000
+start KG0 vs start KG1, by row position: 0.000
+start vs trained, KG0:                   0.990
+trained KG0 vs trained KG1, by name:     0.001
+vector length: start 1.4135 -> trained 1.8853; change per vector (median |trained - start|) 0.5837

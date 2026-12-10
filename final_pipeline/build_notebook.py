@@ -31,6 +31,8 @@ have finished, run the notebook once more without NB_PART: every run is then loa
                   then over <ramp> triples the share of cancer triples rises linearly from 0 to 100%, then 750 cancer
                   triples; 'none:<rep>' = the same length without cancer (false-alarm control). Whole dates are put in a
                   random order first (seed 40 + rep). The change starts at stream triple 2,001.
+    NB_INSERT_UNIT  date (default) = whole dates in random order; triple = single triples in random order (10 Dec), so
+                  the triples of one date (mostly one publication) are spread over the stream
     NB_PERIOD     week: batches are calendar weeks (8 Dec): one test per week with triples, the window is made of whole
                   weeks (225-275 triples, as close to 250 as possible), a week above 225 triples is split in halves,
                   after an alarm whole weeks are kept (about 25 triples) and refilled (to about 250); with
@@ -1023,11 +1025,15 @@ def date_order(ts, rng):     # whole dates in a random order, the triples of one
 
 
 INSERT_START, INSERT_CANCER = 2000, 750
+INSERT_UNIT = os.environ.get('NB_INSERT_UNIT', 'date')
 if INSERT:                   # inserted drift on the full data (7 Dec): a sudden or gradual change to cancer at a known place
     ramp, rep_ = INSERT.split(':'); rng = np.random.default_rng(40 + int(rep_))
     is_c = cancer_flags(stream['object'].astype(str).to_numpy()); ts = stream['timestamp'].to_numpy()
     non, can = np.flatnonzero(~is_c), np.flatnonzero(is_c)
-    non, can = non[date_order(ts[non], rng)], can[date_order(ts[can], rng)]
+    if INSERT_UNIT == 'triple':
+        non, can = rng.permutation(non), rng.permutation(can)
+    else:
+        non, can = non[date_order(ts[non], rng)], can[date_order(ts[can], rng)]
     L = 1000 if ramp == 'none' else int(ramp); order = list(non[:INSERT_START]); i_n, i_c = INSERT_START, 0
     for j in range(L):       # share of cancer triples rises linearly from 0 to 100% over the ramp
         if ramp != 'none' and rng.random() < (j + 1) / L:
@@ -1394,7 +1400,7 @@ def run_one(model, comp, rule_name, baseline='in_sample'):
                                                 'k': rule.get('k'), 'baseline': baseline, 'warm_epochs': wm['epochs'], 'warm_lr': wm['lr'],
                                                 'shuffle_stream_seed': SHUFFLE, 'real_dim': S['real_dim'], 'embedder': EMBEDDER,
                                                 'batch_size': BATCH, 'baseline_mode': BASELINE if BATCH else baseline,
-                                                'scorer': SCORER, 'insert': INSERT, 'switch': SWITCH, 'alpha': S['alpha'], 'period': PERIOD, 'withhold_on': WITHHOLD, 'new_init': NEW_INIT}))
+                                                'scorer': SCORER, 'insert': INSERT, 'switch': SWITCH, 'alpha': S['alpha'], 'period': PERIOD, 'withhold_on': WITHHOLD, 'new_init': NEW_INIT, 'insert_unit': INSERT_UNIT}))
     print(f"{run_name(model, comp, rule_name, baseline):45s} alarms {res['summary']['alarms']:4d}  re-embeds {res['summary']['reembeds']:4d}  "
           f"{res['summary']['minutes']:.1f} min", flush=True)
 

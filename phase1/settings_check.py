@@ -43,7 +43,8 @@ def check_one(model_name, lr, train, known, test_mapped, train_sample, num_entit
     from pykeen.training import SLCWATrainingLoop
 
     preset = configs.PRESETS['phase1']
-    dim = preset['real_dim'] // 2 if model_name in configs.COMPLEX_MODELS else preset['real_dim']
+    real_dim = args.real_dim or preset['real_dim']
+    dim = real_dim // 2 if model_name in configs.COMPLEX_MODELS else real_dim
     model = getattr(pykeen_models, model_name)(triples_factory=train, embedding_dim=dim,
                                                random_seed=preset['seed']).to(device)
     loop = SLCWATrainingLoop(model=model, triples_factory=train, optimizer='Adam', optimizer_kwargs={'lr': lr})
@@ -109,8 +110,11 @@ def main():
     p.add_argument('--relative-delta', type=float, default=0.01, help='minimal relative improvement (PyKEEN default 0.01)')
     p.add_argument('--test-sample', type=int, default=2000)
     p.add_argument('--data-dir', type=Path, default=HERE.parent / 'data')
-    p.add_argument('--out-dir', type=Path, default=HERE / 'settings_check')
+    p.add_argument('--out-dir', type=Path, default=None, help='default settings_check (64 dims) or settings_check_d<dim>')
+    p.add_argument('--real-dim', type=int, default=None, help='real numbers per vector (default: the phase1 preset, 64)')
     args = p.parse_args()
+    if args.out_dir is None:
+        args.out_dir = HERE / ('settings_check' if args.real_dim in (None, 64) else f'settings_check_d{args.real_dim}')
 
     import torch
     from pykeen.triples import TriplesFactory

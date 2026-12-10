@@ -16,10 +16,30 @@ Environment variables:
     NB_HELDOUT    1 = also run the held-out-baseline comparison (default: 1 on the cases, 0 on full)
     NB_REUSE_SETTINGS 1 = Part 3 loads phase1/settings_check results when they exist (default 1; same rule)
     NB_PART       i/n = this execution runs only its share (every n-th) of the 40 runs and stops after Part 5
+    NB_SHUFFLE_STREAM  a seed: the monitored stream arrives in a random order (no-drift control; default off)
+    NB_MODELS     comma list: run only these models, e.g. TransE (default all)
+    NB_RULES      comma list: run only these rules, e.g. R1_sphere,R2_always (default all)
 
 Several runs at a time (e.g. 3): start three executions with NB_PART=1/3, 2/3, 3/3 (each in its own tmux window and
 with its own --output name). Part 1/3 also does Part 4 and the first embeddings; 2/3 and 3/3 wait for it. When all three
 have finished, run the notebook once more without NB_PART: every run is then loaded, and Parts 6-9 analyse them.
+    NB_SCORER     svm (default) | novelty | novelty_disease: counting baseline of 7 Dec. Instead of the OCSVM, a triple is
+                  flagged when an entity of it (novelty) or its disease (novelty_disease) does not occur in the reference
+                  triples the scorer was fitted on. Everything else (windows, baseline, test, refill) is unchanged; the vectors
+                  are not used, so the random stand-in embedding, one model and one composition are run.
+    NB_INSERT     full data only: '<ramp>:<rep>' builds an inserted-drift stream (7 Dec): 2,000 non-cancer stream triples,
+                  then over <ramp> triples the share of cancer triples rises linearly from 0 to 100%, then 750 cancer
+                  triples; 'none:<rep>' = the same length without cancer (false-alarm control). Whole dates are put in a
+                  random order first (seed 40 + rep). The change starts at stream triple 2,001.
+    NB_PERIOD     week: batches are calendar weeks (8 Dec): one test per week with triples, the window is made of whole
+                  weeks (225-275 triples, as close to 250 as possible), a week above 225 triples is split in halves,
+                  after an alarm whole weeks are kept (about 25 triples) and refilled (to about 250); with
+                  NB_SHUFFLE_STREAM whole weeks arrive in a random order. Needs NB_BATCH (any value) and NB_BASELINE.
+    NB_WITHHOLD   1 = after an alarm, the baseline triples of the new reference are kept out of the graph the embedding is
+                  trained on (9 Dec), so the baseline is unseen by the embedding as it is by the OCSVM (needs i80p or d80p)
+    NB_NEW_INIT   neighbours = in a warm update, a new entity starts from the mean of its known neighbours' vectors instead
+                  of PyKEEN's random start (9 Dec); random (default) = unchanged
+    NB_ALPHA      significance level of the drift test (default 0.025)
     NB_TEST       1 = smoke test: tiny trainings, random stand-in embedding in the stream, short stream
 Every expensive step saves its result and is skipped when the result exists, so a stopped run can be restarted.
 """
@@ -178,7 +198,35 @@ if TEST:                     # smoke test: tiny trainings, random stand-in vecto
     MRR.update({'learning_rates': [0.01], 'max_epochs': 2, 'every': 1, 'eval_sample': 200})
     UPD.update({'epochs': [1, 2], 'max_updates': 3, 'mrr_at': [1, 3]})
     EMBEDDER, MAX_STREAM = 'random', 400
-print(json.dumps({'dataset': D, 'settings': S, 'rules': RULES}, indent=1))
+SHUFFLE = os.environ.get('NB_SHUFFLE_STREAM')   # a seed: the monitored stream arrives in a random order (no-drift control; default off)
+# Design of 1 Dec 2026 (professor's ideas). Without these variables the notebook runs exactly as before.
+BATCH = int(os.environ['NB_BATCH']) if os.environ.get('NB_BATCH') else None   # triples per batch: one warm update per batch
+                                                # with a new entity, one test per batch (the window stays the last 250 triples)
+BASELINE = os.environ.get('NB_BASELINE', 'in_sample')   # in_sample | held_out (random half) | i80p (80/20 interleaved,
+                                                # pooled two-sample test) | cv5 (5-fold interleaved cross-fit) |
+                                                # d80p (8 Dec: 80/20 by whole dates, every 5th date held out)
+if os.environ.get('NB_DIM'):
+    S['real_dim'] = int(os.environ['NB_DIM'])
+if os.environ.get('NB_ALPHA'):                  # significance level of the drift test (default 0.025; 8 Dec: 0.001 tried)
+    S['alpha'] = float(os.environ['NB_ALPHA'])
+if os.environ.get('NB_EMBEDDER'):               # 'random' = random-vector control (no meaning in the vectors)
+    EMBEDDER = os.environ['NB_EMBEDDER']
+if BATCH:
+    RULES = {'R2_always': {'kind': 'always'}, 'R0_never': {'kind': 'never'}}   # refit after every update / never between alarms
+SCORER = os.environ.get('NB_SCORER', 'svm')    # svm | novelty | novelty_disease (counting baseline, 7 Dec)
+INSERT = os.environ.get('NB_INSERT')
+PERIOD = os.environ.get('NB_PERIOD')            # 'week': batches and windows made of whole calendar weeks (8 Dec)
+WEEK = {'low': 225, 'high': 275, 'max_batch': 225}
+NEW_INIT = os.environ.get('NB_NEW_INIT', 'random')   # 9 Dec: 'neighbours' = new entities start from their known neighbours' mean
+NEW_INIT_LOG = {'new': 0, 'with_neighbours': 0}
+WITHHOLD = os.environ.get('NB_WITHHOLD', '0') == '1'   # 9 Dec: baseline triples kept out of the embedding's training graph            # full data: '<ramp>:<rep>' or 'none:<rep>' (inserted drift, 7 Dec)
+if SCORER != 'svm':
+    EMBEDDER, MODELS, COMPOSITIONS = 'random', ['TransE'], ['hadamard']
+if os.environ.get('NB_MODELS'):                 # run only these models, e.g. NB_MODELS=TransE
+    MODELS = [m for m in MODELS if m in os.environ['NB_MODELS'].split(',')]
+RUN_RULES = [r for r in RULES if not os.environ.get('NB_RULES') or r in os.environ['NB_RULES'].split(',')]   # e.g. NB_RULES=R1_sphere,R2_always
+print(json.dumps({'dataset': D, 'settings': S, 'rules': RULES, 'models': MODELS, 'rules run': RUN_RULES, 'shuffle stream seed': SHUFFLE,
+                  'batch': BATCH, 'baseline': BASELINE, 'embedder': EMBEDDER, 'scorer': SCORER, 'insert': INSERT}, indent=1))
 """)
 
 # =====================================================================================================
@@ -234,6 +282,7 @@ class KnowledgeGraph:
     def __init__(self, start_df):
         self.base = start_df[['subject', 'edge_type', 'object']].dropna().astype(str).to_numpy(dtype=object)
         self.added = []
+        self.withheld = set()        # triples kept out of training (NB_WITHHOLD): still known, not in triples()
 
     def add(self, row, lookup):
         values = (row['subject'], row['edge_type'], row['object'])
@@ -245,7 +294,8 @@ class KnowledgeGraph:
         return len(self.base) + len(self.added)
 
     def triples(self):
-        return np.vstack([self.base, np.asarray(self.added, dtype=object)]) if self.added else self.base
+        added = [x for x in self.added if x not in self.withheld] if self.withheld else self.added
+        return np.vstack([self.base, np.asarray(added, dtype=object)]) if added else self.base
 """)
 
 md(r"""
@@ -296,6 +346,30 @@ def copy_weights(model, tf, raw):
                 w.data[new_rows.to(w.device)] = torch.as_tensor(old[old_rows]).to(w.device, w.dtype)
 
 
+def init_new_from_neighbours(model, tf, raw, triples):
+    # A new entity (not in the previous model) gets the mean of the previous vectors of the entities it is linked to.
+    old_id = {label: i for i, label in enumerate(raw['entity_labels'])}
+    new = {e for e in tf.entity_to_id if e not in old_id}
+    if not new:
+        return
+    nb = {e: [] for e in new}
+    for s, _, o in triples:
+        if s in nb and o in old_id:
+            nb[s].append(old_id[o])
+        if o in nb and s in old_id:
+            nb[o].append(old_id[s])
+    have = [e for e in new if nb[e]]
+    NEW_INIT_LOG['new'] += len(new); NEW_INIT_LOG['with_neighbours'] += len(have)
+    if not have:
+        return
+    rows = torch.tensor([tf.entity_to_id[e] for e in have], dtype=torch.long)
+    for rep, old in zip(model.entity_representations, raw['entity']):
+        means = np.stack([old[nb[e]].mean(axis=0) for e in have])
+        w = rep._embeddings.weight
+        with torch.no_grad():
+            w.data[rows.to(w.device)] = torch.as_tensor(means).to(w.device, w.dtype)
+
+
 def new_model(name, tf, seed=None):
     import pykeen.models as pm
     dim = S['real_dim'] // 2 if name in COMPLEX_MODELS else S['real_dim']
@@ -340,6 +414,8 @@ def embed(kg, model_name, lr, epochs, previous=None, warm_epochs=None, warm_lr=N
     model = new_model(model_name, tf)
     if previous is not None:
         copy_weights(model, tf, previous.raw)
+        if NEW_INIT == 'neighbours':
+            init_new_from_neighbours(model, tf, previous.raw, triples)
         model.reset_parameters_ = lambda *a, **k: model      # keep the copied numbers (PyKEEN would re-initialise them)
         train_epochs(model, tf, warm_lr, warm_epochs)
     else:
@@ -368,16 +444,25 @@ def features_of(subjects, relations, objects, emb, comp):
 
 
 def features(rows, emb, comp):
+    if SCORER != 'svm':     # counting baseline: the 'features' are the entity names (vectors not used)
+        return np.array([(str(r['subject']), str(r['object'])) for r in rows], dtype=object).reshape(-1, 2)
     return features_of([r['subject'] for r in rows], [r['edge_type'] for r in rows], [r['object'] for r in rows], emb, comp)
 
 
 def fit_ocsvm(X):
+    if SCORER != 'svm':     # counting baseline: remember the entities (or diseases) of the triples it is fitted on
+        return ('novelty', set(X[:, 1] if SCORER == 'novelty_disease' else X.ravel()))
     scaler = StandardScaler().fit(X) if S['standardize'] else None
     svm = OneClassSVM(kernel='rbf', nu=S['nu'], gamma=S['gamma']).fit(scaler.transform(X) if scaler else X)
     return scaler, svm
 
 
 def outliers(model, X):
+    if model[0] == 'novelty':
+        seen = model[1]; X = np.asarray(X, dtype=object).reshape(-1, 2)
+        if SCORER == 'novelty_disease':
+            return np.array([o not in seen for o in X[:, 1]], dtype=bool)
+        return np.array([s not in seen or o not in seen for s, o in X], dtype=bool)
     scaler, svm = model
     return svm.predict(scaler.transform(X) if scaler else X) == -1
 
@@ -559,12 +644,298 @@ def run_stream(data, model_name, comp, rule, first, lr, epochs, warm_epochs, war
 """)
 
 md(r"""
+**Design of 1 December 2026 (used only when `NB_BATCH` is set).** The next cell is the stream loop with the professor's
+changes; everything else is as above.
+
+- The stream arrives in **batches** of `NB_BATCH` triples. All triples of a batch are added to the graph; if the batch
+  has at least one new entity, the graph gets **one** warm update. The window is still the last 250 triples; it moves
+  forward by one batch, and the **test is run once per batch**.
+- **Retraining rule:** `R2_always` refits the OCSVM after every warm update (on the same reference triples, current
+  vectors); `R0_never` refits only after an alarm (ablation). After an alarm every rule re-embeds and refits, as before.
+- **Baseline** (`NB_BASELINE`), at every (re)fit on the reference triples:
+  `in_sample` (ADAZOR) · `held_out` (fit on a random half, baseline on the other half) ·
+  `i80p` (fit on the triples i mod 5 ≠ 4, i.e. 80%; baseline on the other 20%; two-sample pooled Z-test, because the
+  baseline then has fewer triples than the window) · `cv5` (cross-fit: fold = i mod 5, every reference triple is
+  flagged by an OCSVM fitted on the other four folds; baseline = these out-of-fold flags; the window is scored by the
+  OCSVM fitted on all reference triples, and reference triples keep their out-of-fold flag while in the window).
+  Triples the OCSVM was fitted on are left out of the window's share (`held_out`, `i80p`), as in the held-out option.
+  `d80p` (8 December): as `i80p`, but the split is by **whole dates**: the distinct dates of the reference, in time order,
+  are walked in arrival order, and a date goes to the baseline while the baseline holds less than 20% of the triples seen
+  so far (so the baseline is about 20% of the triples, made of whole dates). The triples of one date are never on both sides, so a burst of one date cannot make the baseline look more familiar than
+  the window. With a single date the split falls back to `i80p` (counted in the summary).
+""")
+code(r"""
+class PooledZTest:
+    # Two-sample Z-test on two outlier proportions with a pooled standard error (as adazor's
+    # BiomedicalTwoSampleZTestDriftDetector): the baseline and the window may have different sizes.
+    def __init__(self, alpha):
+        self.alpha = alpha
+    def reset(self, flags):
+        flags = np.asarray(flags, dtype=bool); self.tot, self.n = int(flags.sum()), len(flags)
+    def detect(self, flags):
+        flags = np.asarray(flags, dtype=bool); n = len(flags)
+        if n == 0:
+            return False
+        p_cur, p_ref = flags.mean(), self.tot / self.n
+        pool = (self.tot + flags.sum()) / (self.n + n)
+        se = math.sqrt(pool * (1 - pool) * (1 / self.n + 1 / n))
+        return bool(se > 0 and abs(p_cur - p_ref) / se > st.norm().ppf(1 - self.alpha / 2))
+
+
+DATE_SPLIT = {'fits': 0, 'fallback': 0, 'held_out_share': []}   # d80p bookkeeping (reset per run)
+
+
+def split_train(rows, mode, seed, count=True):
+    # The training part (True) of the reference for the held_out / i80p / d80p baselines.
+    n = len(rows); idx = np.arange(n)
+    if mode == 'held_out':
+        perm = np.random.default_rng(seed).permutation(n); tr = np.zeros(n, dtype=bool); tr[perm[: n // 2]] = True
+    elif mode == 'd80p':    # whole dates held out, about 20% of the triples (8 Dec)
+        d = np.unique(np.array([str(r['timestamp']) for r in rows]), return_inverse=True)[1]
+        size = np.bincount(d); first = np.full(len(size), n); np.minimum.at(first, d, idx)
+        held, h, seen = np.zeros(len(size), dtype=bool), 0, 0
+        for g in np.argsort(first):       # dates in the order they arrive; hold one out while the held share is under 20%
+            if h + size[g] / 2 < 0.2 * (seen + size[g]):
+                held[g] = True; h += size[g]
+            seen += size[g]
+        if len(size) >= 2 and not held.any():
+            held[np.argmin(size)] = True
+        if len(size) < 2:
+            DATE_SPLIT['fallback'] += count; tr = idx % 5 != 4
+        else:
+            tr = ~held[d]
+        if count:
+            DATE_SPLIT['fits'] += 1; DATE_SPLIT['held_out_share'].append(float((~tr).mean()))
+    else:   # i80p
+        tr = idx % 5 != 4
+    return tr
+
+
+def fit_reference2(rows, emb, comp, mode, seed):
+    # Returns (OCSVM that scores the window, baseline flags, {row id: flag kept in the window}, {row ids left out of the window}).
+    X = features(rows, emb, comp); n = len(rows); idx = np.arange(n)
+    if mode == 'in_sample':
+        m = fit_ocsvm(X); return m, outliers(m, X), {}, set()
+    if mode == 'cv5':
+        oof = np.zeros(n, dtype=bool)
+        for k in range(5):
+            te = idx % 5 == k
+            if te.any() and (~te).sum() > 1:
+                oof[te] = outliers(fit_ocsvm(X[~te]), X[te])
+        return fit_ocsvm(X), oof, {id(rows[j]): bool(oof[j]) for j in range(n)}, set()
+    tr = split_train(rows, mode, seed)
+    m = fit_ocsvm(X[tr])
+    return m, outliers(m, X[~tr]), {}, {id(rows[j]) for j in np.flatnonzero(tr)}
+
+
+def run_stream_batch(data, model_name, comp, rule, first, lr, epochs, warm_epochs, warm_lr, baseline='in_sample',
+                     batch=20, max_stream=None):
+    W, keep = S['window'], S['keep']
+    kg = KnowledgeGraph(data['start']); lookup = {'nodes': set(data['lookup']['nodes']), 'relations': set(data['lookup']['relations'])}
+    stream = data['stream'].to_dict('records')[:max_stream] if max_stream else data['stream'].to_dict('records')
+    init = data['monitored_before'].to_dict('records')
+    n_win = min(W, len(init) - 1)
+    reference, window = init[:-n_win], deque(init[-n_win:], maxlen=W)
+    emb, fits = first, 0
+    det = PooledZTest(S['alpha']) if baseline in ('i80p', 'd80p') else make_detector()
+    DATE_SPLIT.update({'fits': 0, 'fallback': 0, 'held_out_share': []}); NEW_INIT_LOG.update({'new': 0, 'with_neighbours': 0})
+    state = {}
+
+    def refit():
+        nonlocal fits
+        state['model'], ref_flags, state['keep'], state['skip'] = fit_reference2(reference, emb, comp, baseline, S['seed'] + fits)
+        state['base'] = float(np.mean(ref_flags)); det.reset(ref_flags); fits += 1
+
+    refit()
+    history, alarms, reembeds, refills, withheld_log = [], [], [], [], []
+    i, t_start = 0, time.time()
+    while i < len(stream):
+        rows_b = stream[i:i + batch]; i += len(rows_b)
+        new = any(is_new(r, lookup) for r in rows_b)          # checked before the batch is added
+        for r in rows_b:
+            kg.add(r, lookup)
+        refitted = False
+        if new:
+            emb = embed(kg, model_name, lr, epochs, previous=emb, warm_epochs=warm_epochs, warm_lr=warm_lr)
+            if rule['kind'] == 'always':
+                refit(); refitted = True
+            reembeds.append({'stream_index': i, 'trigger': 'new entity in batch', 'refit': refitted, 'seconds': emb.seconds})
+        window.extend(rows_b)
+        rows_w = list(window)
+        flags = outliers(state['model'], features(rows_w, emb, comp))
+        if state['keep']:
+            flags = np.array([state['keep'].get(id(r), f) for r, f in zip(rows_w, flags)], dtype=bool)
+        if state['skip']:
+            flags = flags[np.fromiter((id(r) not in state['skip'] for r in rows_w), dtype=bool, count=len(rows_w))]
+        alarm = bool(det.detect(flags)) if len(flags) else False
+        last = rows_b[-1]
+        history.append({'stream_index': i, 'batch_first': i - len(rows_b) + 1, 'timestamp': last['timestamp'], 'event_year': last['event_year'],
+                        'row_number': last['row_number'], 'window_outlier_share': float(flags.mean()) if len(flags) else np.nan,
+                        'window_counted': int(len(flags)), 'baseline_outlier_rate': state['base'],
+                        'reembedded': new, 'refitted': refitted, 'alarm': alarm})
+        if not alarm:
+            continue
+        alarms.append(history[-1])
+        rows = list(window)[-max(1, int(round(W * keep))):]
+        while len(rows) < W and i < len(stream):
+            r = stream[i]; i += 1
+            kg.add(r, lookup); rows.append(r); refills.append({'stream_index': i, 'timestamp': r['timestamp']})
+        reference = rows
+        if WITHHOLD:                 # the new baseline triples stay out of training (an entity seen only there stays in)
+            kg.withheld = set()
+            held = [r for r, x in zip(reference, split_train(reference, baseline, 0, count=False)) if not x]
+            key = lambda r: (str(r['subject']), str(r['edge_type']), str(r['object']))
+            hk = {key(r) for r in held}
+            ents = set(kg.base[:, 0]) | set(kg.base[:, 2]) if 'ents' not in state else state['ents']
+            state['ents'] = ents
+            other = {e for x in kg.added if x not in hk for e in (x[0], x[2])}
+            known = ents | other
+            ok = {key(r) for r in held if str(r['subject']) in known and str(r['object']) in known}
+            kg.withheld = ok; withheld_log.append({'stream_index': i, 'baseline_triples': len(held), 'withheld': len(ok)})
+        emb = embed(kg, model_name, lr, epochs, previous=emb, warm_epochs=warm_epochs, warm_lr=warm_lr)
+        reembeds.append({'stream_index': i, 'trigger': 'alarm', 'refit': True, 'seconds': emb.seconds})
+        window = deque(reference[-W:], maxlen=W)
+        refit()
+    summary = {'stream_triples': len(stream), 'tested': len(history), 'alarms': len(alarms), 'reembeds': len(reembeds),
+               'refits_by_rule': int(sum(h['refitted'] for h in history)), 'refill_triples': len(refills),
+               'batch': batch, 'baseline_mode': baseline, 'minutes': round((time.time() - t_start) / 60, 2),
+               'withhold': {'on': WITHHOLD, 'alarms': len(withheld_log), 'baseline_triples': int(sum(x['baseline_triples'] for x in withheld_log)),
+                            'withheld': int(sum(x['withheld'] for x in withheld_log))},
+               'new_entities': dict(NEW_INIT_LOG),
+               'date_split': {'fits': DATE_SPLIT['fits'], 'fallback': DATE_SPLIT['fallback'],
+                              'mean_held_out_share': float(np.mean(DATE_SPLIT['held_out_share'])) if DATE_SPLIT['held_out_share'] else None}}
+    return {'summary': summary, 'history': pd.DataFrame(history), 'alarms': pd.DataFrame(alarms),
+            'reembeds': pd.DataFrame(reembeds), 'refill': pd.DataFrame(refills)}
+""")
+
+md(r"""
+**Weekly batches (8 December, used only when `NB_PERIOD=week`).** As the cell above, but a batch is a calendar week:
+consecutive stream triples of the same week (a week with more than 225 triples is split in halves until every part has
+at most 225). The window is a list of whole batches: after each batch the oldest batches are dropped as long as the window
+gets closer to 250 triples without going under 225. After an alarm, the last whole batches up to about 25 triples are kept
+(at least one batch) and whole batches are added untested until the reference has at least 225 triples (one more if that
+brings it closer to 250 without passing 275). Everything else (warm update at a new entity, refit, baseline mode, test) is
+the same.
+""")
+code(r"""
+def week_batches(rows):
+    wk = week_of([r['timestamp'] for r in rows]); out, cur = [], []
+    for r, w, prev in zip(rows, wk, [None] + list(wk[:-1])):
+        if cur and w != prev:
+            out.append(cur); cur = []
+        cur.append(r)
+    if cur:
+        out.append(cur)
+    split = []
+    def halve(b):
+        if len(b) <= WEEK['max_batch']:
+            split.append(b); return
+        h = (len(b) + 1) // 2; halve(b[:h]); halve(b[h:])
+    for b in out:
+        halve(b)
+    return split, sum(len(b) > WEEK['max_batch'] for b in out)
+
+
+def run_stream_week(data, model_name, comp, rule, first, lr, epochs, warm_epochs, warm_lr, baseline='i80p', max_stream=None):
+    W, keep_n = S['window'], int(round(S['window'] * S['keep']))
+    kg = KnowledgeGraph(data['start']); lookup = {'nodes': set(data['lookup']['nodes']), 'relations': set(data['lookup']['relations'])}
+    stream = data['stream'].to_dict('records')[:max_stream] if max_stream else data['stream'].to_dict('records')
+    batches, split_weeks = week_batches(stream)
+    init = data['monitored_before'].to_dict('records')
+    n_win = min(W, len(init) - 1)
+    reference = init[:-n_win]
+    window = deque(week_batches(init[-n_win:])[0])
+    size = lambda win: sum(len(b) for b in win)
+    emb, fits = first, 0
+    det = PooledZTest(S['alpha']) if baseline in ('i80p', 'd80p') else make_detector()
+    DATE_SPLIT.update({'fits': 0, 'fallback': 0, 'held_out_share': []}); NEW_INIT_LOG.update({'new': 0, 'with_neighbours': 0})
+    state = {}
+
+    def refit():
+        nonlocal fits
+        state['model'], ref_flags, state['keep'], state['skip'] = fit_reference2(reference, emb, comp, baseline, S['seed'] + fits)
+        state['base'] = float(np.mean(ref_flags)); det.reset(ref_flags); fits += 1
+
+    def trim(win):              # drop the oldest batches while the window gets closer to 250 and stays >= 225
+        while len(win) > 1:
+            n, m = size(win), size(win) - len(win[0])
+            if m >= WEEK['low'] and abs(m - W) <= abs(n - W):
+                win.popleft()
+            else:
+                break
+
+    refit()
+    history, alarms, reembeds, refills = [], [], [], []
+    k, i, t_start = 0, 0, time.time()
+    while k < len(batches):
+        rows_b = batches[k]; k += 1; i += len(rows_b)
+        new = any(is_new(r, lookup) for r in rows_b)
+        for r in rows_b:
+            kg.add(r, lookup)
+        refitted = False
+        if new:
+            emb = embed(kg, model_name, lr, epochs, previous=emb, warm_epochs=warm_epochs, warm_lr=warm_lr)
+            if rule['kind'] == 'always':
+                refit(); refitted = True
+            reembeds.append({'stream_index': i, 'trigger': 'new entity in batch', 'refit': refitted, 'seconds': emb.seconds})
+        window.append(rows_b); trim(window)
+        rows_w = [r for b in window for r in b]
+        flags = outliers(state['model'], features(rows_w, emb, comp))
+        if state['keep']:
+            flags = np.array([state['keep'].get(id(r), f) for r, f in zip(rows_w, flags)], dtype=bool)
+        if state['skip']:
+            flags = flags[np.fromiter((id(r) not in state['skip'] for r in rows_w), dtype=bool, count=len(rows_w))]
+        alarm = bool(det.detect(flags)) if len(flags) else False
+        last = rows_b[-1]
+        history.append({'stream_index': i, 'batch_first': i - len(rows_b) + 1, 'timestamp': last['timestamp'], 'event_year': last['event_year'],
+                        'week': week_of([last['timestamp']])[0], 'batch_size': len(rows_b), 'window_size': len(rows_w),
+                        'row_number': last['row_number'], 'window_outlier_share': float(flags.mean()) if len(flags) else np.nan,
+                        'window_counted': int(len(flags)), 'baseline_outlier_rate': state['base'],
+                        'reembedded': new, 'refitted': refitted, 'alarm': alarm})
+        if not alarm:
+            continue
+        alarms.append(history[-1])
+        kept = []                                     # last whole batches up to about 25 triples (at least one)
+        for b in reversed(window):
+            if kept and size(kept) + len(b) > keep_n:
+                break
+            kept.insert(0, b)
+        ref_b = list(kept)
+        while k < len(batches):                       # refill whole batches to >= 225, one more if closer to 250 (<= 275)
+            n = size(ref_b); b = batches[k]
+            if n >= WEEK['low'] and not (n + len(b) <= WEEK['high'] and abs(n + len(b) - W) < abs(n - W)):
+                break
+            k += 1; i += len(b); ref_b.append(b)
+            for r in b:
+                kg.add(r, lookup); refills.append({'stream_index': i, 'timestamp': r['timestamp']})
+        reference = [r for b in ref_b for r in b]
+        emb = embed(kg, model_name, lr, epochs, previous=emb, warm_epochs=warm_epochs, warm_lr=warm_lr)
+        reembeds.append({'stream_index': i, 'trigger': 'alarm', 'refit': True, 'seconds': emb.seconds})
+        window = deque(ref_b)
+        refit()
+    h = pd.DataFrame(history)
+    summary = {'stream_triples': len(stream), 'tested': len(history), 'alarms': len(alarms), 'reembeds': len(reembeds),
+               'refits_by_rule': int(sum(x['refitted'] for x in history)), 'refill_triples': len(refills),
+               'batch': 'week', 'weeks_split': int(split_weeks), 'batches': len(batches),
+               'window_size': {'mean': float(h['window_size'].mean()) if len(h) else None, 'min': int(h['window_size'].min()) if len(h) else None,
+                               'max': int(h['window_size'].max()) if len(h) else None},
+               'baseline_mode': baseline, 'minutes': round((time.time() - t_start) / 60, 2),
+               'new_entities': dict(NEW_INIT_LOG),
+               'date_split': {'fits': DATE_SPLIT['fits'], 'fallback': DATE_SPLIT['fallback'],
+                              'mean_held_out_share': float(np.mean(DATE_SPLIT['held_out_share'])) if DATE_SPLIT['held_out_share'] else None}}
+    return {'summary': summary, 'history': h, 'alarms': pd.DataFrame(alarms),
+            'reembeds': pd.DataFrame(reembeds), 'refill': pd.DataFrame(refills)}
+""")
+
+md(r"""
 The next cell checks that the notebook's pipeline is the same as the code that produced the earlier runs
 (`phase1/drift_sphere.py`): one CASE1 run per rule, with the deterministic random stand-in embedding (so both are
 compared on identical vectors) on the first 400 stream triples. The alarm positions must be identical.
 """)
 code(r"""
 def equivalence_check():
+    if SCORER != 'svm':
+        print('counting baseline: the check compares OCSVM runs, skipped'); return
     p1 = ROOT / 'phase1'
     if not (p1 / 'drift_sphere.py').exists():
         print('phase1/drift_sphere.py not found: check skipped'); return
@@ -612,9 +983,67 @@ The next cell loads the dataset, builds the starting graph and the stream, and s
 code(r"""
 df = load_triples(DATA_DIR / D['file'])
 start, monitored_before, stream, lookup = split_graph(df, D['cutoff'], D['type'])
+def week_of(ts):             # calendar week (Monday-Sunday) of a timestamp in seconds, as text
+    v = pd.to_datetime(pd.to_numeric(pd.Series(ts), errors='coerce'), unit='s')
+    return v.dt.to_period('W').astype(str).to_numpy()
+
+
+if SHUFFLE is not None and PERIOD == 'week':     # no-drift control for weekly batches: whole weeks in a random order
+    wk = week_of(stream['timestamp']); u, g = np.unique(wk, return_inverse=True)
+    stream = stream.iloc[np.lexsort((np.arange(len(stream)), np.random.default_rng(int(SHUFFLE)).permutation(len(u))[g]))].reset_index(drop=True)
+elif SHUFFLE is not None:    # no-drift control: same stream triples, random order (seed = NB_SHUFFLE_STREAM)
+    stream = stream.iloc[np.random.default_rng(int(SHUFFLE)).permutation(len(stream))].reset_index(drop=True)
+
+
+def cancer_flags(objects):   # cancer = MONDO descendant of MONDO:0004992 (as in detector_pipeline)
+    import re
+    from collections import defaultdict
+    parents, cur = defaultdict(set), None
+    for line in (DATA_DIR / 'mondo.obo').read_text(encoding='utf-8', errors='ignore').splitlines():
+        if line.startswith('[Term]'):
+            cur = None
+        elif line.startswith('id: MONDO:'):
+            cur = line[4:].strip()
+        elif cur and line.startswith('is_a: MONDO:'):
+            parents[cur].add(line[6:].split()[0])
+
+    def is_cancer(iri):
+        m = re.search(r'MONDO_(\d+)', str(iri)); todo, seen = (['MONDO:' + m.group(1)] if m else []), set()
+        while todo:
+            x = todo.pop()
+            if x not in seen:
+                seen.add(x); todo += list(parents.get(x, ()))
+        return 'MONDO:0004992' in seen
+    return pd.Series(objects).map({o: is_cancer(o) for o in pd.unique(objects)}).to_numpy(bool)
+
+
+def date_order(ts, rng):     # whole dates in a random order, the triples of one date stay together
+    u, g = np.unique(np.asarray(ts, dtype=str), return_inverse=True)
+    return np.lexsort((np.arange(len(ts)), rng.permutation(len(u))[g]))
+
+
+INSERT_START, INSERT_CANCER = 2000, 750
+if INSERT:                   # inserted drift on the full data (7 Dec): a sudden or gradual change to cancer at a known place
+    ramp, rep_ = INSERT.split(':'); rng = np.random.default_rng(40 + int(rep_))
+    is_c = cancer_flags(stream['object'].astype(str).to_numpy()); ts = stream['timestamp'].to_numpy()
+    non, can = np.flatnonzero(~is_c), np.flatnonzero(is_c)
+    non, can = non[date_order(ts[non], rng)], can[date_order(ts[can], rng)]
+    L = 1000 if ramp == 'none' else int(ramp); order = list(non[:INSERT_START]); i_n, i_c = INSERT_START, 0
+    for j in range(L):       # share of cancer triples rises linearly from 0 to 100% over the ramp
+        if ramp != 'none' and rng.random() < (j + 1) / L:
+            order.append(can[i_c]); i_c += 1
+        else:
+            order.append(non[i_n]); i_n += 1
+    tail = INSERT_CANCER if ramp != 'none' else INSERT_CANCER
+    order += list(can[i_c:i_c + tail]) if ramp != 'none' else list(non[i_n:i_n + tail])
+    print(f'inserted drift {INSERT}: {len(non)} non-cancer and {len(can)} cancer stream triples available; stream {len(order)} triples, '
+          f'cancer share of the stream {float(is_c[order].mean()):.3f}', flush=True)
+    stream = stream.iloc[order].reset_index(drop=True)
 DATA = {'start': start, 'monitored_before': monitored_before, 'stream': stream, 'lookup': lookup}
 n_win = min(S['window'], len(monitored_before) - 1)
-SWITCH = int(stream.index[stream['event_year'] >= D['switch_year']][0]) + 1 if D['switch_year'] else None
+SWITCH = int(stream.index[stream['event_year'] >= D['switch_year']][0]) + 1 if D['switch_year'] and SHUFFLE is None else None
+if INSERT:
+    SWITCH = None if INSERT.startswith('none') else INSERT_START + 1
 show(pd.DataFrame([{'file rows': len(df), 'starting graph': len(start), 'undated in starting graph': int(start['event_year'].isna().sum()),
                     'relation types in starting graph': start['type'].nunique(), 'monitored type': D['type'],
                     'monitored up to the cutoff': len(monitored_before), 'reference': len(monitored_before) - n_win,
@@ -678,7 +1107,7 @@ checks every 10 epochs, patience 2, 1% gain, at most 100 epochs, choice by best 
 loaded (marked "loaded"), otherwise it is computed here (marked "computed here"). `NB_REUSE_SETTINGS=0` forces computing.
 """)
 code(r"""
-SAVED = ROOT / 'phase1' / 'settings_check'      # results of phase1/settings_check.py (same rule, same split)
+SAVED = ROOT / 'phase1' / ('settings_check' if S['real_dim'] == 64 else f"settings_check_d{S['real_dim']}")   # phase1/settings_check.py results (same rule, same split)
 
 
 def mrr_curve(model_name, lr):
@@ -814,10 +1243,13 @@ def update_sequence(model_name, e, lr):
     triples = [tuple(t) for t in TF.label_triples(TRAIN.mapped_triples)]
     nodes = set(base_state.entity_index); rels = set(base_state.relation_index)
     added, prev, rows, n_upd = [], base_state, [], 0
-    for r in stream.to_dict('records'):
-        t = (str(r['subject']), str(r['edge_type']), str(r['object']))
-        new = t[0] not in nodes or t[2] not in nodes or t[1] not in rels
-        triples.append(t); added.append(t); nodes.update([t[0], t[2]]); rels.add(t[1])
+    recs = stream.to_dict('records'); step = BATCH or 1      # with NB_BATCH: one update per batch with a new entity
+    for b0 in range(0, len(recs), step):
+        new = False
+        for r in recs[b0:b0 + step]:
+            t = (str(r['subject']), str(r['edge_type']), str(r['object']))
+            new = new or t[0] not in nodes or t[2] not in nodes or t[1] not in rels
+            triples.append(t); added.append(t); nodes.update([t[0], t[2]]); rels.add(t[1])
         if not new:
             continue
         n_upd += 1
@@ -946,13 +1378,23 @@ def run_one(model, comp, rule_name, baseline='in_sample'):
             time.sleep(60)
         rule['k'] = sphere_k(comp, rule['share'])
     ch = CHOSEN.get(model, {'lr': 0.001, 'epochs': 2}); wm = WARM.get((model, comp), {'epochs': 1, 'lr': ch['lr']})
-    res = run_stream(DATA, model, comp, rule, first_embedding(model), ch['lr'], ch['epochs'], wm['epochs'], wm['lr'],
-                     baseline=baseline, max_stream=MAX_STREAM)
+    if PERIOD == 'week':   # weekly batches (8 Dec)
+        res = run_stream_week(DATA, model, comp, rule, first_embedding(model), ch['lr'], ch['epochs'], wm['epochs'], wm['lr'],
+                              baseline=BASELINE, max_stream=MAX_STREAM)
+    elif BATCH:   # design of 1 Dec (NB_BATCH): batches, one test per batch, baseline mode NB_BASELINE
+        res = run_stream_batch(DATA, model, comp, rule, first_embedding(model), ch['lr'], ch['epochs'], wm['epochs'], wm['lr'],
+                               baseline=BASELINE, batch=BATCH, max_stream=MAX_STREAM)
+    else:
+        res = run_stream(DATA, model, comp, rule, first_embedding(model), ch['lr'], ch['epochs'], wm['epochs'], wm['lr'],
+                         baseline=baseline, max_stream=MAX_STREAM)
     d.mkdir(parents=True, exist_ok=True)
     for key in ('history', 'alarms', 'reembeds', 'refill'):
         res[key].to_csv(d / f'{key}.tsv.gz', sep='\t', index=False)
     (d / 'summary.json').write_text(json.dumps({**res['summary'], 'model': model, 'composition': comp, 'rule': rule_name,
-                                                'k': rule.get('k'), 'baseline': baseline, 'warm_epochs': wm['epochs'], 'warm_lr': wm['lr']}))
+                                                'k': rule.get('k'), 'baseline': baseline, 'warm_epochs': wm['epochs'], 'warm_lr': wm['lr'],
+                                                'shuffle_stream_seed': SHUFFLE, 'real_dim': S['real_dim'], 'embedder': EMBEDDER,
+                                                'batch_size': BATCH, 'baseline_mode': BASELINE if BATCH else baseline,
+                                                'scorer': SCORER, 'insert': INSERT, 'switch': SWITCH, 'alpha': S['alpha'], 'period': PERIOD, 'withhold_on': WITHHOLD, 'new_init': NEW_INIT}))
     print(f"{run_name(model, comp, rule_name, baseline):45s} alarms {res['summary']['alarms']:4d}  re-embeds {res['summary']['reembeds']:4d}  "
           f"{res['summary']['minutes']:.1f} min", flush=True)
 
@@ -965,7 +1407,7 @@ def sphere_k(comp, share):
 
 
 def run_grid(baseline='in_sample'):
-    grid = [(m, c, r) for r in RULES for m in MODELS for c in COMPOSITIONS]
+    grid = [(m, c, r) for r in RUN_RULES for m in MODELS for c in COMPOSITIONS]
     for n, (model, comp, rule_name) in enumerate(grid):
         if RUNS_ONLY and n % PART_N != PART_I - 1:
             continue
@@ -1074,7 +1516,7 @@ on the full data and quarters on the cases.
 code(r"""
 freq = 'M' if DATASET == 'full' else 'Q'
 alarm_dates = pd.concat([to_date(r['alarms']['timestamp']).to_frame('date').assign(rule=r['summary']['rule'])
-                         for r in RUNS.values() if len(r['alarms'])], ignore_index=True) if RUNS else pd.DataFrame(columns=['date', 'rule'])
+                         for r in RUNS.values() if len(r['alarms'])], ignore_index=True) if any(len(r['alarms']) for r in RUNS.values()) else pd.DataFrame(columns=['date', 'rule'])
 if len(alarm_dates):
     period = alarm_dates['date'].dt.to_period(freq).dt.to_timestamp()
     fig, (a1, a2) = plt.subplots(2, 1, figsize=(12, 5.5), sharex=True)

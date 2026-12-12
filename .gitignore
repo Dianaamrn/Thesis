@@ -70,3 +70,4 @@ antoine_grid/executed/
 
 # Server login and work folder for the run and copy scripts (local only)
 .server.env
+research_notes/

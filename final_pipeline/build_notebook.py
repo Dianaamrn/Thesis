@@ -42,6 +42,14 @@ have finished, run the notebook once more without NB_PART: every run is then loa
     NB_NEW_INIT   neighbours = in a warm update, a new entity starts from the mean of its known neighbours' vectors instead
                   of PyKEEN's random start (9 Dec); random (default) = unchanged
     NB_ALPHA      significance level of the drift test (default 0.025)
+    NB_START      stream = the first reference is the first W stream triples, added untested as after an alarm (11 Dec,
+                  fix 1), so the reference and the stream come from the same material; cutoff (default) = unchanged
+    NB_ZTEST      cluster = the same Z statistic, but the variance of each share (baseline and window) is estimated with
+                  the dates as clusters (11 Dec, fix 2; Rao and Scott 1992); needs NB_BATCH and NB_BASELINE i80p or d80p
+    NB_WINDOW     window and reference size in triples (default 250; 11 Dec: 1000 with NB_ZTEST=cluster)
+    NB_INSERT_SET known = the inserted stream uses only triples whose gene and disease are both in the starting graph,
+                  so no new entity arrives and a change is a change of topic only (11 Dec, fix 3); all (default)
+    NB_INSERT_START / NB_INSERT_TAIL  non-cancer triples before the change (default 2000) / triples after the ramp (750)
     NB_TEST       1 = smoke test: tiny trainings, random stand-in embedding in the stream, short stream
 Every expensive step saves its result and is skipped when the result exists, so a stopped run can be restarted.
 """
@@ -221,6 +229,11 @@ PERIOD = os.environ.get('NB_PERIOD')            # 'week': batches and windows ma
 WEEK = {'low': 225, 'high': 275, 'max_batch': 225}
 NEW_INIT = os.environ.get('NB_NEW_INIT', 'random')   # 9 Dec: 'neighbours' = new entities start from their known neighbours' mean
 NEW_INIT_LOG = {'new': 0, 'with_neighbours': 0}
+START = os.environ.get('NB_START', 'cutoff')         # 11 Dec fix 1: 'stream' = first reference from the stream itself
+ZTEST = os.environ.get('NB_ZTEST', 'pooled')         # 11 Dec fix 2: 'cluster' = variance with the dates as clusters
+if os.environ.get('NB_WINDOW'):                      # 11 Dec: window and reference size (default 250)
+    S['window'] = int(os.environ['NB_WINDOW'])
+INSERT_SET = os.environ.get('NB_INSERT_SET', 'all')  # 11 Dec fix 3: 'known' = only triples with a known gene and disease
 WITHHOLD = os.environ.get('NB_WITHHOLD', '0') == '1'   # 9 Dec: baseline triples kept out of the embedding's training graph            # full data: '<ramp>:<rep>' or 'none:<rep>' (inserted drift, 7 Dec)
 if SCORER != 'svm':
     EMBEDDER, MODELS, COMPOSITIONS = 'random', ['TransE'], ['hadamard']
@@ -228,7 +241,8 @@ if os.environ.get('NB_MODELS'):                 # run only these models, e.g. NB
     MODELS = [m for m in MODELS if m in os.environ['NB_MODELS'].split(',')]
 RUN_RULES = [r for r in RULES if not os.environ.get('NB_RULES') or r in os.environ['NB_RULES'].split(',')]   # e.g. NB_RULES=R1_sphere,R2_always
 print(json.dumps({'dataset': D, 'settings': S, 'rules': RULES, 'models': MODELS, 'rules run': RUN_RULES, 'shuffle stream seed': SHUFFLE,
-                  'batch': BATCH, 'baseline': BASELINE, 'embedder': EMBEDDER, 'scorer': SCORER, 'insert': INSERT}, indent=1))
+                  'batch': BATCH, 'baseline': BASELINE, 'embedder': EMBEDDER, 'scorer': SCORER, 'insert': INSERT,
+                  'start': START, 'ztest': ZTEST, 'insert_set': INSERT_SET}, indent=1))
 """)
 
 # =====================================================================================================
@@ -684,6 +698,31 @@ class PooledZTest:
         return bool(se > 0 and abs(p_cur - p_ref) / se > st.norm().ppf(1 - self.alpha / 2))
 
 
+def cluster_var(f, day):
+    # Variance of the share of f with the dates as clusters (cluster-robust variance of a proportion, as in
+    # checks/cluster_variance_check.py); with a single date it falls back to the binomial variance.
+    f = np.asarray(f, dtype=bool); n = len(f); p = f.mean(); u, g = np.unique(np.asarray(day, dtype=str), return_inverse=True); C = len(u)
+    if C < 2:
+        return p * (1 - p) / n
+    y = np.bincount(g, weights=f.astype(float)); m = np.bincount(g)
+    return C / (C - 1) * ((y - p * m) ** 2).sum() / n ** 2
+
+
+class ClusterZTest(PooledZTest):
+    # 11 Dec, fix 2: the same Z = (window share - baseline share) / SE, with SE^2 = clustered variance of the baseline
+    # share + clustered variance of the window share (dates as clusters). Triples of one date are mostly one publication.
+    def reset(self, flags, days):
+        flags = np.asarray(flags, dtype=bool); assert len(flags) == len(days)
+        self.n = len(flags); self.p = float(flags.mean()) if self.n else 0.0; self.v = cluster_var(flags, days) if self.n else 0.0
+        self.tot = int(flags.sum()); self.dates = len(set(days))
+    def detect(self, flags, days):
+        flags = np.asarray(flags, dtype=bool); assert len(flags) == len(days)
+        if len(flags) == 0 or self.n == 0:
+            return False
+        se = math.sqrt(self.v + cluster_var(flags, days))
+        return bool(se > 0 and abs(flags.mean() - self.p) / se > st.norm().ppf(1 - self.alpha / 2))
+
+
 DATE_SPLIT = {'fits': 0, 'fallback': 0, 'held_out_share': []}   # d80p bookkeeping (reset per run)
 
 
@@ -739,18 +778,37 @@ def run_stream_batch(data, model_name, comp, rule, first, lr, epochs, warm_epoch
     n_win = min(W, len(init) - 1)
     reference, window = init[:-n_win], deque(init[-n_win:], maxlen=W)
     emb, fits = first, 0
-    det = PooledZTest(S['alpha']) if baseline in ('i80p', 'd80p') else make_detector()
+    if ZTEST == 'cluster':
+        assert baseline in ('i80p', 'd80p'), 'NB_ZTEST=cluster needs NB_BASELINE i80p or d80p'
+        det = ClusterZTest(S['alpha'])
+    else:
+        det = PooledZTest(S['alpha']) if baseline in ('i80p', 'd80p') else make_detector()
     DATE_SPLIT.update({'fits': 0, 'fallback': 0, 'held_out_share': []}); NEW_INIT_LOG.update({'new': 0, 'with_neighbours': 0})
     state = {}
+    history, alarms, reembeds, refills, withheld_log, base_dates = [], [], [], [], [], []
+    i, t_start = 0, time.time()
+    day = lambda r: str(r['timestamp'])
 
     def refit():
         nonlocal fits
         state['model'], ref_flags, state['keep'], state['skip'] = fit_reference2(reference, emb, comp, baseline, S['seed'] + fits)
-        state['base'] = float(np.mean(ref_flags)); det.reset(ref_flags); fits += 1
+        state['base'] = float(np.mean(ref_flags)); fits += 1
+        if ZTEST == 'cluster':
+            det.reset(ref_flags, [day(r) for r in reference if id(r) not in state['skip']]); base_dates.append(det.dates)
+        else:
+            det.reset(ref_flags)
 
+    if START == 'stream':    # fix 1: the first reference is the first W stream triples, added untested as after an alarm
+        assert not INSERT or INSERT_START > W, 'the first reference must end before the change'
+        new = any(is_new(r, lookup) for r in stream[:W])
+        reference = stream[:W]; i = len(reference)
+        for j, r in enumerate(reference):
+            kg.add(r, lookup); refills.append({'stream_index': j + 1, 'timestamp': r['timestamp']})
+        if new:
+            emb = embed(kg, model_name, lr, epochs, previous=emb, warm_epochs=warm_epochs, warm_lr=warm_lr)
+            reembeds.append({'stream_index': i, 'trigger': 'first reference', 'refit': True, 'seconds': emb.seconds})
+        window = deque(reference[-W:], maxlen=W)
     refit()
-    history, alarms, reembeds, refills, withheld_log = [], [], [], [], []
-    i, t_start = 0, time.time()
     while i < len(stream):
         rows_b = stream[i:i + batch]; i += len(rows_b)
         new = any(is_new(r, lookup) for r in rows_b)          # checked before the batch is added
@@ -769,7 +827,11 @@ def run_stream_batch(data, model_name, comp, rule, first, lr, epochs, warm_epoch
             flags = np.array([state['keep'].get(id(r), f) for r, f in zip(rows_w, flags)], dtype=bool)
         if state['skip']:
             flags = flags[np.fromiter((id(r) not in state['skip'] for r in rows_w), dtype=bool, count=len(rows_w))]
-        alarm = bool(det.detect(flags)) if len(flags) else False
+        if ZTEST == 'cluster':
+            days_w = [day(r) for r in rows_w if id(r) not in state['skip']]
+            alarm = bool(det.detect(flags, days_w)) if len(flags) else False
+        else:
+            alarm = bool(det.detect(flags)) if len(flags) else False
         last = rows_b[-1]
         history.append({'stream_index': i, 'batch_first': i - len(rows_b) + 1, 'timestamp': last['timestamp'], 'event_year': last['event_year'],
                         'row_number': last['row_number'], 'window_outlier_share': float(flags.mean()) if len(flags) else np.nan,
@@ -803,7 +865,8 @@ def run_stream_batch(data, model_name, comp, rule, first, lr, epochs, warm_epoch
                'batch': batch, 'baseline_mode': baseline, 'minutes': round((time.time() - t_start) / 60, 2),
                'withhold': {'on': WITHHOLD, 'alarms': len(withheld_log), 'baseline_triples': int(sum(x['baseline_triples'] for x in withheld_log)),
                             'withheld': int(sum(x['withheld'] for x in withheld_log))},
-               'new_entities': dict(NEW_INIT_LOG),
+               'new_entities': dict(NEW_INIT_LOG), 'start': START, 'ztest': ZTEST, 'window': W,
+               'mean_baseline_dates': float(np.mean(base_dates)) if base_dates else None,
                'date_split': {'fits': DATE_SPLIT['fits'], 'fallback': DATE_SPLIT['fallback'],
                               'mean_held_out_share': float(np.mean(DATE_SPLIT['held_out_share'])) if DATE_SPLIT['held_out_share'] else None}}
     return {'summary': summary, 'history': pd.DataFrame(history), 'alarms': pd.DataFrame(alarms),
@@ -1024,12 +1087,16 @@ def date_order(ts, rng):     # whole dates in a random order, the triples of one
     return np.lexsort((np.arange(len(ts)), rng.permutation(len(u))[g]))
 
 
-INSERT_START, INSERT_CANCER = 2000, 750
+INSERT_START, INSERT_CANCER = int(os.environ.get('NB_INSERT_START', 2000)), int(os.environ.get('NB_INSERT_TAIL', 750))
 INSERT_UNIT = os.environ.get('NB_INSERT_UNIT', 'date')
 if INSERT:                   # inserted drift on the full data (7 Dec): a sudden or gradual change to cancer at a known place
     ramp, rep_ = INSERT.split(':'); rng = np.random.default_rng(40 + int(rep_))
     is_c = cancer_flags(stream['object'].astype(str).to_numpy()); ts = stream['timestamp'].to_numpy()
     non, can = np.flatnonzero(~is_c), np.flatnonzero(is_c)
+    if INSERT_SET == 'known':   # fix 3: only triples whose gene and disease are in the starting graph (no new entity)
+        known = (stream['subject'].isin(lookup['nodes']) & stream['object'].isin(lookup['nodes'])
+                 & stream['edge_type'].isin(lookup['relations'])).to_numpy()
+        non, can = non[known[non]], can[known[can]]
     if INSERT_UNIT == 'triple':
         non, can = rng.permutation(non), rng.permutation(can)
     else:
@@ -1400,7 +1467,9 @@ def run_one(model, comp, rule_name, baseline='in_sample'):
                                                 'k': rule.get('k'), 'baseline': baseline, 'warm_epochs': wm['epochs'], 'warm_lr': wm['lr'],
                                                 'shuffle_stream_seed': SHUFFLE, 'real_dim': S['real_dim'], 'embedder': EMBEDDER,
                                                 'batch_size': BATCH, 'baseline_mode': BASELINE if BATCH else baseline,
-                                                'scorer': SCORER, 'insert': INSERT, 'switch': SWITCH, 'alpha': S['alpha'], 'period': PERIOD, 'withhold_on': WITHHOLD, 'new_init': NEW_INIT, 'insert_unit': INSERT_UNIT}))
+                                                'scorer': SCORER, 'insert': INSERT, 'switch': SWITCH, 'alpha': S['alpha'], 'period': PERIOD, 'withhold_on': WITHHOLD, 'new_init': NEW_INIT, 'insert_unit': INSERT_UNIT,
+                                                'start': START, 'ztest': ZTEST, 'window': S['window'], 'insert_set': INSERT_SET,
+                                                'insert_start': INSERT_START, 'insert_tail': INSERT_CANCER}))
     print(f"{run_name(model, comp, rule_name, baseline):45s} alarms {res['summary']['alarms']:4d}  re-embeds {res['summary']['reembeds']:4d}  "
           f"{res['summary']['minutes']:.1f} min", flush=True)
 
